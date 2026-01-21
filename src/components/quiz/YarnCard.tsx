@@ -1,4 +1,4 @@
-import { Yarn } from '@/data/yarnDatabase';
+import { Yarn, getYarnUrl } from '@/data/yarnDatabase';
 import { Star, ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { getYarnImage, yarnPlaceholderImage } from '@/lib/yarnImages';
@@ -11,10 +11,11 @@ interface YarnCardProps {
 
 export function YarnCard({ yarn, variant = 'secondary', className }: YarnCardProps) {
   const isPrimary = variant === 'primary';
+  const yarnUrl = getYarnUrl(yarn);
 
   return (
     <a
-      href={yarn.url}
+      href={yarnUrl}
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
@@ -28,7 +29,7 @@ export function YarnCard({ yarn, variant = 'secondary', className }: YarnCardPro
         isPrimary ? "aspect-square" : "aspect-[4/3]"
       )}>
         <img
-          src={getYarnImage(yarn.id, yarn.image)}
+          src={getYarnImage(yarn.id)}
           alt={yarn.name}
           loading="lazy"
           onError={(e) => {
@@ -40,24 +41,17 @@ export function YarnCard({ yarn, variant = 'secondary', className }: YarnCardPro
         
         {/* Badges */}
         <div className="absolute top-2 left-2 flex flex-wrap gap-1.5">
-          {yarn.isExclusive && (
-            <span className="bg-primary text-primary-foreground text-xs font-semibold px-2 py-0.5 rounded">
-              Exclusive
-            </span>
-          )}
-          {yarn.originalPrice && (
-            <span className="bg-primary text-primary-foreground text-xs font-semibold px-2 py-0.5 rounded">
-              Sale
-            </span>
-          )}
+          <span className="bg-primary text-primary-foreground text-xs font-semibold px-2 py-0.5 rounded">
+            MM Exclusive
+          </span>
         </div>
       </div>
 
       {/* Content */}
       <div className="p-3">
-        {/* Brand */}
+        {/* Weight badge */}
         <p className="text-xs text-muted-foreground mb-0.5">
-          {yarn.brand}
+          Weight {yarn.weight} • {yarn.weightName}
         </p>
 
         {/* Name */}
@@ -68,49 +62,26 @@ export function YarnCard({ yarn, variant = 'secondary', className }: YarnCardPro
           {yarn.name}
         </h3>
 
-        {/* Rating */}
-        <div className="flex items-center gap-1 mt-1">
-          <div className="flex items-center">
-            {[...Array(5)].map((_, i) => (
-              <Star
-                key={i}
-                className={cn(
-                  "w-3.5 h-3.5",
-                  i < Math.floor(yarn.rating)
-                    ? "text-rating-filled fill-rating-filled"
-                    : "text-rating-empty stroke-rating-empty"
-                )}
-              />
-            ))}
-          </div>
-          <span className="text-xs text-muted-foreground">
-            ({yarn.reviewCount.toLocaleString()})
-          </span>
-        </div>
-
-        {/* Price and weight */}
-        <div className="flex items-baseline justify-between mt-2">
-          <div className="flex items-baseline gap-1.5">
-            <span className={cn(
-              "font-bold text-foreground",
-              isPrimary ? "text-xl" : "text-lg"
-            )}>
-              ${yarn.price.toFixed(2)}
-            </span>
-            {yarn.originalPrice && (
-              <span className="text-xs text-muted-foreground line-through">
-                ${yarn.originalPrice.toFixed(2)}
-              </span>
-            )}
-          </div>
-          <span className="text-xs text-muted-foreground">
-            {yarn.weightLabel}
-          </span>
-        </div>
-
-        {/* Color count */}
+        {/* Fiber */}
         <p className="text-xs text-muted-foreground mt-1">
-          {yarn.colorCount} colors available
+          {yarn.fiber}
+        </p>
+
+        {/* Yardage and colors */}
+        <div className="flex items-baseline justify-between mt-2">
+          <span className="text-sm font-medium text-foreground">
+            {yarn.yardage} yds/skein
+          </span>
+          {yarn.colorCount && (
+            <span className="text-xs text-muted-foreground">
+              {yarn.colorCount} colors
+            </span>
+          )}
+        </div>
+
+        {/* Care */}
+        <p className="text-xs text-muted-foreground mt-1">
+          {yarn.care}
         </p>
 
         {/* Shop link for primary */}

@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import logoImg from '@/assets/images/mary-maxim-logo.webp';
 
 interface MaryMaximLogoProps {
   className?: string;
@@ -7,9 +8,9 @@ interface MaryMaximLogoProps {
 
 export function MaryMaximLogo({ className, size = 'md' }: MaryMaximLogoProps) {
   const sizeClasses = {
-    sm: 'text-lg',
-    md: 'text-xl',
-    lg: 'text-2xl',
+    sm: 'h-8',
+    md: 'h-10',
+    lg: 'h-12',
   };
 
   return (
@@ -18,19 +19,15 @@ export function MaryMaximLogo({ className, size = 'md' }: MaryMaximLogoProps) {
       target="_blank" 
       rel="noopener noreferrer"
       className={cn(
-        "inline-flex items-center gap-2 font-bold tracking-tight hover:opacity-80 transition-opacity",
-        sizeClasses[size],
+        "inline-flex items-center hover:opacity-80 transition-opacity",
         className
       )}
     >
-      {/* MM icon mark */}
-      <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary text-primary-foreground font-bold text-sm">
-        MM
-      </div>
-      {/* Wordmark */}
-      <span className="text-foreground">
-        Mary<span className="text-primary">Maxim</span>
-      </span>
+      <img 
+        src={logoImg} 
+        alt="Mary Maxim" 
+        className={cn("w-auto object-contain", sizeClasses[size])}
+      />
     </a>
   );
 }

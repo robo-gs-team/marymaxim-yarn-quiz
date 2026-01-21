@@ -1,4 +1,4 @@
-import { Yarn } from '@/data/yarnDatabase';
+import { Yarn, getYarnUrl } from '@/data/yarnDatabase';
 import { YarnCard } from './YarnCard';
 import { MaryMaximLogo } from './MaryMaximLogo';
 import { Button } from '@/components/ui/button';
@@ -33,6 +33,8 @@ export function QuizResults({
     }
   };
 
+  const primaryUrl = getYarnUrl(primaryYarn);
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header with logo */}
@@ -57,7 +59,7 @@ export function QuizResults({
             <div className="relative">
               <div className="aspect-square rounded-lg overflow-hidden bg-muted">
                 <img
-                  src={getYarnImage(primaryYarn.id, primaryYarn.image)}
+                  src={getYarnImage(primaryYarn.id)}
                   alt={primaryYarn.name}
                   loading="eager"
                   onError={(e) => {
@@ -67,64 +69,45 @@ export function QuizResults({
                   className="w-full h-full object-cover"
                 />
               </div>
-              {primaryYarn.isExclusive && (
-                <div className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded">
-                  Mary Maxim Exclusive
-                </div>
-              )}
+              <div className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded">
+                Mary Maxim Exclusive
+              </div>
             </div>
 
             {/* Yarn details */}
             <div className="flex flex-col">
               <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">
-                {primaryYarn.brand}
+                Weight {primaryYarn.weight} • {primaryYarn.weightName}
               </p>
               <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
                 {primaryYarn.name}
               </h1>
 
-              {/* Rating */}
-              <div className="flex items-center gap-2 mb-3">
-                <div className="flex items-center">
-                  {[...Array(5)].map((_, i) => (
-                    <svg
-                      key={i}
-                      className={cn(
-                        "w-4 h-4",
-                        i < Math.floor(primaryYarn.rating)
-                          ? "text-rating-filled fill-rating-filled"
-                          : "text-rating-empty"
-                      )}
-                      viewBox="0 0 20 20"
-                      fill="currentColor"
-                    >
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  ))}
-                </div>
-                <span className="text-sm text-muted-foreground">
-                  ({primaryYarn.reviewCount.toLocaleString()} reviews)
-                </span>
-              </div>
+              {/* Fiber */}
+              <p className="text-sm text-muted-foreground mb-3">
+                {primaryYarn.fiber}
+              </p>
 
-              {/* Price */}
+              {/* Yardage & Colors */}
               <div className="flex items-baseline gap-3 mb-3">
-                <span className="text-2xl font-bold text-foreground">
-                  ${primaryYarn.price.toFixed(2)}
+                <span className="text-lg font-semibold text-foreground">
+                  {primaryYarn.yardage} yds/skein
                 </span>
-                <span className="text-sm text-muted-foreground">
-                  {primaryYarn.weightLabel} • {primaryYarn.colorCount} Colors
-                </span>
+                {primaryYarn.colorCount && (
+                  <span className="text-sm text-muted-foreground">
+                    • {primaryYarn.colorCount} Colors
+                  </span>
+                )}
               </div>
 
-              {/* Traits */}
+              {/* Tags */}
               <div className="flex flex-wrap gap-2 mb-4">
-                {primaryYarn.traits.map((trait, i) => (
+                {primaryYarn.tags.slice(0, 4).map((tag, i) => (
                   <span 
                     key={i}
-                    className="bg-secondary text-secondary-foreground text-xs px-2.5 py-1 rounded"
+                    className="bg-secondary text-secondary-foreground text-xs px-2.5 py-1 rounded capitalize"
                   >
-                    {trait}
+                    {tag}
                   </span>
                 ))}
               </div>
@@ -141,12 +124,12 @@ export function QuizResults({
 
               {/* CTA */}
               <a
-                href={primaryYarn.url}
+                href={primaryUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-quiz-primary text-center flex items-center justify-center gap-2"
               >
-                Shop {primaryYarn.name}
+                Shop {primaryYarn.name.replace('Mary Maxim ', '')}
                 <ExternalLink className="w-4 h-4" />
               </a>
             </div>
