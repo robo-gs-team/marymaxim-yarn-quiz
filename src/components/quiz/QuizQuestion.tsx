@@ -65,7 +65,7 @@ export function QuizQuestion({
     // For single-select, auto-advance after a brief delay
     if (!question.multiSelect && newSelected.length > 0) {
       onAnswer(newSelected[0]);
-      setTimeout(() => onNext(), 300);
+      setTimeout(() => onNext(), 250);
     } else {
       onAnswer(newSelected);
     }
@@ -75,9 +75,9 @@ export function QuizQuestion({
   const hasSelection = selected.length > 0;
 
   return (
-    <div className="min-h-screen bg-cream flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col">
       {/* Progress bar */}
-      <div className="bg-card border-b border-border/50 px-4 py-4 sticky top-0 z-10">
+      <div className="bg-background border-b border-border px-4 py-4 sticky top-0 z-10">
         <div className="max-w-2xl mx-auto">
           <QuizProgress currentStep={currentStep} totalSteps={totalSteps} />
         </div>
@@ -87,17 +87,17 @@ export function QuizQuestion({
       <div className="flex-1 flex items-center justify-center p-4 py-8">
         <div 
           className={cn(
-            "max-w-2xl w-full transition-all duration-400",
-            isAnimating ? "opacity-0 translate-y-4" : "opacity-100 translate-y-0"
+            "max-w-2xl w-full transition-all duration-300",
+            isAnimating ? "opacity-0 translate-y-3" : "opacity-100 translate-y-0"
           )}
         >
           {/* Question text */}
           <div className="text-center mb-8">
-            <h2 className="font-display text-2xl md:text-3xl lg:text-4xl font-semibold text-foreground mb-3">
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
               {question.question}
             </h2>
             {question.subtitle && (
-              <p className="text-muted-foreground text-lg">
+              <p className="text-muted-foreground">
                 {question.subtitle}
               </p>
             )}
@@ -116,7 +116,7 @@ export function QuizQuestion({
                 option={option}
                 isSelected={isSelected(option.id)}
                 onClick={() => handleOptionClick(option.id)}
-                delay={index * 50}
+                delay={index * 40}
               />
             ))}
           </div>
@@ -131,7 +131,7 @@ export function QuizQuestion({
       </div>
 
       {/* Navigation buttons */}
-      <div className="bg-card border-t border-border/50 px-4 py-4 sticky bottom-0">
+      <div className="bg-background border-t border-border px-4 py-4 sticky bottom-0">
         <div className="max-w-2xl mx-auto flex justify-between items-center">
           <Button
             variant="ghost"
@@ -171,18 +171,11 @@ function OptionButton({ option, isSelected, onClick, delay }: OptionButtonProps)
     <button
       onClick={onClick}
       className={cn(
-        "btn-quiz-option flex items-start gap-4 group animate-slide-up",
+        "btn-quiz-option flex items-center gap-3 group animate-slide-up",
         isSelected && "btn-quiz-option-selected"
       )}
       style={{ animationDelay: `${delay}ms` }}
     >
-      {/* Icon */}
-      {option.icon && (
-        <span className="text-2xl flex-shrink-0 mt-0.5">
-          {option.icon}
-        </span>
-      )}
-
       {/* Content */}
       <div className="flex-1 text-left">
         <div className="font-semibold text-foreground group-hover:text-primary transition-colors">
@@ -197,13 +190,13 @@ function OptionButton({ option, isSelected, onClick, delay }: OptionButtonProps)
 
       {/* Checkmark */}
       <div className={cn(
-        "w-6 h-6 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all",
+        "w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all",
         isSelected 
           ? "border-primary bg-primary" 
           : "border-border group-hover:border-primary/50"
       )}>
         {isSelected && (
-          <Check className="w-4 h-4 text-primary-foreground" />
+          <Check className="w-3 h-3 text-primary-foreground" />
         )}
       </div>
     </button>

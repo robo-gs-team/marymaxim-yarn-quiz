@@ -17,8 +17,7 @@ export function YarnCard({ yarn, variant = 'secondary', className }: YarnCardPro
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "product-card block",
-        isPrimary ? "hover:shadow-xl" : "hover:shadow-lg",
+        "product-card block group",
         className
       )}
     >
@@ -30,18 +29,18 @@ export function YarnCard({ yarn, variant = 'secondary', className }: YarnCardPro
         <img
           src={yarn.image}
           alt={yarn.name}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
         
         {/* Badges */}
-        <div className="absolute top-3 left-3 flex flex-wrap gap-2">
+        <div className="absolute top-2 left-2 flex flex-wrap gap-1.5">
           {yarn.isExclusive && (
-            <span className="bg-primary text-primary-foreground text-xs font-semibold px-2 py-1 rounded-full">
+            <span className="bg-primary text-primary-foreground text-xs font-semibold px-2 py-0.5 rounded">
               Exclusive
             </span>
           )}
           {yarn.originalPrice && (
-            <span className="bg-accent text-accent-foreground text-xs font-semibold px-2 py-1 rounded-full">
+            <span className="bg-primary text-primary-foreground text-xs font-semibold px-2 py-0.5 rounded">
               Sale
             </span>
           )}
@@ -49,28 +48,28 @@ export function YarnCard({ yarn, variant = 'secondary', className }: YarnCardPro
       </div>
 
       {/* Content */}
-      <div className={cn("p-4", isPrimary && "p-5")}>
+      <div className="p-3">
         {/* Brand */}
-        <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">
+        <p className="text-xs text-muted-foreground mb-0.5">
           {yarn.brand}
         </p>
 
         {/* Name */}
         <h3 className={cn(
-          "font-display font-semibold text-foreground line-clamp-1",
-          isPrimary ? "text-xl" : "text-lg"
+          "font-semibold text-foreground line-clamp-1 group-hover:text-primary transition-colors",
+          isPrimary ? "text-lg" : "text-base"
         )}>
           {yarn.name}
         </h3>
 
         {/* Rating */}
-        <div className="flex items-center gap-1.5 mt-2">
+        <div className="flex items-center gap-1 mt-1">
           <div className="flex items-center">
             {[...Array(5)].map((_, i) => (
               <Star
                 key={i}
                 className={cn(
-                  "w-4 h-4",
+                  "w-3.5 h-3.5",
                   i < Math.floor(yarn.rating)
                     ? "text-rating-filled fill-rating-filled"
                     : "text-rating-empty stroke-rating-empty"
@@ -78,41 +77,41 @@ export function YarnCard({ yarn, variant = 'secondary', className }: YarnCardPro
               />
             ))}
           </div>
-          <span className="text-sm text-muted-foreground">
+          <span className="text-xs text-muted-foreground">
             ({yarn.reviewCount.toLocaleString()})
           </span>
         </div>
 
         {/* Price and weight */}
-        <div className="flex items-baseline justify-between mt-3">
-          <div className="flex items-baseline gap-2">
+        <div className="flex items-baseline justify-between mt-2">
+          <div className="flex items-baseline gap-1.5">
             <span className={cn(
               "font-bold text-foreground",
-              isPrimary ? "text-2xl" : "text-xl"
+              isPrimary ? "text-xl" : "text-lg"
             )}>
               ${yarn.price.toFixed(2)}
             </span>
             {yarn.originalPrice && (
-              <span className="text-sm text-muted-foreground line-through">
+              <span className="text-xs text-muted-foreground line-through">
                 ${yarn.originalPrice.toFixed(2)}
               </span>
             )}
           </div>
-          <span className="text-sm text-muted-foreground">
+          <span className="text-xs text-muted-foreground">
             {yarn.weightLabel}
           </span>
         </div>
 
         {/* Color count */}
-        <p className="text-sm text-muted-foreground mt-2">
+        <p className="text-xs text-muted-foreground mt-1">
           {yarn.colorCount} colors available
         </p>
 
         {/* Shop link for primary */}
         {isPrimary && (
-          <div className="mt-4 flex items-center gap-2 text-primary font-semibold">
+          <div className="mt-3 flex items-center gap-1.5 text-primary font-semibold text-sm">
             <span>Shop Now</span>
-            <ExternalLink className="w-4 h-4" />
+            <ExternalLink className="w-3.5 h-3.5" />
           </div>
         )}
       </div>
