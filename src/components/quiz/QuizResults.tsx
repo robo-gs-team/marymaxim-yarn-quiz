@@ -79,7 +79,7 @@ export function QuizResults({
               <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">
                 Weight {primaryYarn.weight} • {primaryYarn.weightName}
               </p>
-              <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
+              <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2 font-heading">
                 {primaryYarn.name}
               </h1>
 
@@ -139,7 +139,7 @@ export function QuizResults({
         {/* Alternate recommendations */}
         {alternateYarns.length > 0 && (
           <div className="mb-6 animate-slide-up animation-delay-200">
-            <h2 className="text-xl font-bold text-foreground mb-4">
+            <h2 className="text-xl font-bold text-foreground mb-4 font-heading">
               Also Great For You
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -152,7 +152,7 @@ export function QuizResults({
 
         {/* Free patterns CTA */}
         <div className="quiz-card p-5 text-center mb-6 animate-slide-up animation-delay-300">
-          <h3 className="text-lg font-bold text-foreground mb-2">
+          <h3 className="text-lg font-bold text-foreground mb-2 font-heading">
             Ready to Start?
           </h3>
           <p className="text-sm text-muted-foreground mb-3">

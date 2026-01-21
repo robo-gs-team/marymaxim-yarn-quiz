@@ -99,7 +99,7 @@ export function QuizQuestion({
         >
           {/* Question text */}
           <div className="text-center mb-6">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2 font-heading">
               {question.question}
             </h2>
             {question.subtitle && (

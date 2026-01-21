@@ -62,7 +62,7 @@ export function LoadingAnimation({ onComplete }: LoadingAnimationProps) {
         </div>
 
         {/* Progress percentage */}
-        <div className="text-3xl font-bold text-foreground mb-2">
+        <div className="text-3xl font-bold text-foreground mb-2 font-heading">
           {progress}%
         </div>
 
