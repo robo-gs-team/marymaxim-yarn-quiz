@@ -170,7 +170,40 @@ export const quizQuestions: QuizQuestion[] = [
       { id: 'premium', label: "Premium or luxury feel" },
     ],
   },
-  // Question 6: Recipient
+  // Question 6: Wear & Use (NEW - from blog article)
+  {
+    id: 'wear-use',
+    question: "What matters most for how this will be worn or used?",
+    subtitle: "This helps us match the right fiber properties",
+    displayStyle: 'list',
+    options: [
+      { 
+        id: 'durability', 
+        label: "Durability", 
+        description: "Will get heavy use or frequent washing" 
+      },
+      { 
+        id: 'breathability', 
+        label: "Breathability", 
+        description: "For warmer weather or layering" 
+      },
+      { 
+        id: 'drape', 
+        label: "Nice drape", 
+        description: "Soft and flowy, not stiff" 
+      },
+      { 
+        id: 'structure', 
+        label: "Structure", 
+        description: "Holds its shape well" 
+      },
+      { 
+        id: 'comfortable', 
+        label: "Not sure — just comfortable!" 
+      },
+    ],
+  },
+  // Question 7: Recipient
   {
     id: 'recipient',
     question: "Who will use the finished item?",
@@ -183,7 +216,7 @@ export const quizQuestions: QuizQuestion[] = [
       { id: 'charity', label: "Charity / donation" },
     ],
   },
-  // Question 7: Color Preference
+  // Question 8: Color Preference
   {
     id: 'color',
     question: "What kind of colors are you drawn to?",
@@ -224,18 +257,37 @@ export const quizQuestions: QuizQuestion[] = [
       },
     ],
   },
-  // Question 8: Sensitivities (skipped for beginners)
+  // Question 9: Fiber Preferences (enhanced from sensitivities)
   {
-    id: 'sensitivities',
-    question: "Any fiber sensitivities to consider?",
-    subtitle: "We'll filter out yarns that might cause irritation",
+    id: 'fiber-preferences',
+    question: "Do you have any fiber preferences or sensitivities?",
+    subtitle: "We'll match you with the right materials",
     skipForBeginners: true,
     displayStyle: 'list',
     options: [
-      { id: 'none', label: "None that I know of" },
-      { id: 'wool-sensitive', label: "Sensitive to wool / animal fibers" },
-      { id: 'hypoallergenic', label: "Prefer hypoallergenic options" },
-      { id: 'safe', label: "Not sure — keep it safe" },
+      { 
+        id: 'natural', 
+        label: "I prefer natural fibers", 
+        description: "Wool, alpaca, cotton, silk" 
+      },
+      { 
+        id: 'synthetic', 
+        label: "I prefer easy-care synthetics", 
+        description: "Acrylic — durable and machine washable" 
+      },
+      { 
+        id: 'wool-sensitive', 
+        label: "I'm sensitive to wool", 
+        description: "Avoid animal fibers" 
+      },
+      { 
+        id: 'hypoallergenic', 
+        label: "I need hypoallergenic options" 
+      },
+      { 
+        id: 'no-preference', 
+        label: "No preference — surprise me!" 
+      },
     ],
   },
 ];

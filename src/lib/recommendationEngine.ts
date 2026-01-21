@@ -6,8 +6,9 @@ export interface QuizAnswers {
   'project-type'?: string;
   'technique'?: string;
   'priorities'?: string[];
+  'wear-use'?: string;
   'recipient'?: string;
-  'sensitivities'?: string;
+  'fiber-preferences'?: string;
   'color'?: string;
   'timeline'?: string;
 }
@@ -88,6 +89,59 @@ const colorMapping: Record<string, string[]> = {
   "open": [] // no filter
 };
 
+// Wear & Use mapping (from blog article - Factors 1-3)
+const wearUseMapping: Record<string, { yarns: string[]; reason: string }> = {
+  "durability": { 
+    yarns: ["starlette", "maximum-value", "titan", "anti-pill-worsted"], 
+    reason: "durable and long-lasting" 
+  },
+  "breathability": { 
+    yarns: ["home", "mellowspun-dk", "best-value"], 
+    reason: "breathable for year-round comfort" 
+  },
+  "drape": { 
+    yarns: ["silk-merino-sock", "mellowspun-dk", "babys-best", "lullaby"], 
+    reason: "beautiful drape" 
+  },
+  "structure": { 
+    yarns: ["aran-irish-tweed", "aran-irish-twist", "titan", "home"], 
+    reason: "holds its shape beautifully" 
+  },
+  "comfortable": { 
+    yarns: [], 
+    reason: "" 
+  }
+};
+
+// Fiber preference mapping (from blog article - Step 1)
+const fiberPreferenceMapping: Record<string, { boost: string[]; filter: string[]; reason: string }> = {
+  "natural": { 
+    boost: ["natural-alpaca-tweed", "silk-merino-sock", "home", "aran-irish-tweed"], 
+    filter: [],
+    reason: "made with natural fibers" 
+  },
+  "synthetic": { 
+    boost: ["starlette", "mellowspun-dk", "maximum-value", "titan", "twinkle"], 
+    filter: [],
+    reason: "easy-care synthetic fiber" 
+  },
+  "wool-sensitive": { 
+    boost: ["starlette", "mellowspun-dk", "maximum-value"], 
+    filter: ["wool", "alpaca", "merino"],
+    reason: "wool-free" 
+  },
+  "hypoallergenic": { 
+    boost: ["starlette", "mellowspun-dk", "maximum-value", "babys-best"], 
+    filter: ["wool", "alpaca"],
+    reason: "hypoallergenic" 
+  },
+  "no-preference": { 
+    boost: [], 
+    filter: [],
+    reason: "" 
+  }
+};
+
 export function generateRecommendations(answers: QuizAnswers): {
   primary: Yarn;
   alternates: Yarn[];
@@ -103,8 +157,9 @@ export function generateRecommendations(answers: QuizAnswers): {
   const projectType = answers['project-type'];
   const technique = answers['technique'];
   const priorities = answers['priorities'] || [];
+  const wearUse = answers['wear-use'];
   const recipient = answers['recipient'];
-  const sensitivities = answers['sensitivities'];
+  const fiberPrefs = answers['fiber-preferences'];
   const timeline = answers['timeline'];
   const colorPref = answers['color'];
 
@@ -174,19 +229,42 @@ export function generateRecommendations(answers: QuizAnswers): {
       }
     }
 
-    // 6. Sensitivity filtering
-    if (sensitivities === 'wool-sensitive' || sensitivities === 'hypoallergenic' || sensitivities === 'safe') {
-      if (yarn.fiber.toLowerCase().includes('wool') || 
-          yarn.fiber.toLowerCase().includes('alpaca') ||
-          yarn.fiber.toLowerCase().includes('merino')) {
-        scoredYarn.score -= 100; // Effectively exclude
-      } else if (yarn.fiber.toLowerCase().includes('acrylic')) {
-        scoredYarn.score += 10;
-        scoredYarn.matchReasons.push('hypoallergenic');
+    // 6. Wear & Use preferences (from blog article)
+    if (wearUse && wearUseMapping[wearUse]) {
+      const { yarns, reason } = wearUseMapping[wearUse];
+      if (yarns.includes(yarn.id)) {
+        scoredYarn.score += 15;
+        if (reason) {
+          scoredYarn.matchReasons.push(reason);
+        }
       }
     }
 
-    // 7. Timeline weight adjustment
+    // 7. Fiber preference scoring (from blog article)
+    if (fiberPrefs && fiberPreferenceMapping[fiberPrefs]) {
+      const { boost, filter, reason } = fiberPreferenceMapping[fiberPrefs];
+      
+      // Apply filter (exclude wool/alpaca for sensitive users)
+      if (filter.length > 0) {
+        const fiberLower = yarn.fiber.toLowerCase();
+        const shouldExclude = filter.some(f => fiberLower.includes(f));
+        if (shouldExclude) {
+          scoredYarn.score -= 100; // Effectively exclude
+        } else if (yarn.fiber.toLowerCase().includes('acrylic')) {
+          scoredYarn.score += 10;
+        }
+      }
+      
+      // Apply boost for preferred fiber types
+      if (boost.includes(yarn.id)) {
+        scoredYarn.score += 12;
+        if (reason) {
+          scoredYarn.matchReasons.push(reason);
+        }
+      }
+    }
+
+    // 8. Timeline weight adjustment
     if (timeline && timelineAdjustment[timeline]) {
       const { preferWeights, boost } = timelineAdjustment[timeline];
       if (preferWeights.includes(yarn.weight)) {
@@ -200,13 +278,13 @@ export function generateRecommendations(answers: QuizAnswers): {
       }
     }
 
-    // 8. Color preference matching
+    // 9. Color preference matching
     if (colorPref && colorMapping[colorPref]?.includes(yarn.id)) {
       scoredYarn.score += 10;
       scoredYarn.matchReasons.push('matches your color style');
     }
 
-    // 9. Flagship bonus
+    // 10. Flagship bonus
     if (yarn.flagship) {
       scoredYarn.score += 5;
     }
@@ -236,6 +314,8 @@ function generateMatchReasonText(scoredYarn: ScoredYarn, answers: QuizAnswers): 
   const recipient = answers['recipient'];
   const timeline = answers['timeline'];
   const technique = answers['technique'];
+  const wearUse = answers['wear-use'];
+  const fiberPrefs = answers['fiber-preferences'];
 
   const projectNames: Record<string, string> = {
     'blanket': 'blanket',
@@ -260,6 +340,31 @@ function generateMatchReasonText(scoredYarn: ScoredYarn, answers: QuizAnswers): 
     return `For your little one, ${yarn.name} is the perfect choice. Made from ${yarn.fiber}, it's ${yarn.care.toLowerCase()} — essential for baby items!`;
   }
 
+  // New: Fiber education from blog article
+  if (fiberPrefs === 'natural' && matchReasons.includes('made with natural fibers')) {
+    const fiberType = yarn.fiber.toLowerCase().includes('alpaca') ? 'alpaca' : 
+                     yarn.fiber.toLowerCase().includes('wool') ? 'wool' : 
+                     yarn.fiber.toLowerCase().includes('cotton') ? 'cotton' : 'natural fiber';
+    return `${yarn.name} features ${fiberType} — known for exceptional warmth, breathability, and a premium hand-feel. Perfect for your ${projectName}!`;
+  }
+
+  if (fiberPrefs === 'synthetic' && matchReasons.includes('easy-care synthetic fiber')) {
+    return `${yarn.name} is 100% acrylic, making it durable, affordable, and machine washable. Great for practical ${projectName}s that need easy care!`;
+  }
+
+  // New: Wear & use education from blog article
+  if (wearUse === 'durability' && matchReasons.includes('durable and long-lasting')) {
+    return `${yarn.name} is built to last! Its sturdy construction means your ${projectName} will hold up beautifully to wear and washing.`;
+  }
+
+  if (wearUse === 'breathability' && matchReasons.includes('breathable for year-round comfort')) {
+    return `${yarn.name} offers excellent breathability, making your ${projectName} comfortable in warmer weather or as a layering piece.`;
+  }
+
+  if (wearUse === 'drape' && matchReasons.includes('beautiful drape')) {
+    return `${yarn.name} has a lovely drape that flows beautifully — perfect for creating a ${projectName} with elegant movement.`;
+  }
+
   if (matchReasons.includes('budget-friendly')) {
     return `Get the most yarn for your money with ${yarn.name}. With ${yarn.yardage} yards per skein, you'll have plenty for your ${projectName} without breaking the bank.`;
   }
@@ -268,7 +373,7 @@ function generateMatchReasonText(scoredYarn: ScoredYarn, answers: QuizAnswers): 
     return `Want fast results? ${yarn.name} in ${yarn.weightName} weight will help you finish your ${projectName} in no time. The chunky weight means fewer stitches and faster progress!`;
   }
 
-  if (matchReasons.includes('hypoallergenic')) {
+  if (matchReasons.includes('hypoallergenic') || matchReasons.includes('wool-free')) {
     return `We've matched you with ${yarn.name}, a ${yarn.fiber} option that's gentle on sensitive skin. ${yarn.care} makes it practical too.`;
   }
 
