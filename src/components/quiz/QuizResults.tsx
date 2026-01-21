@@ -3,6 +3,7 @@ import { YarnCard } from './YarnCard';
 import { Button } from '@/components/ui/button';
 import { Check, RotateCcw, Share2, ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { getYarnImage, yarnPlaceholderImage } from '@/lib/yarnImages';
 
 interface QuizResultsProps {
   primaryYarn: Yarn;
@@ -52,8 +53,13 @@ export function QuizResults({
             <div className="relative">
               <div className="aspect-square rounded-lg overflow-hidden bg-muted">
                 <img
-                  src={primaryYarn.image}
+                  src={getYarnImage(primaryYarn.id, primaryYarn.image)}
                   alt={primaryYarn.name}
+                  loading="eager"
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    if (img.src !== yarnPlaceholderImage) img.src = yarnPlaceholderImage;
+                  }}
                   className="w-full h-full object-cover"
                 />
               </div>
