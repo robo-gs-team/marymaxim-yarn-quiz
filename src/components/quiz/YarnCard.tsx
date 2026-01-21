@@ -1,6 +1,7 @@
 import { Yarn } from '@/data/yarnDatabase';
 import { Star, ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { getYarnImage, yarnPlaceholderImage } from '@/lib/yarnImages';
 
 interface YarnCardProps {
   yarn: Yarn;
@@ -27,8 +28,13 @@ export function YarnCard({ yarn, variant = 'secondary', className }: YarnCardPro
         isPrimary ? "aspect-square" : "aspect-[4/3]"
       )}>
         <img
-          src={yarn.image}
+          src={getYarnImage(yarn.id, yarn.image)}
           alt={yarn.name}
+          loading="lazy"
+          onError={(e) => {
+            const img = e.currentTarget;
+            if (img.src !== yarnPlaceholderImage) img.src = yarnPlaceholderImage;
+          }}
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
         
