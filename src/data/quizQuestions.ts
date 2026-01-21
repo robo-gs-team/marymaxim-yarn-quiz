@@ -34,6 +34,7 @@ export interface QuizQuestion {
 }
 
 export const quizQuestions: QuizQuestion[] = [
+  // Question 1: Skill Level (determines question path)
   {
     id: 'skill-level',
     question: "How would you describe your crafting experience?",
@@ -57,6 +58,7 @@ export const quizQuestions: QuizQuestion[] = [
       },
     ],
   },
+  // Question 2: Project Type (primary driver)
   {
     id: 'project-type',
     question: "What are you planning to make?",
@@ -113,6 +115,7 @@ export const quizQuestions: QuizQuestion[] = [
       },
     ],
   },
+  // Question 3: Technique (will be used for yarn filtering)
   {
     id: 'technique',
     question: "How will you be making it?",
@@ -137,6 +140,18 @@ export const quizQuestions: QuizQuestion[] = [
       },
     ],
   },
+  // Question 4: Timeline (moved earlier - affects weight recommendations significantly)
+  {
+    id: 'timeline',
+    question: "How quickly do you want to finish?",
+    displayStyle: 'list',
+    options: [
+      { id: 'fast', label: "Fast — I want a weekend project" },
+      { id: 'medium', label: "Medium — a few weeks is fine" },
+      { id: 'no-rush', label: "No rush — I'll work on it over time" },
+    ],
+  },
+  // Question 5: Priorities (updated options)
   {
     id: 'priorities',
     question: "What's most important for this project?",
@@ -150,10 +165,12 @@ export const quizQuestions: QuizQuestion[] = [
       { id: 'warmth', label: "Warmth and coziness" },
       { id: 'budget', label: "Budget-friendly" },
       { id: 'quick', label: "Quick to finish" },
+      { id: 'colors', label: "Lots of color choices" },
+      { id: 'texture', label: "Interesting texture (sparkle, tweed)" },
       { id: 'premium', label: "Premium or luxury feel" },
-      { id: 'eco', label: "Eco-friendly or natural fibers" },
     ],
   },
+  // Question 6: Recipient
   {
     id: 'recipient',
     question: "Who will use the finished item?",
@@ -166,19 +183,7 @@ export const quizQuestions: QuizQuestion[] = [
       { id: 'charity', label: "Charity / donation" },
     ],
   },
-  {
-    id: 'sensitivities',
-    question: "Any fiber sensitivities to consider?",
-    subtitle: "We'll filter out yarns that might cause irritation",
-    skipForBeginners: true,
-    displayStyle: 'list',
-    options: [
-      { id: 'none', label: "None that I know of" },
-      { id: 'wool-sensitive', label: "Sensitive to wool / animal fibers" },
-      { id: 'hypoallergenic', label: "Prefer hypoallergenic options" },
-      { id: 'safe', label: "Not sure — keep it safe" },
-    ],
-  },
+  // Question 7: Color Preference
   {
     id: 'color',
     question: "What kind of colors are you drawn to?",
@@ -219,14 +224,18 @@ export const quizQuestions: QuizQuestion[] = [
       },
     ],
   },
+  // Question 8: Sensitivities (skipped for beginners)
   {
-    id: 'timeline',
-    question: "How quickly do you want to finish?",
+    id: 'sensitivities',
+    question: "Any fiber sensitivities to consider?",
+    subtitle: "We'll filter out yarns that might cause irritation",
+    skipForBeginners: true,
     displayStyle: 'list',
     options: [
-      { id: 'fast', label: "Fast — I want a weekend project" },
-      { id: 'medium', label: "Medium — a few weeks is fine" },
-      { id: 'no-rush', label: "No rush — I'll work on it over time" },
+      { id: 'none', label: "None that I know of" },
+      { id: 'wool-sensitive', label: "Sensitive to wool / animal fibers" },
+      { id: 'hypoallergenic', label: "Prefer hypoallergenic options" },
+      { id: 'safe', label: "Not sure — keep it safe" },
     ],
   },
 ];
