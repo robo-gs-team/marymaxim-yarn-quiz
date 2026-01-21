@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import inspireImg from '@/assets/projects/inspire.jpg';
 
 interface LoadingAnimationProps {
   onComplete: () => void;
@@ -46,7 +47,7 @@ export function LoadingAnimation({ onComplete }: LoadingAnimationProps) {
         {/* Yarn image */}
         <div className="relative w-24 h-24 mx-auto mb-6">
           <img 
-            src="https://www.marymaxim.com/cdn/shop/files/Y51624.jpg?v=1746621853&width=460"
+            src={inspireImg}
             alt="Yarn"
             className="w-full h-full rounded-full object-cover shadow-md animate-pulse-soft"
           />

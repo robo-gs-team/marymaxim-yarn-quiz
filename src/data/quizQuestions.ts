@@ -1,3 +1,16 @@
+// Import project images
+import blanketImg from '@/assets/projects/blanket.jpg';
+import scarfImg from '@/assets/projects/scarf.jpg';
+import hatImg from '@/assets/projects/hat.jpg';
+import sweaterImg from '@/assets/projects/sweater.jpg';
+import babyImg from '@/assets/projects/baby.jpg';
+import homeImg from '@/assets/projects/home.jpg';
+import amigurumiImg from '@/assets/projects/amigurumi.jpg';
+import slippersImg from '@/assets/projects/slippers.jpg';
+import inspireImg from '@/assets/projects/inspire.jpg';
+import knittingImg from '@/assets/projects/knitting.jpg';
+import crochetImg from '@/assets/projects/crochet.jpg';
+
 export type SkillLevel = 'beginner' | 'intermediate' | 'experienced';
 
 export interface QuizOption {
@@ -53,50 +66,50 @@ export const quizQuestions: QuizQuestion[] = [
       { 
         id: 'blanket', 
         label: "Blanket or afghan",
-        image: "https://www.marymaxim.com/cdn/shop/files/49766web2.jpg?v=1714482497&width=460"
+        image: blanketImg
       },
       { 
         id: 'scarf', 
         label: "Scarf, cowl, or shawl",
-        image: "https://www.marymaxim.com/cdn/shop/files/1536web2.jpg?v=1690555286&width=460"
+        image: scarfImg
       },
       { 
         id: 'hat', 
         label: "Hat, mittens, or headband",
-        image: "https://www.marymaxim.com/cdn/shop/files/1527web2.jpg?v=1689081188&width=460"
+        image: hatImg
       },
       { 
         id: 'sweater', 
         label: "Sweater or cardigan",
-        image: "https://www.marymaxim.com/cdn/shop/files/GU519402web2.jpg?v=1723652212&width=460"
+        image: sweaterImg
       },
       { 
         id: 'baby', 
         label: "Baby items",
         description: "Blankets, booties, clothing",
-        image: "https://www.marymaxim.com/cdn/shop/files/42527web2.jpg?v=1724336428&width=460"
+        image: babyImg
       },
       { 
         id: 'home', 
         label: "Home décor",
         description: "Pillows, baskets, dishcloths",
-        image: "https://www.marymaxim.com/cdn/shop/files/GU519391web2.jpg?v=1722863509&width=460"
+        image: homeImg
       },
       { 
         id: 'amigurumi', 
         label: "Amigurumi or toys",
-        image: "https://www.marymaxim.com/cdn/shop/products/4916S.jpg?v=1681234149&width=460"
+        image: amigurumiImg
       },
       { 
         id: 'slippers', 
         label: "Slippers or socks",
-        image: "https://www.marymaxim.com/cdn/shop/files/1517web2.jpg?v=1688045645&width=460"
+        image: slippersImg
       },
       { 
         id: 'inspire', 
         label: "I'm not sure yet",
         description: "Inspire me!",
-        image: "https://www.marymaxim.com/cdn/shop/files/Y51624.jpg?v=1746621853&width=460"
+        image: inspireImg
       },
     ],
   },
@@ -109,18 +122,18 @@ export const quizQuestions: QuizQuestion[] = [
       { 
         id: 'knitting', 
         label: "Knitting",
-        image: "https://www.marymaxim.com/cdn/shop/files/GU519402web2.jpg?v=1723652212&width=460"
+        image: knittingImg
       },
       { 
         id: 'crochet', 
         label: "Crochet",
-        image: "https://www.marymaxim.com/cdn/shop/files/49766web2.jpg?v=1714482497&width=460"
+        image: crochetImg
       },
       { 
         id: 'both', 
         label: "I do both",
         description: "Haven't decided yet",
-        image: "https://www.marymaxim.com/cdn/shop/files/Y51624.jpg?v=1746621853&width=460"
+        image: inspireImg
       },
     ],
   },

@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button';
+import inspireImg from '@/assets/projects/inspire.jpg';
 
 interface QuizStartProps {
   onStart: () => void;
@@ -11,7 +12,7 @@ export function QuizStart({ onStart }: QuizStartProps) {
         {/* Hero Image */}
         <div className="mb-8">
           <img
-            src="https://www.marymaxim.com/cdn/shop/files/Y51624.jpg?v=1746621853&width=460"
+            src={inspireImg}
             alt="Colorful yarn skeins"
             className="w-32 h-32 mx-auto rounded-full object-cover shadow-lg border-4 border-primary/20"
           />
