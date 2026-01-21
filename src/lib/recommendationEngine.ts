@@ -25,7 +25,7 @@ const projectMapping: Record<string, string[]> = {
   "sweater": ["mellowspun-dk", "starlette", "aran-irish-tweed", "natural-alpaca-tweed"],
   "hat": ["starlette", "titan", "marvelous-chunky", "aspen"],
   "scarf": ["starlette", "titan", "marvelous-chunky", "aspen"],
-  "slippers": ["starlette", "titan", "marvelous-chunky"],
+  "slippers": ["starlette", "titan", "marvelous-chunky", "silk-merino-sock"],
   "amigurumi": ["twinkle", "mellowspun-dk"],
   "home": ["home", "titan", "starlette"],
   "inspire": ["starlette", "mellowspun-dk", "titan"]
@@ -39,7 +39,8 @@ const priorityMapping: Record<string, string[]> = {
   "easy-care": ["starlette", "mellowspun-dk", "titan"],
   "warmth": ["titan", "marvelous-chunky", "natural-alpaca-tweed"],
   "premium": ["natural-alpaca-tweed", "silk-merino-sock", "aran-irish-tweed"],
-  "eco": ["natural-alpaca-tweed", "home"]
+  "colors": ["starlette", "mellowspun-dk"],
+  "texture": ["starlette-sparkle", "glimmer", "aran-irish-tweed", "natural-alpaca-tweed", "starlette-ragg"]
 };
 
 // Recipient to yarn mapping
@@ -60,6 +61,22 @@ const timelineAdjustment: Record<string, { preferWeights: YarnWeight[]; boost: s
 
 // Beginner-friendly yarns
 const beginnerYarns = ["starlette", "titan", "maximum-value", "baby-value"];
+
+// Technique-based adjustments
+const techniqueMapping: Record<string, { boost: string[]; reason: string }> = {
+  "knitting": { 
+    boost: ["silk-merino-sock", "aran-irish-tweed", "aran-irish-twist"], 
+    reason: "great for knitting" 
+  },
+  "crochet": { 
+    boost: ["twinkle", "mellowspun-dk", "starlette"], 
+    reason: "crochet-friendly" 
+  },
+  "both": { 
+    boost: [], 
+    reason: "" 
+  }
+};
 
 // Color preference to yarn tags mapping
 const colorMapping: Record<string, string[]> = {
@@ -84,6 +101,7 @@ export function generateRecommendations(answers: QuizAnswers): {
 
   const skillLevel = answers['skill-level'] as SkillLevel;
   const projectType = answers['project-type'];
+  const technique = answers['technique'];
   const priorities = answers['priorities'] || [];
   const recipient = answers['recipient'];
   const sensitivities = answers['sensitivities'];
@@ -114,7 +132,18 @@ export function generateRecommendations(answers: QuizAnswers): {
       }
     }
 
-    // 3. Priority matching
+    // 3. Technique-based scoring
+    if (technique && techniqueMapping[technique]) {
+      const { boost, reason } = techniqueMapping[technique];
+      if (boost.includes(yarn.id)) {
+        scoredYarn.score += 10;
+        if (reason) {
+          scoredYarn.matchReasons.push(reason);
+        }
+      }
+    }
+
+    // 4. Priority matching
     priorities.forEach(priority => {
       if (priorityMapping[priority]?.includes(yarn.id)) {
         scoredYarn.score += 15;
@@ -125,13 +154,14 @@ export function generateRecommendations(answers: QuizAnswers): {
           'easy-care': 'easy care',
           'warmth': 'warm and cozy',
           'premium': 'premium quality',
-          'eco': 'natural fibers'
+          'colors': 'great color selection',
+          'texture': 'interesting texture'
         };
         scoredYarn.matchReasons.push(reasonMap[priority] || priority);
       }
     });
 
-    // 4. Recipient-specific adjustments
+    // 5. Recipient-specific adjustments
     if (recipient && recipientMapping[recipient]) {
       const preferredYarns = recipientMapping[recipient];
       if (preferredYarns?.includes(yarn.id)) {
@@ -144,7 +174,7 @@ export function generateRecommendations(answers: QuizAnswers): {
       }
     }
 
-    // 5. Sensitivity filtering
+    // 6. Sensitivity filtering
     if (sensitivities === 'wool-sensitive' || sensitivities === 'hypoallergenic' || sensitivities === 'safe') {
       if (yarn.fiber.toLowerCase().includes('wool') || 
           yarn.fiber.toLowerCase().includes('alpaca') ||
@@ -156,7 +186,7 @@ export function generateRecommendations(answers: QuizAnswers): {
       }
     }
 
-    // 6. Timeline weight adjustment
+    // 7. Timeline weight adjustment
     if (timeline && timelineAdjustment[timeline]) {
       const { preferWeights, boost } = timelineAdjustment[timeline];
       if (preferWeights.includes(yarn.weight)) {
@@ -170,13 +200,13 @@ export function generateRecommendations(answers: QuizAnswers): {
       }
     }
 
-    // 7. Color preference matching
+    // 8. Color preference matching
     if (colorPref && colorMapping[colorPref]?.includes(yarn.id)) {
       scoredYarn.score += 10;
-      scoredYarn.matchReasons.push('great color selection');
+      scoredYarn.matchReasons.push('matches your color style');
     }
 
-    // 8. Flagship bonus
+    // 9. Flagship bonus
     if (yarn.flagship) {
       scoredYarn.score += 5;
     }
@@ -205,6 +235,7 @@ function generateMatchReasonText(scoredYarn: ScoredYarn, answers: QuizAnswers): 
   const skillLevel = answers['skill-level'];
   const recipient = answers['recipient'];
   const timeline = answers['timeline'];
+  const technique = answers['technique'];
 
   const projectNames: Record<string, string> = {
     'blanket': 'blanket',
@@ -214,7 +245,7 @@ function generateMatchReasonText(scoredYarn: ScoredYarn, answers: QuizAnswers): 
     'baby': 'baby project',
     'home': 'home décor project',
     'amigurumi': 'amigurumi',
-    'slippers': 'slippers',
+    'slippers': 'slippers or socks',
     'inspire': 'project',
   };
 
@@ -239,6 +270,14 @@ function generateMatchReasonText(scoredYarn: ScoredYarn, answers: QuizAnswers): 
 
   if (matchReasons.includes('hypoallergenic')) {
     return `We've matched you with ${yarn.name}, a ${yarn.fiber} option that's gentle on sensitive skin. ${yarn.care} makes it practical too.`;
+  }
+
+  if (technique === 'crochet' && yarn.id === 'twinkle') {
+    return `Perfect for crochet! ${yarn.name} is ideal for amigurumi and detailed work. Its fine weight gives you excellent stitch definition.`;
+  }
+
+  if (technique === 'knitting' && yarn.id === 'silk-merino-sock') {
+    return `A knitter's dream! ${yarn.name} with its silk-merino blend is perfect for luxurious socks and shawls. The 400-yard skein goes a long way!`;
   }
 
   // Default match reason
