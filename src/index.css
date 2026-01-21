@@ -3,14 +3,14 @@
 @tailwind utilities;
 
 /* Mary Maxim Yarn Finder Quiz - Design System
-   Warm, approachable crafting aesthetic with heritage brand colors */
+   Clean, traditional e-commerce aesthetic matching marymaxim.com */
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap');
 
 @layer base {
   :root {
-    /* Core brand colors */
-    --background: 40 33% 98%;
+    /* Core brand colors - clean white e-commerce look */
+    --background: 0 0% 100%;
     --foreground: 0 0% 20%;
 
     --card: 0 0% 100%;
@@ -20,32 +20,32 @@
     --popover-foreground: 0 0% 20%;
 
     /* Mary Maxim Red - Primary brand color */
-    --primary: 350 74% 44%;
+    --primary: 350 70% 42%;
     --primary-foreground: 0 0% 100%;
 
-    /* Warm cream secondary */
-    --secondary: 40 30% 94%;
+    /* Light grey secondary */
+    --secondary: 0 0% 96%;
     --secondary-foreground: 0 0% 20%;
 
-    --muted: 40 20% 92%;
+    --muted: 0 0% 94%;
     --muted-foreground: 0 0% 45%;
 
-    /* Soft coral accent */
-    --accent: 15 70% 55%;
+    /* Red accent to match brand */
+    --accent: 350 70% 42%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 40 20% 88%;
-    --input: 40 20% 88%;
-    --ring: 350 74% 44%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 350 70% 42%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
     /* Extended palette for quiz */
-    --cream: 40 33% 96%;
-    --warm-grey: 30 10% 75%;
+    --cream: 0 0% 98%;
+    --warm-grey: 0 0% 75%;
     --success: 142 50% 45%;
     --success-foreground: 0 0% 100%;
 
@@ -61,39 +61,39 @@
 
     /* Custom rating star colors */
     --rating-filled: 43 96% 56%;
-    --rating-empty: 40 10% 85%;
+    --rating-empty: 0 0% 85%;
   }
 
   .dark {
-    --background: 0 0% 12%;
-    --foreground: 40 20% 95%;
+    --background: 0 0% 10%;
+    --foreground: 0 0% 95%;
 
-    --card: 0 0% 15%;
-    --card-foreground: 40 20% 95%;
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 95%;
 
-    --popover: 0 0% 15%;
-    --popover-foreground: 40 20% 95%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 95%;
 
-    --primary: 350 74% 50%;
+    --primary: 350 70% 50%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 20%;
-    --secondary-foreground: 40 20% 95%;
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 0 0% 95%;
 
-    --muted: 0 0% 22%;
-    --muted-foreground: 40 10% 65%;
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 65%;
 
-    --accent: 15 70% 55%;
+    --accent: 350 70% 50%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 62% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 25%;
-    --input: 0 0% 25%;
-    --ring: 350 74% 50%;
+    --border: 0 0% 22%;
+    --input: 0 0% 22%;
+    --ring: 350 70% 50%;
 
-    --cream: 0 0% 18%;
+    --cream: 0 0% 14%;
     --warm-grey: 0 0% 40%;
     --success: 142 50% 40%;
     --success-foreground: 0 0% 100%;
@@ -121,55 +121,51 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
-
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-display;
-  }
 }
 
 @layer components {
-  /* Quiz-specific button variants */
+  /* Quiz-specific button variants - matching Mary Maxim red CTAs */
   .btn-quiz-primary {
-    @apply bg-primary text-primary-foreground font-semibold px-8 py-4 rounded-xl
-           shadow-lg shadow-primary/20 transition-all duration-300
-           hover:shadow-xl hover:shadow-primary/30 hover:-translate-y-0.5
-           active:translate-y-0 active:shadow-md;
+    @apply bg-primary text-primary-foreground font-semibold px-8 py-4 rounded-md
+           transition-all duration-200
+           hover:bg-primary/90
+           active:bg-primary/95;
   }
 
   .btn-quiz-secondary {
-    @apply bg-secondary text-secondary-foreground font-medium px-6 py-3 rounded-lg
+    @apply bg-secondary text-secondary-foreground font-medium px-6 py-3 rounded-md
            border border-border transition-all duration-200
-           hover:bg-secondary/80 hover:border-primary/30;
+           hover:bg-muted hover:border-primary/30;
   }
 
   .btn-quiz-option {
-    @apply bg-card text-card-foreground font-medium px-5 py-4 rounded-xl
-           border-2 border-border transition-all duration-200 text-left
-           hover:border-primary/50 hover:bg-secondary/50
+    @apply bg-card text-card-foreground font-medium px-5 py-4 rounded-lg
+           border border-border transition-all duration-200 text-left
+           hover:border-primary/60 hover:bg-secondary/50
            focus:outline-none focus:ring-2 focus:ring-primary/30;
   }
 
   .btn-quiz-option-selected {
-    @apply border-primary bg-primary/5 shadow-md shadow-primary/10;
+    @apply border-primary bg-primary/5;
   }
 
-  /* Card styles */
+  /* Card styles - clean, minimal */
   .quiz-card {
-    @apply bg-card rounded-2xl shadow-xl shadow-foreground/5 border border-border/50;
+    @apply bg-card rounded-lg shadow-md border border-border;
   }
 
   .product-card {
-    @apply bg-card rounded-xl border border-border/50 overflow-hidden
-           transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+    @apply bg-card rounded-lg border border-border overflow-hidden
+           transition-all duration-200 hover:shadow-lg;
   }
 
   /* Progress bar */
   .progress-track {
-    @apply h-2 bg-muted rounded-full overflow-hidden;
+    @apply h-1.5 bg-muted rounded-full overflow-hidden;
   }
 
   .progress-fill {
-    @apply h-full bg-gradient-to-r from-primary to-accent rounded-full
+    @apply h-full bg-primary rounded-full
            transition-all duration-500 ease-out;
   }
 }
@@ -180,14 +176,9 @@
     text-wrap: balance;
   }
 
-  /* Gradient text */
-  .text-gradient-primary {
-    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
-  }
-
   /* Decorative yarn line */
   .yarn-line {
-    @apply h-1 bg-gradient-to-r from-primary via-accent to-primary rounded-full;
+    @apply h-0.5 bg-primary rounded-full;
   }
 
   /* Animation delays */
@@ -200,27 +191,27 @@
 
 /* Custom animations */
 @keyframes fade-in {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes fade-out {
   from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 0; transform: translateY(-8px); }
 }
 
 @keyframes scale-in {
-  from { opacity: 0; transform: scale(0.95); }
+  from { opacity: 0; transform: scale(0.97); }
   to { opacity: 1; transform: scale(1); }
 }
 
 @keyframes slide-up {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes slide-in-right {
-  from { opacity: 0; transform: translateX(24px); }
+  from { opacity: 0; transform: translateX(16px); }
   to { opacity: 1; transform: translateX(0); }
 }
 
@@ -234,40 +225,30 @@
   to { transform: rotate(360deg); }
 }
 
-@keyframes unwind {
-  0% { stroke-dashoffset: 300; }
-  100% { stroke-dashoffset: 0; }
-}
-
 @keyframes bounce-gentle {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-@keyframes wiggle {
-  0%, 100% { transform: rotate(-3deg); }
-  50% { transform: rotate(3deg); }
+  50% { transform: translateY(-6px); }
 }
 
 /* Animation classes */
 .animate-fade-in {
-  animation: fade-in 0.4s ease-out forwards;
+  animation: fade-in 0.3s ease-out forwards;
 }
 
 .animate-fade-out {
-  animation: fade-out 0.3s ease-out forwards;
+  animation: fade-out 0.25s ease-out forwards;
 }
 
 .animate-scale-in {
-  animation: scale-in 0.3s ease-out forwards;
+  animation: scale-in 0.25s ease-out forwards;
 }
 
 .animate-slide-up {
-  animation: slide-up 0.5s ease-out forwards;
+  animation: slide-up 0.4s ease-out forwards;
 }
 
 .animate-slide-in-right {
-  animation: slide-in-right 0.4s ease-out forwards;
+  animation: slide-in-right 0.3s ease-out forwards;
 }
 
 .animate-pulse-soft {
@@ -278,14 +259,6 @@
   animation: spin-slow 8s linear infinite;
 }
 
-.animate-unwind {
-  animation: unwind 2s ease-out forwards;
-}
-
 .animate-bounce-gentle {
   animation: bounce-gentle 2s ease-in-out infinite;
-}
-
-.animate-wiggle {
-  animation: wiggle 0.5s ease-in-out infinite;
 }

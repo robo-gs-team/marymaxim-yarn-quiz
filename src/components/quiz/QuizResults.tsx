@@ -1,7 +1,7 @@
 import { Yarn } from '@/data/yarnDatabase';
 import { YarnCard } from './YarnCard';
 import { Button } from '@/components/ui/button';
-import { Check, RotateCcw, Share2, BookOpen, ExternalLink } from 'lucide-react';
+import { Check, RotateCcw, Share2, ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface QuizResultsProps {
@@ -32,25 +32,25 @@ export function QuizResults({
   };
 
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="bg-card border-b border-border/50">
-        <div className="max-w-4xl mx-auto px-4 py-6 text-center">
-          <div className="inline-flex items-center gap-2 bg-success/10 text-success px-4 py-2 rounded-full mb-4 animate-scale-in">
-            <Check className="w-5 h-5" />
-            <span className="font-semibold">Your Perfect Yarn Match</span>
+      <div className="bg-background border-b border-border">
+        <div className="max-w-4xl mx-auto px-4 py-5 text-center">
+          <div className="inline-flex items-center gap-2 bg-success/10 text-success px-4 py-2 rounded-full mb-2 animate-scale-in">
+            <Check className="w-4 h-4" />
+            <span className="font-semibold text-sm">Your Perfect Yarn Match</span>
           </div>
         </div>
       </div>
 
       {/* Main content */}
-      <div className="max-w-4xl mx-auto px-4 py-8">
+      <div className="max-w-4xl mx-auto px-4 py-6">
         {/* Primary recommendation */}
-        <div className="quiz-card p-6 md:p-8 mb-8 animate-slide-up">
-          <div className="grid md:grid-cols-2 gap-8">
+        <div className="quiz-card p-5 md:p-6 mb-6 animate-slide-up">
+          <div className="grid md:grid-cols-2 gap-6">
             {/* Yarn image */}
             <div className="relative">
-              <div className="aspect-square rounded-xl overflow-hidden bg-muted">
+              <div className="aspect-square rounded-lg overflow-hidden bg-muted">
                 <img
                   src={primaryYarn.image}
                   alt={primaryYarn.name}
@@ -58,7 +58,7 @@ export function QuizResults({
                 />
               </div>
               {primaryYarn.isExclusive && (
-                <div className="absolute top-4 left-4 bg-primary text-primary-foreground text-sm font-semibold px-3 py-1.5 rounded-full">
+                <div className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded">
                   Mary Maxim Exclusive
                 </div>
               )}
@@ -66,21 +66,21 @@ export function QuizResults({
 
             {/* Yarn details */}
             <div className="flex flex-col">
-              <p className="text-sm font-medium text-muted-foreground uppercase tracking-wider mb-1">
+              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">
                 {primaryYarn.brand}
               </p>
-              <h1 className="font-display text-3xl md:text-4xl font-bold text-foreground mb-3">
+              <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
                 {primaryYarn.name}
               </h1>
 
               {/* Rating */}
-              <div className="flex items-center gap-2 mb-4">
+              <div className="flex items-center gap-2 mb-3">
                 <div className="flex items-center">
                   {[...Array(5)].map((_, i) => (
                     <svg
                       key={i}
                       className={cn(
-                        "w-5 h-5",
+                        "w-4 h-4",
                         i < Math.floor(primaryYarn.rating)
                           ? "text-rating-filled fill-rating-filled"
                           : "text-rating-empty"
@@ -92,27 +92,27 @@ export function QuizResults({
                     </svg>
                   ))}
                 </div>
-                <span className="text-muted-foreground">
+                <span className="text-sm text-muted-foreground">
                   ({primaryYarn.reviewCount.toLocaleString()} reviews)
                 </span>
               </div>
 
               {/* Price */}
-              <div className="flex items-baseline gap-3 mb-4">
-                <span className="text-3xl font-bold text-foreground">
+              <div className="flex items-baseline gap-3 mb-3">
+                <span className="text-2xl font-bold text-foreground">
                   ${primaryYarn.price.toFixed(2)}
                 </span>
-                <span className="text-muted-foreground">
+                <span className="text-sm text-muted-foreground">
                   {primaryYarn.weightLabel} • {primaryYarn.colorCount} Colors
                 </span>
               </div>
 
               {/* Traits */}
-              <div className="flex flex-wrap gap-2 mb-6">
+              <div className="flex flex-wrap gap-2 mb-4">
                 {primaryYarn.traits.map((trait, i) => (
                   <span 
                     key={i}
-                    className="bg-secondary text-secondary-foreground text-sm px-3 py-1 rounded-full"
+                    className="bg-secondary text-secondary-foreground text-xs px-2.5 py-1 rounded"
                   >
                     {trait}
                   </span>
@@ -120,12 +120,11 @@ export function QuizResults({
               </div>
 
               {/* Match reason */}
-              <div className="bg-primary/5 border border-primary/20 rounded-xl p-4 mb-6">
-                <h3 className="font-semibold text-foreground mb-2 flex items-center gap-2">
-                  <span className="text-primary">✨</span>
+              <div className="bg-secondary/50 border border-border rounded-lg p-4 mb-5">
+                <h3 className="font-semibold text-foreground mb-1 text-sm">
                   Why It's Your Match
                 </h3>
-                <p className="text-muted-foreground leading-relaxed">
+                <p className="text-sm text-muted-foreground leading-relaxed">
                   {matchReason}
                 </p>
               </div>
@@ -146,8 +145,8 @@ export function QuizResults({
 
         {/* Alternate recommendations */}
         {alternateYarns.length > 0 && (
-          <div className="mb-8 animate-slide-up animation-delay-200">
-            <h2 className="font-display text-2xl font-semibold text-foreground mb-4">
+          <div className="mb-6 animate-slide-up animation-delay-200">
+            <h2 className="text-xl font-bold text-foreground mb-4">
               Also Great For You
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -159,19 +158,18 @@ export function QuizResults({
         )}
 
         {/* Free patterns CTA */}
-        <div className="quiz-card p-6 text-center mb-8 animate-slide-up animation-delay-300">
-          <BookOpen className="w-10 h-10 text-primary mx-auto mb-3" />
-          <h3 className="font-display text-xl font-semibold text-foreground mb-2">
+        <div className="quiz-card p-5 text-center mb-6 animate-slide-up animation-delay-300">
+          <h3 className="text-lg font-bold text-foreground mb-2">
             Ready to Start?
           </h3>
-          <p className="text-muted-foreground mb-4">
+          <p className="text-sm text-muted-foreground mb-3">
             Browse our collection of free patterns perfect for your new yarn.
           </p>
           <a
             href="https://www.marymaxim.com/collections/free-patterns"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-primary font-semibold hover:underline"
+            className="inline-flex items-center gap-2 text-primary font-semibold hover:underline text-sm"
           >
             Explore Free Patterns
             <ExternalLink className="w-4 h-4" />
@@ -179,11 +177,12 @@ export function QuizResults({
         </div>
 
         {/* Action buttons */}
-        <div className="flex flex-wrap justify-center gap-4 animate-slide-up animation-delay-400">
+        <div className="flex flex-wrap justify-center gap-3 animate-slide-up animation-delay-400">
           <Button
             variant="outline"
             onClick={onRetake}
             className="flex items-center gap-2"
+            size="sm"
           >
             <RotateCcw className="w-4 h-4" />
             Retake Quiz
@@ -192,6 +191,7 @@ export function QuizResults({
             variant="outline"
             onClick={handleShare}
             className="flex items-center gap-2"
+            size="sm"
           >
             <Share2 className="w-4 h-4" />
             Share Results
@@ -199,15 +199,15 @@ export function QuizResults({
         </div>
 
         {/* Footer */}
-        <div className="mt-12 pt-8 border-t border-border/50 text-center">
-          <p className="text-sm text-muted-foreground mb-2">
+        <div className="mt-10 pt-6 border-t border-border text-center">
+          <p className="text-xs text-muted-foreground mb-1">
             Need help choosing? Our team is here for you.
           </p>
           <a
             href="https://www.marymaxim.com/pages/about-marymaxim"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-primary font-medium hover:underline"
+            className="text-xs text-primary font-medium hover:underline"
           >
             Contact Mary Maxim — Free Project Assistance Since 1956
           </a>
