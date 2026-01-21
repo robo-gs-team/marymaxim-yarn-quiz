@@ -28,10 +28,10 @@ export function QuizStart({ onStart }: QuizStartProps) {
         </div>
 
         {/* Header */}
-        <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
+        <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3 font-heading">
           Yarn Match
         </h1>
-        <p className="text-lg text-primary font-semibold mb-4">
+        <p className="text-lg text-primary font-semibold mb-4 font-heading tracking-wide">
           Find Your Perfect Yarn
         </p>
 

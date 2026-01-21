@@ -17,7 +17,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        sans: ['"Open Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Work Sans"', 'system-ui', 'sans-serif'],
+        heading: ['"Tenor Sans"', 'Georgia', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",
