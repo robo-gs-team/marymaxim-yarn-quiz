@@ -1,5 +1,6 @@
 import { Yarn } from '@/data/yarnDatabase';
 import { YarnCard } from './YarnCard';
+import { MaryMaximLogo } from './MaryMaximLogo';
 import { Button } from '@/components/ui/button';
 import { Check, RotateCcw, Share2, ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -34,12 +35,15 @@ export function QuizResults({
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
+      {/* Header with logo */}
       <div className="bg-background border-b border-border">
-        <div className="max-w-4xl mx-auto px-4 py-5 text-center">
-          <div className="inline-flex items-center gap-2 bg-success/10 text-success px-4 py-2 rounded-full mb-2 animate-scale-in">
-            <Check className="w-4 h-4" />
-            <span className="font-semibold text-sm">Your Perfect Yarn Match</span>
+        <div className="max-w-4xl mx-auto px-4 py-3">
+          <div className="flex items-center justify-between">
+            <MaryMaximLogo size="sm" />
+            <div className="inline-flex items-center gap-2 bg-success/10 text-success px-3 py-1.5 rounded-full animate-scale-in">
+              <Check className="w-3.5 h-3.5" />
+              <span className="font-semibold text-xs">Your Perfect Match</span>
+            </div>
           </div>
         </div>
       </div>

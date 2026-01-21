@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { QuizQuestion as QuizQuestionType, QuizOption } from '@/data/quizQuestions';
 import { QuizProgress } from './QuizProgress';
+import { MaryMaximLogo } from './MaryMaximLogo';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 
@@ -76,9 +77,13 @@ export function QuizQuestion({
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      {/* Progress bar */}
-      <div className="bg-background border-b border-border px-4 py-4 sticky top-0 z-10">
+      {/* Header with logo and progress */}
+      <div className="bg-background border-b border-border px-4 py-3 sticky top-0 z-10">
         <div className="max-w-3xl mx-auto">
+          <div className="flex items-center justify-between mb-3">
+            <MaryMaximLogo size="sm" />
+            <span className="text-xs text-muted-foreground">Step {currentStep} of {totalSteps}</span>
+          </div>
           <QuizProgress currentStep={currentStep} totalSteps={totalSteps} />
         </div>
       </div>

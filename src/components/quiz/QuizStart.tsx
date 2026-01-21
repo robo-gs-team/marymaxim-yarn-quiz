@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import inspireImg from '@/assets/projects/inspire.jpg';
+import { MaryMaximLogo } from './MaryMaximLogo';
 
 interface QuizStartProps {
   onStart: () => void;
@@ -7,8 +8,16 @@ interface QuizStartProps {
 
 export function QuizStart({ onStart }: QuizStartProps) {
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
-      <div className="max-w-xl w-full text-center animate-fade-in">
+    <div className="min-h-screen bg-background flex flex-col">
+      {/* Header with logo */}
+      <header className="border-b border-border px-4 py-3">
+        <div className="max-w-4xl mx-auto flex justify-center">
+          <MaryMaximLogo size="md" />
+        </div>
+      </header>
+
+      <div className="flex-1 flex items-center justify-center p-4">
+        <div className="max-w-xl w-full text-center animate-fade-in">
         {/* Hero Image */}
         <div className="mb-8">
           <img
@@ -73,6 +82,7 @@ export function QuizStart({ onStart }: QuizStartProps) {
               <div className="text-xs text-muted-foreground">Help</div>
             </div>
           </div>
+        </div>
         </div>
       </div>
     </div>
