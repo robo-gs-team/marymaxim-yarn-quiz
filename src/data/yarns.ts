@@ -148,14 +148,14 @@ export const YARNS: Yarn[] = [
     "price": 14.99
   },
   {
-    "id": "mary-maxim-aspen-ca",
+    "id": "mary-maxim-aspen-yarn",
     "name": "Aspen",
     "title": "Mary Maxim Aspen*",
     "fiber": "100% Acrylic",
     "fiber_category": "Acrylic",
     "weight": "5 Bulky",
     "weight_num": 5,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-aspen-ca",
+    "url": "https://www.marymaxim.ca/products/mary-maxim-aspen-yarn",
     "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y136_ballrev.jpg?v=1744207004",
     "price": 6.99
   },

@@ -45,7 +45,9 @@ function mapProjectType(answer?: string): string {
 }
 
 function mapCraftType(answer?: string): string {
-  return answer === 'knitting' ? 'Knit' : 'Crochet';
+  if (answer === 'knitting') return 'Knit';
+  if (answer === 'crochet') return 'Crochet';
+  return 'Both'; // "both" option or no answer
 }
 
 function mapTimeline(answer?: string): string {
@@ -100,58 +102,93 @@ function mapPriorities(answers?: string[]): string[] {
 
 function generateMatchReason(yarn: Yarn, answers: YarnQuizAnswers): string {
   const reasons: string[] = [];
+  const projectType = answers.projectType;
+  const timeline = answers.timeline;
   
-  // Fiber-based reasons
+  // Project-specific reasons
+  const projectReasons: Record<string, string> = {
+    'Blanket': `perfect for cozy blankets with its ${yarn.weight || 'versatile weight'}`,
+    'Scarf/Shawl': `creates beautiful scarves with excellent stitch definition`,
+    'Accessories': `ideal for accessories that need to hold their shape`,
+    'Sweater': `provides the right drape and comfort for wearable garments`,
+    'Baby': `gentle enough for baby-soft projects with easy care`,
+    'Home': `durable and easy to clean for home décor that lasts`,
+    'Toys': `holds stuffing well and creates defined shapes for amigurumi`,
+    'Socks/Slippers': `provides warmth and durability for cozy footwear`,
+  };
+  
+  if (projectType && projectReasons[projectType]) {
+    reasons.push(projectReasons[projectType]);
+  }
+  
+  // Timeline-based reasons
+  if (timeline === 'Fast' && yarn.weight_num && yarn.weight_num >= 5) {
+    reasons.push("its bulky weight means you'll see quick progress");
+  } else if (timeline === 'Slow' && yarn.weight_num && yarn.weight_num <= 3) {
+    reasons.push("its finer weight creates beautiful, detailed stitches");
+  }
+  
+  // Fiber-based reasons (tailored to priorities)
   if (yarn.fiber_category === 'Acrylic') {
     if (answers.priorities.includes('Easy care (machine wash & dry)')) {
-      reasons.push("It's machine washable and easy to care for");
+      reasons.push("it's completely machine washable for worry-free care");
+    } else if (answers.priorities.includes('Budget-friendly')) {
+      reasons.push("it offers excellent value without compromising quality");
+    } else if (answers.wearUse === 'Durability') {
+      reasons.push("it's built to last through heavy use and washing");
+    } else {
+      reasons.push("it's practical, durable, and easy to work with");
     }
-    if (answers.priorities.includes('Budget-friendly')) {
-      reasons.push("It's budget-friendly without sacrificing quality");
-    }
-    if (answers.wearUse === 'Durability') {
-      reasons.push("It's durable and can handle heavy use");
-    }
-  }
-  
-  if (yarn.fiber_category === 'Wool Blend' || yarn.fiber_category === 'Alpaca Blend') {
+  } else if (yarn.fiber_category === 'Wool Blend') {
     if (answers.priorities.includes('Warmth and coziness')) {
-      reasons.push("It's wonderfully warm and cozy");
+      reasons.push("the wool blend provides natural warmth and insulation");
+    } else if (answers.priorities.includes('Premium or luxury feel')) {
+      reasons.push("the natural fibers give it a premium hand feel");
+    } else {
+      reasons.push("the wool blend offers warmth with easy-care convenience");
     }
-    if (answers.priorities.includes('Premium or luxury feel')) {
-      reasons.push("It has a luxurious, premium feel");
-    }
-  }
-  
-  if (yarn.fiber_category === 'Cotton Blend') {
+  } else if (yarn.fiber_category === 'Alpaca Blend') {
+    reasons.push("alpaca is incredibly soft and warmer than wool");
+  } else if (yarn.fiber_category === 'Cotton Blend') {
     if (answers.wearUse === 'Breathability') {
-      reasons.push("It's breathable and perfect for warmer weather");
+      reasons.push("cotton is naturally breathable for year-round comfort");
+    } else {
+      reasons.push("cotton blend is crisp, cool, and perfect for warm-weather wear");
     }
   }
   
-  // Weight-based reasons
-  if (answers.timeline === 'Fast' && (yarn.weight_num === 5 || yarn.weight_num === 6)) {
-    reasons.push("The bulky weight means you'll finish faster");
-  }
-  
+  // Wear/Use specific additions
   if (answers.wearUse === 'Nice drape' && yarn.weight_num && yarn.weight_num <= 4) {
-    reasons.push("It has a beautiful drape");
+    reasons.push("it drapes beautifully for a flowing finish");
+  } else if (answers.wearUse === 'Structure' && yarn.weight_num && yarn.weight_num >= 4) {
+    reasons.push("it holds structure well for crisp, defined projects");
   }
   
-  if (answers.wearUse === 'Structure' && yarn.weight_num && yarn.weight_num >= 4) {
-    reasons.push("It holds its shape well");
+  // Priority-specific additions
+  if (answers.priorities.includes('Super soft against skin')) {
+    reasons.push("it's specially crafted for next-to-skin softness");
+  }
+  if (answers.priorities.includes('Lots of color choices')) {
+    reasons.push("it comes in a wide range of beautiful colors");
+  }
+  if (answers.priorities.includes('Interesting texture (sparkle, tweed)')) {
+    reasons.push("it adds visual interest with unique texture");
   }
   
-  // Default reason if none matched
+  // Build the final sentence
   if (reasons.length === 0) {
-    reasons.push(`${yarn.fiber_category} is a great choice for your project`);
+    return `${yarn.name} is a versatile choice that works beautifully for your project.`;
   }
   
-  // Combine reasons
-  if (reasons.length === 1) {
-    return reasons[0] + ".";
+  // Take the most relevant 2-3 reasons
+  const selectedReasons = reasons.slice(0, 3);
+  
+  if (selectedReasons.length === 1) {
+    return `We picked ${yarn.name} because ${selectedReasons[0]}.`;
   }
-  return reasons.slice(0, 2).join(", and ") + ".";
+  
+  const lastReason = selectedReasons.pop();
+  return `We picked ${yarn.name} because ${selectedReasons.join(', ')}, and ${lastReason}.`;
 }
 
 // ============ MAIN RECOMMENDATION FUNCTION ============

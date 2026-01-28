@@ -127,6 +127,11 @@ export const quizQuestions: QuizQuestion[] = [
         label: "Crochet",
         image: crochetImg
       },
+      { 
+        id: 'both', 
+        label: "I do both!",
+        description: "Show me options for either craft"
+      },
     ],
   },
   // Question 4: Timeline
