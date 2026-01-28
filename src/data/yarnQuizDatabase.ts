@@ -88,7 +88,7 @@ export const YARN_RANGES: YarnRange[] = [
       "Taupe",
       "Medium Blue"
     ],
-    "handle": "mary-maxim-titan-yarn",
+    "handle": "mary-maxim-titan-bulky-yarn",
     "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/titanball.jpg?v=1750866100",
     "price": 6.99
   },
