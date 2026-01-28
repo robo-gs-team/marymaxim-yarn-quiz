@@ -73,7 +73,6 @@ export function QuizQuestion({
 
   const displayStyle = question.displayStyle || 'list';
   const hasImages = question.options.some(o => o.image);
-  const hasSwatches = question.options.some(o => o.colorSwatches);
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -114,21 +113,6 @@ export function QuizQuestion({
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               {question.options.map((option, index) => (
                 <ImageOptionButton
-                  key={option.id}
-                  option={option}
-                  isSelected={isSelected(option.id)}
-                  onClick={() => handleOptionClick(option.id)}
-                  delay={index * 40}
-                />
-              ))}
-            </div>
-          )}
-
-          {/* Options - Color swatches */}
-          {displayStyle === 'color-swatches' && hasSwatches && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-w-2xl mx-auto">
-              {question.options.map((option, index) => (
-                <ColorSwatchButton
                   key={option.id}
                   option={option}
                   isSelected={isSelected(option.id)}
@@ -245,67 +229,6 @@ function ImageOptionButton({
           <Check className="w-4 h-4 text-primary-foreground" />
         </div>
       )}
-    </button>
-  );
-}
-
-// Color swatch button for color preferences
-function ColorSwatchButton({ 
-  option, 
-  isSelected, 
-  onClick, 
-  delay 
-}: { 
-  option: QuizOption; 
-  isSelected: boolean; 
-  onClick: () => void; 
-  delay: number;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      className={cn(
-        "btn-quiz-option flex items-center gap-3 animate-slide-up",
-        isSelected && "btn-quiz-option-selected"
-      )}
-      style={{ animationDelay: `${delay}ms` }}
-    >
-      {/* Color swatches */}
-      {option.colorSwatches && (
-        <div className="flex gap-1 flex-shrink-0">
-          {option.colorSwatches.slice(0, 5).map((color, i) => (
-            <div
-              key={i}
-              className="w-5 h-5 rounded-full border border-border/50 shadow-sm"
-              style={{ backgroundColor: color }}
-            />
-          ))}
-        </div>
-      )}
-
-      {/* Content */}
-      <div className="flex-1 text-left min-w-0">
-        <div className="font-semibold text-foreground text-sm">
-          {option.label}
-        </div>
-        {option.description && (
-          <div className="text-xs text-muted-foreground truncate">
-            {option.description}
-          </div>
-        )}
-      </div>
-
-      {/* Checkmark */}
-      <div className={cn(
-        "w-5 h-5 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all",
-        isSelected 
-          ? "border-primary bg-primary" 
-          : "border-border"
-      )}>
-        {isSelected && (
-          <Check className="w-3 h-3 text-primary-foreground" />
-        )}
-      </div>
     </button>
   );
 }

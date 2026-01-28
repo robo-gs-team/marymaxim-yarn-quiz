@@ -1,6 +1,4 @@
-import { Yarn } from '@/data/yarns';
-import { Kit, Pattern } from '@/data/yarnQuizDatabase';
-import { getProductUrl } from '@/lib/recommendationEngine';
+import { Yarn, Kit, Pattern } from '@/lib/recommendationEngine';
 import { getYarnImage } from '@/lib/yarnImages';
 import { PrimaryYarnCard } from './PrimaryYarnCard';
 import { ProductGrid } from './ProductGrid';
@@ -68,7 +66,7 @@ export function QuizResults({
             <div className="grid sm:grid-cols-2 gap-4">
             {alternateYarns.map((yarn) => {
               const alternateImage = getYarnImage(yarn.id, yarn.image ?? undefined);
-              const alternateUrl = yarn.url || getProductUrl(yarn);
+              const alternateUrl = yarn.url;
               return (
                 <a
                   key={yarn.id}

@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
-import { YARNS, KITS, PATTERNS } from '@/data/yarnQuizDatabase';
-import { getProductUrl } from '@/lib/recommendationEngine';
+import { YARNS } from '@/data/yarns';
+import { KITS } from '@/data/kits';
+import { PATTERNS } from '@/data/patterns';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -21,7 +22,6 @@ interface AuditItem {
   id: string;
   name: string;
   type: ProductType;
-  handle: string;
   url: string;
   status: LinkStatus;
   yarnRange?: string;
@@ -38,10 +38,9 @@ export default function LinkAudit() {
     YARNS.forEach(yarn => {
       allItems.push({
         id: yarn.id,
-        name: yarn.full_name,
+        name: yarn.title,
         type: 'yarn',
-        handle: yarn.handle,
-        url: yarn.url_us || getProductUrl(yarn),
+        url: yarn.url,
         status: 'untested',
       });
     });
@@ -52,8 +51,7 @@ export default function LinkAudit() {
         id: kit.id,
         name: kit.title,
         type: 'kit',
-        handle: kit.handle,
-        url: kit.url_us || getProductUrl(kit),
+        url: kit.url,
         status: 'untested',
         yarnRange: kit.yarn_range,
       });
@@ -65,8 +63,7 @@ export default function LinkAudit() {
         id: pattern.id,
         name: pattern.title,
         type: 'pattern',
-        handle: pattern.handle,
-        url: pattern.url_us || getProductUrl(pattern),
+        url: pattern.url,
         status: 'untested',
         yarnRange: pattern.yarn_range || undefined,
       });
@@ -79,7 +76,7 @@ export default function LinkAudit() {
     return items.filter(item => {
       const matchesSearch = 
         item.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        item.handle.toLowerCase().includes(searchTerm.toLowerCase());
+        item.url.toLowerCase().includes(searchTerm.toLowerCase());
       const matchesType = typeFilter === 'all' || item.type === typeFilter;
       const matchesStatus = statusFilter === 'all' || item.status === statusFilter;
       return matchesSearch && matchesType && matchesStatus;
@@ -107,8 +104,8 @@ export default function LinkAudit() {
   const exportBrokenLinks = () => {
     const broken = items.filter(i => i.status === 'error');
     const csv = [
-      'Type,Name,Handle,URL',
-      ...broken.map(i => `${i.type},"${i.name}",${i.handle},${i.url}`)
+      'Type,Name,URL',
+      ...broken.map(i => `${i.type},"${i.name}",${i.url}`)
     ].join('\n');
     
     const blob = new Blob([csv], { type: 'text/csv' });
@@ -207,7 +204,7 @@ export default function LinkAudit() {
           <div className="relative flex-1 min-w-[200px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
-              placeholder="Search by name or handle..."
+              placeholder="Search by name or URL..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="pl-9"
@@ -275,7 +272,6 @@ export default function LinkAudit() {
               <TableRow>
                 <TableHead className="w-24">Type</TableHead>
                 <TableHead>Name</TableHead>
-                <TableHead>Handle</TableHead>
                 <TableHead className="w-32">Status</TableHead>
                 <TableHead className="w-48">Actions</TableHead>
               </TableRow>
@@ -291,11 +287,6 @@ export default function LinkAudit() {
                         Uses: {item.yarnRange}
                       </div>
                     )}
-                  </TableCell>
-                  <TableCell>
-                    <code className="text-xs bg-muted px-2 py-1 rounded">
-                      {item.handle}
-                    </code>
                   </TableCell>
                   <TableCell>{getStatusBadge(item.status)}</TableCell>
                   <TableCell>

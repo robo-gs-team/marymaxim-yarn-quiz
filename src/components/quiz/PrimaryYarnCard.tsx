@@ -1,6 +1,5 @@
 import { ExternalLink } from 'lucide-react';
 import { Yarn } from '@/data/yarns';
-import { getProductUrl } from '@/lib/recommendationEngine';
 import { getYarnImage } from '@/lib/yarnImages';
 
 interface PrimaryYarnCardProps {
@@ -9,7 +8,7 @@ interface PrimaryYarnCardProps {
 }
 
 export function PrimaryYarnCard({ yarn, matchReason }: PrimaryYarnCardProps) {
-  const url = yarn.url || getProductUrl(yarn);
+  const url = yarn.url;
   // Use local image asset if available, otherwise use the image URL from database
   const yarnImage = getYarnImage(yarn.id, yarn.image ?? undefined);
 

@@ -11,15 +11,11 @@ import inspireImg from '@/assets/projects/inspire.jpg';
 import knittingImg from '@/assets/projects/knitting.jpg';
 import crochetImg from '@/assets/projects/crochet.jpg';
 
-export type SkillLevel = 'beginner' | 'intermediate' | 'experienced';
-
 export interface QuizOption {
   id: string;
   label: string;
   description?: string;
   image?: string;
-  colorSwatches?: string[]; // For color options - array of hex colors
-  effect?: string;
 }
 
 export interface QuizQuestion {
@@ -29,12 +25,11 @@ export interface QuizQuestion {
   multiSelect?: boolean;
   maxSelections?: number;
   options: QuizOption[];
-  skipForBeginners?: boolean;
-  displayStyle?: 'list' | 'grid' | 'color-swatches';
+  displayStyle?: 'list' | 'grid';
 }
 
 export const quizQuestions: QuizQuestion[] = [
-  // Question 1: Skill Level (determines question path)
+  // Question 1: Experience
   {
     id: 'skill-level',
     question: "How would you describe your crafting experience?",
@@ -58,7 +53,7 @@ export const quizQuestions: QuizQuestion[] = [
       },
     ],
   },
-  // Question 2: Project Type (primary driver)
+  // Question 2: Project Type
   {
     id: 'project-type',
     question: "What are you planning to make?",
@@ -115,7 +110,7 @@ export const quizQuestions: QuizQuestion[] = [
       },
     ],
   },
-  // Question 3: Technique (will be used for yarn filtering)
+  // Question 3: Technique
   {
     id: 'technique',
     question: "How will you be making it?",
@@ -132,15 +127,9 @@ export const quizQuestions: QuizQuestion[] = [
         label: "Crochet",
         image: crochetImg
       },
-      { 
-        id: 'both', 
-        label: "I do both",
-        description: "Haven't decided yet",
-        image: inspireImg
-      },
     ],
   },
-  // Question 4: Timeline (moved earlier - affects weight recommendations significantly)
+  // Question 4: Timeline
   {
     id: 'timeline',
     question: "How quickly do you want to finish?",
@@ -151,7 +140,7 @@ export const quizQuestions: QuizQuestion[] = [
       { id: 'no-rush', label: "No rush — I'll work on it over time" },
     ],
   },
-  // Question 5: Priorities (updated options)
+  // Question 5: Priorities (pick up to 2)
   {
     id: 'priorities',
     question: "What's most important for this project?",
@@ -170,7 +159,7 @@ export const quizQuestions: QuizQuestion[] = [
       { id: 'premium', label: "Premium or luxury feel" },
     ],
   },
-  // Question 6: Wear & Use (NEW - from blog article)
+  // Question 6: Wear & Use
   {
     id: 'wear-use',
     question: "What matters most for how this will be worn or used?",
@@ -203,86 +192,32 @@ export const quizQuestions: QuizQuestion[] = [
       },
     ],
   },
-  // Question 7: Recipient
-  {
-    id: 'recipient',
-    question: "Who will use the finished item?",
-    displayStyle: 'list',
-    options: [
-      { id: 'me', label: "Me" },
-      { id: 'baby-child', label: "A baby or young child" },
-      { id: 'gift-adult', label: "A gift for an adult" },
-      { id: 'home', label: "My home" },
-      { id: 'charity', label: "Charity / donation" },
-    ],
-  },
-  // Question 8: Color Preference
-  {
-    id: 'color',
-    question: "What kind of colors are you drawn to?",
-    subtitle: "We'll show you yarns in your preferred palette",
-    displayStyle: 'color-swatches',
-    options: [
-      { 
-        id: 'neutrals', 
-        label: "Solid neutrals", 
-        description: "White, cream, grey, black, brown",
-        colorSwatches: ['#FFFFFF', '#F5F5DC', '#808080', '#2C2C2C', '#8B4513']
-      },
-      { 
-        id: 'brights', 
-        label: "Brights & jewel tones",
-        colorSwatches: ['#DC143C', '#FF6B00', '#FFD700', '#228B22', '#4169E1', '#9400D3']
-      },
-      { 
-        id: 'pastels', 
-        label: "Soft pastels",
-        colorSwatches: ['#FFB6C1', '#FFDAB9', '#FFFACD', '#98FB98', '#ADD8E6', '#E6E6FA']
-      },
-      { 
-        id: 'variegated', 
-        label: "Variegated / self-striping",
-        description: "Multiple colors in one skein",
-        colorSwatches: ['#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7', '#DDA0DD']
-      },
-      { 
-        id: 'heathered', 
-        label: "Heathered or tweed",
-        colorSwatches: ['#8B7355', '#6B8E23', '#708090', '#BC8F8F', '#A0522D']
-      },
-      { 
-        id: 'open', 
-        label: "I'm open to anything!",
-        colorSwatches: ['#FF6B6B', '#FFD93D', '#6BCB77', '#4D96FF', '#9B59B6', '#E74C3C']
-      },
-    ],
-  },
-  // Question 9: Fiber Preferences (enhanced from sensitivities)
+  // Question 7: Fiber Preference
   {
     id: 'fiber-preferences',
-    question: "Do you have any fiber preferences or sensitivities?",
+    question: "Do you have any fiber preferences?",
     subtitle: "We'll match you with the right materials",
-    skipForBeginners: true,
     displayStyle: 'list',
     options: [
       { 
-        id: 'natural', 
-        label: "I prefer natural fibers", 
-        description: "Wool, alpaca, cotton, silk" 
+        id: 'acrylic', 
+        label: "Acrylic", 
+        description: "Easy care, durable, budget-friendly" 
       },
       { 
-        id: 'synthetic', 
-        label: "I prefer easy-care synthetics", 
-        description: "Acrylic — durable and machine washable" 
+        id: 'wool-blend', 
+        label: "Wool Blend", 
+        description: "Warm, natural, premium feel" 
       },
       { 
-        id: 'wool-sensitive', 
-        label: "I'm sensitive to wool", 
-        description: "Avoid animal fibers" 
+        id: 'cotton-blend', 
+        label: "Cotton Blend", 
+        description: "Breathable, great for warm weather" 
       },
       { 
-        id: 'hypoallergenic', 
-        label: "I need hypoallergenic options" 
+        id: 'alpaca-blend', 
+        label: "Alpaca Blend", 
+        description: "Luxuriously soft and warm" 
       },
       { 
         id: 'no-preference', 
@@ -291,10 +226,3 @@ export const quizQuestions: QuizQuestion[] = [
     ],
   },
 ];
-
-export function getQuestionsForPath(skillLevel: SkillLevel): QuizQuestion[] {
-  if (skillLevel === 'beginner') {
-    return quizQuestions.filter(q => !q.skipForBeginners);
-  }
-  return quizQuestions;
-}
