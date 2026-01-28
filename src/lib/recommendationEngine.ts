@@ -1,13 +1,20 @@
 import { 
-  YarnRange, 
+  Yarn, 
   Kit, 
   Pattern, 
-  YARN_RANGES, 
+  YARNS, 
   KITS, 
-  PATTERNS,
-  getProductUrl 
+  PATTERNS 
 } from '@/data/yarnQuizDatabase';
 import { SkillLevel } from '@/data/quizQuestions';
+
+// Helper to get product URL (prefers US, falls back to CA)
+export function getProductUrl(item: { url_us?: string; url_ca?: string; handle?: string }): string {
+  if (item.url_us) return item.url_us;
+  if (item.url_ca) return item.url_ca;
+  // Fallback to handle-based URL
+  return `https://www.marymaxim.com/products/${item.handle || ''}`;
+}
 
 export interface QuizAnswers {
   'skill-level'?: string;
@@ -22,7 +29,7 @@ export interface QuizAnswers {
 }
 
 interface ScoredYarn {
-  yarn: YarnRange;
+  yarn: Yarn;
   score: number;
   matchReasons: string[];
 }
@@ -96,13 +103,13 @@ const timelineWeightMapping: Record<string, number[]> = {
 };
 
 export function generateRecommendations(answers: QuizAnswers): {
-  primary: YarnRange;
-  alternates: YarnRange[];
+  primary: Yarn;
+  alternates: Yarn[];
   matchingKits: Kit[];
   matchingPatterns: Pattern[];
   matchReason: string;
 } {
-  const scoredYarns: ScoredYarn[] = YARN_RANGES.map(yarn => ({
+  const scoredYarns: ScoredYarn[] = YARNS.map(yarn => ({
     yarn,
     score: 0,
     matchReasons: [],
@@ -195,12 +202,7 @@ export function generateRecommendations(answers: QuizAnswers): {
       }
     }
 
-    // 7. Has colors available (bonus)
-    if (yarn.colors && yarn.colors.length >= 5) {
-      scoredYarn.score += 5;
-    }
-
-    // 8. Has image (bonus for display)
+    // 7. Has image (bonus for display)
     if (yarn.image) {
       scoredYarn.score += 3;
     }
@@ -385,6 +387,5 @@ function generateMatchReasonText(scoredYarn: ScoredYarn, answers: QuizAnswers): 
   return `Based on your answers, ${yarn.full_name} is perfect for your ${projectName}. It's ${topReasons || 'versatile and easy to work with'}.`;
 }
 
-// Re-export for convenience
-export { getProductUrl };
-export type { YarnRange, Kit, Pattern };
+// Re-export types for convenience
+export type { Yarn, Kit, Pattern };

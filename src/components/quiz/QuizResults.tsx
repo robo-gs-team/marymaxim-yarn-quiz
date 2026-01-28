@@ -1,4 +1,5 @@
-import { YarnRange, Kit, Pattern, getProductUrl } from '@/data/yarnQuizDatabase';
+import { Yarn, Kit, Pattern } from '@/data/yarnQuizDatabase';
+import { getProductUrl } from '@/lib/recommendationEngine';
 import { getYarnImage } from '@/lib/yarnImages';
 import { PrimaryYarnCard } from './PrimaryYarnCard';
 import { ProductGrid } from './ProductGrid';
@@ -7,8 +8,8 @@ import { Button } from '@/components/ui/button';
 import { Check, RotateCcw, Share2, ExternalLink } from 'lucide-react';
 
 interface QuizResultsProps {
-  primaryYarn: YarnRange;
-  alternateYarns: YarnRange[];
+  primaryYarn: Yarn;
+  alternateYarns: Yarn[];
   matchingKits: Kit[];
   matchingPatterns: Pattern[];
   matchReason: string;
@@ -64,12 +65,13 @@ export function QuizResults({
               Also Great For You
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
-              {alternateYarns.map((yarn) => {
-                const alternateImage = getYarnImage(yarn.id, yarn.image ?? undefined);
-                return (
-                  <a
-                    key={yarn.id}
-                    href={getProductUrl(yarn.handle)}
+            {alternateYarns.map((yarn) => {
+              const alternateImage = getYarnImage(yarn.id, yarn.image ?? undefined);
+              const alternateUrl = yarn.url_us || getProductUrl(yarn);
+              return (
+                <a
+                  key={yarn.id}
+                  href={alternateUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="quiz-card p-4 flex gap-4 hover:shadow-md transition-all group"
