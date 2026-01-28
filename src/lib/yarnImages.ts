@@ -51,7 +51,7 @@ const yarnImageById: Record<string, string> = {
 
 /**
  * Get yarn image by ID, with fallback to external URL then placeholder
- * @param yarnId - The yarn ID from the database (e.g., 'mary-maxim-titan-yarn')
+ * @param yarnId - The yarn ID from the database (e.g., 'mary-maxim-titan-bulky-yarn-ca')
  * @param externalUrl - Optional external URL to try if local asset not found
  */
 export function getYarnImage(yarnId: string, externalUrl?: string): string {
@@ -60,10 +60,21 @@ export function getYarnImage(yarnId: string, externalUrl?: string): string {
     return yarnImageById[yarnId];
   }
   
-  // Try extracting just the yarn name part (e.g., 'titan' from 'mary-maxim-titan-yarn')
-  const shortId = yarnId.replace(/^mary-maxim-/, '').replace(/-yarn$/, '');
+  // Try extracting just the core yarn name (e.g., 'titan' from 'mary-maxim-titan-bulky-yarn-ca')
+  // Remove common prefixes/suffixes: mary-maxim-, -yarn, -bulky, -worsted, -dk, -ca, etc.
+  let shortId = yarnId
+    .replace(/^mary-maxim-/, '')
+    .replace(/-(bulky|worsted|dk|sport|super|chunky)?-?yarn(-ca)?$/, '')
+    .replace(/-ca$/, '');
+  
   if (yarnImageById[shortId]) {
     return yarnImageById[shortId];
+  }
+  
+  // Try even shorter - just get the main name part before any weight descriptors
+  const coreNameMatch = shortId.match(/^([a-z-]+?)(?:-(bulky|dk|worsted|chunky|sport))?$/i);
+  if (coreNameMatch && yarnImageById[coreNameMatch[1]]) {
+    return yarnImageById[coreNameMatch[1]];
   }
   
   // Use the external URL from the database if provided (CDN URLs)
