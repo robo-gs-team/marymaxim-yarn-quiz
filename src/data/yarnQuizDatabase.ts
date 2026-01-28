@@ -78,7 +78,7 @@ export const YARN_RANGES: YarnRange[] = [
     "fiber_category": "Acrylic",
     "weight": "5 Bulky",
     "weight_num": 5,
-    "usage": [],
+    "usage": ["Afghan / Fashion"],
     "colors": [
       "Cottonwood/ Medium Grey",
       "Russet",
@@ -88,27 +88,27 @@ export const YARN_RANGES: YarnRange[] = [
       "Taupe",
       "Medium Blue"
     ],
-    "handle": "makers-meow-bag",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/94198.jpg?v=1765212671",
-    "price": 32.99
+    "handle": "mary-maxim-titan-yarn",
+    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/titanball.jpg?v=1750866100",
+    "price": 6.99
   },
   {
     "id": "mary-maxim-starlette-sparkle",
     "name": "Starlette Sparkle",
     "full_name": "Mary Maxim Starlette Sparkle",
-    "fiber": null,
+    "fiber": "98% Acrylic, 2% Polyester",
     "fiber_category": "Acrylic",
     "weight": "4 Medium Worsted",
     "weight_num": 4,
-    "usage": [],
+    "usage": ["Afghan / Fashion"],
     "colors": [
       "Ruby/ Baked Alaska",
       "Topaz/ White Gold",
       "Ruby"
     ],
-    "handle": "the-grace-stocking",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/TheGraceStocking_01.jpg?v=1764339156",
-    "price": 36.99
+    "handle": "mary-maxim-starlette-sparkle-yarn",
+    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y582ball.jpg?v=1699543173",
+    "price": 4.99
   },
   {
     "id": "mary-maxim-home",
@@ -118,7 +118,7 @@ export const YARN_RANGES: YarnRange[] = [
     "fiber_category": "Cotton Blend",
     "weight": "5 Bulky",
     "weight_num": 5,
-    "usage": [],
+    "usage": ["Home Decor"],
     "colors": [
       "Grey",
       "Sand/Taupe",
@@ -130,19 +130,19 @@ export const YARN_RANGES: YarnRange[] = [
       "Denims",
       "Teal Splash"
     ],
-    "handle": "square-home-coaster-set",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/M94118.jpg?v=1762290704",
-    "price": 24.99
+    "handle": "mary-maxim-home-yarn",
+    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/homeyarnball.jpg?v=1750866080",
+    "price": 7.99
   },
   {
     "id": "mary-maxim-starlette",
     "name": "Starlette",
     "full_name": "Mary Maxim Starlette",
-    "fiber": null,
+    "fiber": "100% Acrylic",
     "fiber_category": "Acrylic",
     "weight": "4 Medium Worsted",
     "weight_num": 4,
-    "usage": [],
+    "usage": ["Afghan / Fashion"],
     "colors": [
       "Russet/Teal/Burnt Orange",
       "Light Denim Heather/White",
@@ -151,36 +151,36 @@ export const YARN_RANGES: YarnRange[] = [
       "Grey Heather/White Silver Sparkle/Red",
       "Denim"
     ],
-    "handle": "frosty-balls",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/M94038group2.jpg?v=1759931587",
-    "price": 29.99
+    "handle": "mary-maxim-starlette-yarn",
+    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y581ball.jpg?v=1699543173",
+    "price": 4.99
   },
   {
     "id": "mary-maxim-aran-irish-tweed",
     "name": "Aran Irish Tweed",
     "full_name": "Mary Maxim Aran Irish Tweed",
-    "fiber": null,
+    "fiber": "100% Acrylic",
     "fiber_category": "Acrylic",
     "weight": "4 Medium Worsted",
     "weight_num": 4,
-    "usage": [],
+    "usage": ["Afghan / Fashion"],
     "colors": [
       "Aran Twist",
       "Tweed"
     ],
-    "handle": "wheat-stitch-crochet-pumpkins",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/94041a_6a5f2759-04b0-4bcb-bae7-f1657c87eb1a.jpg?v=1759167399",
-    "price": 29.99
+    "handle": "mary-maxim-aran-irish-tweed-yarn",
+    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y585ball.jpg?v=1699543173",
+    "price": 5.99
   },
   {
     "id": "mary-maxim-mellowspun-dk",
     "name": "Mellowspun DK",
     "full_name": "Mary Maxim Mellowspun DK",
-    "fiber": null,
+    "fiber": "100% Acrylic",
     "fiber_category": "Acrylic",
     "weight": "3 Light",
     "weight_num": 3,
-    "usage": [],
+    "usage": ["Afghan / Fashion", "Baby"],
     "colors": [
       "Sand/ Sunset",
       "Buff/ Autumn Mist",
@@ -189,9 +189,9 @@ export const YARN_RANGES: YarnRange[] = [
       "Blues",
       "Rose"
     ],
-    "handle": "yuletide-mosaic-mini-stockings",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/94025a.jpg?v=1755029696",
-    "price": 29.99
+    "handle": "mary-maxim-mellowspun-dk-yarn",
+    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y553ball.jpg?v=1699543173",
+    "price": 4.99
   },
   {
     "id": "mary-maxim-twinkle",
@@ -201,13 +201,13 @@ export const YARN_RANGES: YarnRange[] = [
     "fiber_category": "Acrylic",
     "weight": "1 Super Fine",
     "weight_num": 1,
-    "usage": [],
+    "usage": ["Amigurumi"],
     "colors": [
       "Pink"
     ],
-    "handle": "christmas-mice",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/M94004.jpg?v=1752690626",
-    "price": 14.99
+    "handle": "mary-maxim-twinkle-yarn",
+    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y572ball.jpg?v=1699543173",
+    "price": 3.99
   },
   {
     "id": "mary-maxim-living",
@@ -288,34 +288,34 @@ export const YARN_RANGES: YarnRange[] = [
     "id": "mary-maxim-maximum-value",
     "name": "Maximum Value",
     "full_name": "Mary Maxim Maximum Value",
-    "fiber": null,
+    "fiber": "100% Acrylic",
     "fiber_category": "Acrylic",
     "weight": "4 Medium Worsted",
     "weight_num": 4,
-    "usage": [],
+    "usage": ["Afghan / Fashion"],
     "colors": [
       "Cottonwood/Medium Blue/Dark Denim",
       "Light Denim"
     ],
-    "handle": "snow-buddy-stockings",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/M95909.jpg?v=1744834109",
-    "price": 29.99
+    "handle": "mary-maxim-maximum-value-yarn",
+    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y584ball.jpg?v=1699543173",
+    "price": 9.99
   },
   {
     "id": "mary-maxim-babys-best",
     "name": "Baby's Best",
     "full_name": "Mary Maxim Baby's Best",
-    "fiber": null,
+    "fiber": "70% Acrylic, 30% Nylon",
     "fiber_category": "Acrylic",
     "weight": "2 Fine",
     "weight_num": 2,
-    "usage": [],
+    "usage": ["Baby"],
     "colors": [
       "Blue"
     ],
-    "handle": "kitten-kuddler",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/M95740rev.jpg?v=1730747685",
-    "price": 16.99
+    "handle": "mary-maxim-babys-best-yarn",
+    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y561ball.jpg?v=1699543173",
+    "price": 4.99
   },
   {
     "id": "mary-maxim-aran-irish-twist",
@@ -323,31 +323,31 @@ export const YARN_RANGES: YarnRange[] = [
     "full_name": "Mary Maxim Aran Irish Twist",
     "fiber": "100% Acrylic",
     "fiber_category": "Acrylic",
-    "weight": null,
-    "weight_num": null,
-    "usage": [],
+    "weight": "4 Medium Worsted",
+    "weight_num": 4,
+    "usage": ["Afghan / Fashion"],
     "colors": [
       "Natural"
     ],
-    "handle": "pumpkin-wall-hanging",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/M95544.jpg?v=1729794583",
-    "price": 20.99
+    "handle": "mary-maxim-aran-irish-twist-yarn",
+    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y586ball.jpg?v=1699543173",
+    "price": 4.99
   },
   {
     "id": "mary-maxim-best-value",
     "name": "Best Value",
     "full_name": "Mary Maxim Best Value",
-    "fiber": null,
+    "fiber": "100% Acrylic",
     "fiber_category": "Acrylic",
     "weight": "4 Medium Worsted",
     "weight_num": 4,
-    "usage": [],
+    "usage": ["Afghan / Fashion"],
     "colors": [
       "Rich Red"
     ],
-    "handle": "spring-bunny-door-hanger",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/95470a.jpg?v=1707509770",
-    "price": 27.99
+    "handle": "mary-maxim-best-value-yarn",
+    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y563ball.jpg?v=1699543173",
+    "price": 5.99
   },
   {
     "id": "mary-maxim-holiday",
@@ -391,14 +391,14 @@ export const YARN_RANGES: YarnRange[] = [
     "fiber_category": "Acrylic",
     "weight": "6 Super Bulky",
     "weight_num": 6,
-    "usage": [],
+    "usage": ["Afghan / Fashion"],
     "colors": [
       "Light Grey",
       "Red Wine"
     ],
-    "handle": "textured-floor-pouf",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/M96876.jpg?v=1667578040",
-    "price": 64.99
+    "handle": "mary-maxim-starlette-chunky-yarn",
+    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y587ball.jpg?v=1699543173",
+    "price": 6.99
   },
   {
     "id": "mary-maxim-lullaby",
@@ -524,17 +524,17 @@ export const YARN_RANGES: YarnRange[] = [
     "id": "mary-maxim-baby-value",
     "name": "Baby Value",
     "full_name": "Mary Maxim Baby Value",
-    "fiber": null,
+    "fiber": "100% Acrylic",
     "fiber_category": "Acrylic",
     "weight": "3 Light",
     "weight_num": 3,
-    "usage": [],
+    "usage": ["Baby"],
     "colors": [
       "Blue"
     ],
-    "handle": "the-cottontails",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/m96036.jpg?v=1615505501",
-    "price": 28.99
+    "handle": "mary-maxim-baby-value-yarn",
+    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y562ball.jpg?v=1699543173",
+    "price": 5.99
   },
   {
     "id": "mary-maxim-marvelous-chunky",
