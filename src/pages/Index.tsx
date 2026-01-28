@@ -3,9 +3,8 @@ import { QuizStart } from '@/components/quiz/QuizStart';
 import { QuizQuestion } from '@/components/quiz/QuizQuestion';
 import { LoadingAnimation } from '@/components/quiz/LoadingAnimation';
 import { QuizResults } from '@/components/quiz/QuizResults';
-import { quizQuestions, getQuestionsForPath, SkillLevel } from '@/data/quizQuestions';
-import { generateRecommendations, QuizAnswers, Kit, Pattern } from '@/lib/recommendationEngine';
-import { Yarn } from '@/data/yarns';
+import { quizQuestions } from '@/data/quizQuestions';
+import { generateRecommendations, QuizAnswers, Kit, Pattern, Yarn } from '@/lib/recommendationEngine';
 
 type QuizState = 'start' | 'questions' | 'loading' | 'results';
 
@@ -36,12 +35,6 @@ const Index = () => {
       [currentQuestion.id]: answer,
     }));
 
-    // If this is the skill level question, adjust the question path
-    if (currentQuestion.id === 'skill-level' && typeof answer === 'string') {
-      const skillLevel = answer as SkillLevel;
-      const newQuestions = getQuestionsForPath(skillLevel);
-      setQuestions(newQuestions);
-    }
   }, [currentQuestionIndex, questions]);
 
   const handleNext = useCallback(() => {

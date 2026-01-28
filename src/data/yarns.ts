@@ -1,5 +1,5 @@
-// Mary Maxim Yarns - 24 Active Products
-// All URLs: marymaxim.ca
+// Mary Maxim Yarn Quiz - YARNS
+// 24 Active Mary Maxim Yarns
 
 export interface Yarn {
   id: string;
@@ -305,26 +305,150 @@ export const YARNS: Yarn[] = [
   }
 ];
 
-export const QUIZ_OPTIONS = {
-  skillLevels: ['Beginner', 'Easy', 'Intermediate'],
-  craftTypes: ['Knit', 'Crochet'],
-  projectTypes: ['Blanket', 'Sweater', 'Hat', 'Scarf', 'Shawl', 'Socks', 'Baby', 'Bag', 'Toy', 'Home Decor', 'Holiday', 'Other'],
-  fiberCategories: ['Acrylic', 'Wool Blend', 'Cotton Blend', 'Alpaca Blend'],
-  priorities: ['Softness', 'Durability', 'Warmth', 'Breathability', 'Easy Care', 'Budget Friendly']
-};
+// ============ QUIZ OPTIONS ============
 
-export function getRecommendedYarns(projectType: string, fiberPref?: string): Yarn[] {
+export const SKILL_LEVELS = ['Beginner', 'Easy', 'Intermediate'] as const;
+
+export const PROJECT_TYPES = [
+  'Blanket',
+  'Scarf/Shawl', 
+  'Accessories',  // hat, mittens, headband
+  'Sweater',
+  'Baby',
+  'Home',         // pillows, baskets, dishcloths
+  'Toys',         // amigurumi
+  'Socks/Slippers',
+  'Other'
+] as const;
+
+export const CRAFT_TYPES = ['Knit', 'Crochet'] as const;
+
+export const TIMELINES = ['Fast', 'Medium', 'Slow'] as const;
+
+export const PRIORITIES = [
+  'Super soft against skin',
+  'Easy care (machine wash & dry)',
+  'Warmth and coziness',
+  'Budget-friendly',
+  'Quick to finish',
+  'Lots of color choices',
+  'Interesting texture',
+  'Premium or luxury feel'
+] as const;
+
+export const WEAR_USE = [
+  'Durability',      // heavy use, frequent washing
+  'Breathability',   // warmer weather, layering
+  'Nice drape',      // soft and flowy
+  'Structure',       // holds shape
+  'Not sure'
+] as const;
+
+export const FIBER_PREFS = [
+  'Acrylic',
+  'Wool Blend', 
+  'Cotton Blend',
+  'Alpaca Blend',
+  'No preference'
+] as const;
+
+// ============ YARN RECOMMENDATION LOGIC ============
+
+export interface QuizAnswers {
+  skillLevel: string;
+  projectType: string;
+  craftType: string;
+  timeline: string;
+  priorities: string[];  // up to 2
+  wearUse: string;
+  fiberPref: string;
+}
+
+/**
+ * Get recommended yarns based on all 7 quiz answers
+ */
+export function getRecommendedYarns(answers: QuizAnswers): Yarn[] {
   let results = [...YARNS];
-  if (fiberPref) {
-    const filtered = results.filter(y => y.fiber_category === fiberPref);
+  
+  // === FIBER PREFERENCE (explicit choice takes priority) ===
+  if (answers.fiberPref && answers.fiberPref !== 'No preference') {
+    const filtered = results.filter(y => y.fiber_category === answers.fiberPref);
     if (filtered.length > 0) results = filtered;
+  } else {
+    // === INFER FIBER FROM PRIORITIES & WEAR/USE ===
+    const inferredFibers: string[] = [];
+    
+    // Priorities -> fiber hints
+    if (answers.priorities.includes('Super soft against skin')) {
+      inferredFibers.push('Acrylic', 'Alpaca Blend');
+    }
+    if (answers.priorities.includes('Easy care (machine wash & dry)')) {
+      inferredFibers.push('Acrylic');
+    }
+    if (answers.priorities.includes('Warmth and coziness')) {
+      inferredFibers.push('Wool Blend', 'Alpaca Blend');
+    }
+    if (answers.priorities.includes('Budget-friendly')) {
+      inferredFibers.push('Acrylic');
+    }
+    if (answers.priorities.includes('Premium or luxury feel')) {
+      inferredFibers.push('Wool Blend', 'Alpaca Blend');
+    }
+    
+    // Wear & Use -> fiber hints
+    if (answers.wearUse === 'Durability') {
+      inferredFibers.push('Acrylic');
+    }
+    if (answers.wearUse === 'Breathability') {
+      inferredFibers.push('Cotton Blend');
+    }
+    
+    // Apply inferred fiber filter if we have hints
+    if (inferredFibers.length > 0) {
+      const uniqueFibers = [...new Set(inferredFibers)];
+      const filtered = results.filter(y => uniqueFibers.includes(y.fiber_category));
+      if (filtered.length > 0) results = filtered;
+    }
   }
-  const weights: Record<string, number[]> = {
-    'Blanket': [4,5,6], 'Sweater': [3,4], 'Hat': [4,5], 'Scarf': [4,5],
-    'Shawl': [3,4], 'Socks': [1,2], 'Baby': [2,3,4], 'Bag': [4,5],
-    'Toy': [4], 'Home Decor': [4,5], 'Holiday': [3,4], 'Other': [4]
-  };
-  const pref = weights[projectType] || [4];
-  results.sort((a,b) => (pref.includes(a.weight_num||0)?0:1) - (pref.includes(b.weight_num||0)?0:1));
-  return results.slice(0, 5);
+  
+  // === TIMELINE -> WEIGHT PREFERENCE ===
+  let preferredWeights: number[];
+  if (answers.timeline === 'Fast' || answers.priorities.includes('Quick to finish')) {
+    preferredWeights = [5, 6];  // Bulky, Super Bulky
+  } else if (answers.timeline === 'Slow') {
+    preferredWeights = [1, 2, 3];  // Fine weights
+  } else {
+    preferredWeights = [4];  // Medium/Worsted (default)
+  }
+  
+  // === WEAR/USE -> WEIGHT ADJUSTMENTS ===
+  if (answers.wearUse === 'Nice drape') {
+    // Lighter weights drape better
+    preferredWeights = [2, 3, 4];
+  }
+  if (answers.wearUse === 'Structure') {
+    // Heavier weights hold shape
+    preferredWeights = [4, 5];
+  }
+  
+  // === SCORE & SORT ===
+  const scored = results.map(yarn => {
+    let score = 0;
+    
+    // Weight match
+    if (preferredWeights.includes(yarn.weight_num || 0)) {
+      score += 10;
+    }
+    
+    // Budget priority -> lower price = higher score
+    if (answers.priorities.includes('Budget-friendly') && yarn.price) {
+      score += Math.max(0, 15 - yarn.price);  // cheaper = more points
+    }
+    
+    return { yarn, score };
+  });
+  
+  scored.sort((a, b) => b.score - a.score);
+  
+  return scored.slice(0, 5).map(s => s.yarn);
 }
