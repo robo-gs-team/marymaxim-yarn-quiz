@@ -27511,6 +27511,11 @@ export function getMatchingPatterns(answers: QuizAnswers, yarnRange?: string): P
 }
 
 // URL helper for Mary Maxim website
-export function getProductUrl(handle: string, domain: string = 'marymaxim.com'): string {
-  return `https://www.${domain}/products/${handle}`;
+// Auto-detects Canada-specific handles and routes to .ca domain
+export function getProductUrl(handle: string): string {
+  // Auto-detect Canada-specific handles
+  if (handle.endsWith('-ca') || handle.includes('-ca-') || handle.includes('-yarn-ca')) {
+    return `https://www.marymaxim.ca/products/${handle}`;
+  }
+  return `https://www.marymaxim.com/products/${handle}`;
 }
