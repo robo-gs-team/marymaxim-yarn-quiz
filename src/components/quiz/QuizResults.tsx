@@ -1,21 +1,24 @@
-import { Yarn, getYarnUrl } from '@/data/yarnDatabase';
-import { YarnCard } from './YarnCard';
+import { YarnRange, Kit, Pattern, getProductUrl } from '@/data/yarnQuizDatabase';
+import { PrimaryYarnCard } from './PrimaryYarnCard';
+import { ProductGrid } from './ProductGrid';
 import { MaryMaximLogo } from './MaryMaximLogo';
 import { Button } from '@/components/ui/button';
 import { Check, RotateCcw, Share2, ExternalLink } from 'lucide-react';
-import { cn } from '@/lib/utils';
-import { getYarnImage, yarnPlaceholderImage } from '@/lib/yarnImages';
 
 interface QuizResultsProps {
-  primaryYarn: Yarn;
-  alternateYarns: Yarn[];
+  primaryYarn: YarnRange;
+  alternateYarns: YarnRange[];
+  matchingKits: Kit[];
+  matchingPatterns: Pattern[];
   matchReason: string;
   onRetake: () => void;
 }
 
 export function QuizResults({ 
   primaryYarn, 
-  alternateYarns, 
+  alternateYarns,
+  matchingKits,
+  matchingPatterns,
   matchReason, 
   onRetake 
 }: QuizResultsProps) {
@@ -24,7 +27,7 @@ export function QuizResults({
       try {
         await navigator.share({
           title: 'My Yarn Match Results',
-          text: `I found my perfect yarn match: ${primaryYarn.name} from Mary Maxim!`,
+          text: `I found my perfect yarn match: ${primaryYarn.full_name} from Mary Maxim!`,
           url: window.location.href,
         });
       } catch (err) {
@@ -32,8 +35,6 @@ export function QuizResults({
       }
     }
   };
-
-  const primaryUrl = getYarnUrl(primaryYarn);
 
   return (
     <div className="min-h-screen bg-background">
@@ -51,112 +52,88 @@ export function QuizResults({
       </div>
 
       {/* Main content */}
-      <div className="max-w-4xl mx-auto px-4 py-6">
+      <div className="max-w-4xl mx-auto px-4 py-6 space-y-8">
         {/* Primary recommendation */}
-        <div className="quiz-card p-5 md:p-6 mb-6 animate-slide-up">
-          <div className="grid md:grid-cols-2 gap-6">
-            {/* Yarn image */}
-            <div className="relative">
-              <div className="aspect-square rounded-lg overflow-hidden bg-muted">
-                <img
-                  src={getYarnImage(primaryYarn.id)}
-                  alt={primaryYarn.name}
-                  loading="eager"
-                  onError={(e) => {
-                    const img = e.currentTarget;
-                    if (img.src !== yarnPlaceholderImage) img.src = yarnPlaceholderImage;
-                  }}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded">
-                Mary Maxim Exclusive
-              </div>
-            </div>
+        <PrimaryYarnCard yarn={primaryYarn} matchReason={matchReason} />
 
-            {/* Yarn details */}
-            <div className="flex flex-col">
-              <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">
-                Weight {primaryYarn.weight} • {primaryYarn.weightName}
-              </p>
-              <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2 font-heading">
-                {primaryYarn.name}
-              </h1>
-
-              {/* Fiber */}
-              <p className="text-sm text-muted-foreground mb-3">
-                {primaryYarn.fiber}
-              </p>
-
-              {/* Yardage & Colors */}
-              <div className="flex items-baseline gap-3 mb-3">
-                <span className="text-lg font-semibold text-foreground">
-                  {primaryYarn.yardage} yds/skein
-                </span>
-                {primaryYarn.colorCount && (
-                  <span className="text-sm text-muted-foreground">
-                    • {primaryYarn.colorCount} Colors
-                  </span>
-                )}
-              </div>
-
-              {/* Tags */}
-              <div className="flex flex-wrap gap-2 mb-4">
-                {primaryYarn.tags.slice(0, 4).map((tag, i) => (
-                  <span 
-                    key={i}
-                    className="bg-secondary text-secondary-foreground text-xs px-2.5 py-1 rounded capitalize"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              {/* Match reason */}
-              <div className="bg-secondary/50 border border-border rounded-lg p-4 mb-5">
-                <h3 className="font-semibold text-foreground mb-1 text-sm">
-                  Why It's Your Match
-                </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {matchReason}
-                </p>
-              </div>
-
-              {/* CTA */}
-              <a
-                href={primaryUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-quiz-primary text-center flex items-center justify-center gap-2"
-              >
-                Shop {primaryYarn.name.replace('Mary Maxim ', '')}
-                <ExternalLink className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-        </div>
-
-        {/* Alternate recommendations */}
+        {/* Alternate yarns */}
         {alternateYarns.length > 0 && (
-          <div className="mb-6 animate-slide-up animation-delay-200">
+          <div className="animate-slide-up animation-delay-100">
             <h2 className="text-xl font-bold text-foreground mb-4 font-heading">
               Also Great For You
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
               {alternateYarns.map((yarn) => (
-                <YarnCard key={yarn.id} yarn={yarn} variant="secondary" />
+                <a
+                  key={yarn.id}
+                  href={getProductUrl(yarn.handle)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="quiz-card p-4 flex gap-4 hover:shadow-md transition-all group"
+                >
+                  <div className="w-20 h-20 rounded-lg overflow-hidden bg-muted shrink-0">
+                    {yarn.image ? (
+                      <img
+                        src={yarn.image}
+                        alt={yarn.full_name}
+                        className="w-full h-full object-cover"
+                        onError={(e) => { e.currentTarget.src = '/placeholder.svg'; }}
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-muted-foreground text-xs">
+                        No img
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-xs text-muted-foreground mb-1">
+                      {yarn.weight || yarn.fiber_category}
+                    </p>
+                    <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-1">
+                      {yarn.full_name}
+                    </h3>
+                    <div className="flex items-center gap-2 mt-1">
+                      {yarn.price !== null && (
+                        <span className="text-sm font-semibold">
+                          ${yarn.price.toFixed(2)}
+                        </span>
+                      )}
+                      <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />
+                    </div>
+                  </div>
+                </a>
               ))}
             </div>
           </div>
         )}
 
+        {/* Matching Kits */}
+        {matchingKits.length > 0 && (
+          <div className="animation-delay-200">
+            <ProductGrid 
+              title="Matching Kits" 
+              items={matchingKits}
+            />
+          </div>
+        )}
+
+        {/* Matching Patterns */}
+        {matchingPatterns.length > 0 && (
+          <div className="animation-delay-300">
+            <ProductGrid 
+              title="Matching Patterns" 
+              items={matchingPatterns}
+            />
+          </div>
+        )}
+
         {/* Free patterns CTA */}
-        <div className="quiz-card p-5 text-center mb-6 animate-slide-up animation-delay-300">
+        <div className="quiz-card p-5 text-center animate-slide-up animation-delay-400">
           <h3 className="text-lg font-bold text-foreground mb-2 font-heading">
-            Ready to Start?
+            Explore More Patterns
           </h3>
           <p className="text-sm text-muted-foreground mb-3">
-            Browse our collection of free patterns perfect for your new yarn.
+            Browse our full collection of free patterns perfect for your new yarn.
           </p>
           <a
             href="https://www.marymaxim.com/collections/free-patterns"
@@ -170,7 +147,7 @@ export function QuizResults({
         </div>
 
         {/* Action buttons */}
-        <div className="flex flex-wrap justify-center gap-3 animate-slide-up animation-delay-400">
+        <div className="flex flex-wrap justify-center gap-3 animate-slide-up animation-delay-500">
           <Button
             variant="outline"
             onClick={onRetake}
@@ -192,7 +169,7 @@ export function QuizResults({
         </div>
 
         {/* Footer */}
-        <div className="mt-10 pt-6 border-t border-border text-center">
+        <div className="pt-6 border-t border-border text-center">
           <p className="text-xs text-muted-foreground mb-1">
             Need help choosing? Our team is here for you.
           </p>

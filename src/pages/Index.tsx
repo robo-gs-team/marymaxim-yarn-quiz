@@ -4,8 +4,7 @@ import { QuizQuestion } from '@/components/quiz/QuizQuestion';
 import { LoadingAnimation } from '@/components/quiz/LoadingAnimation';
 import { QuizResults } from '@/components/quiz/QuizResults';
 import { quizQuestions, getQuestionsForPath, SkillLevel } from '@/data/quizQuestions';
-import { generateRecommendations, QuizAnswers } from '@/lib/recommendationEngine';
-import { Yarn } from '@/data/yarnDatabase';
+import { generateRecommendations, QuizAnswers, YarnRange, Kit, Pattern } from '@/lib/recommendationEngine';
 
 type QuizState = 'start' | 'questions' | 'loading' | 'results';
 
@@ -15,8 +14,10 @@ const Index = () => {
   const [answers, setAnswers] = useState<QuizAnswers>({});
   const [questions, setQuestions] = useState(quizQuestions);
   const [results, setResults] = useState<{
-    primary: Yarn;
-    alternates: Yarn[];
+    primary: YarnRange;
+    alternates: YarnRange[];
+    matchingKits: Kit[];
+    matchingPatterns: Pattern[];
     matchReason: string;
   } | null>(null);
 
@@ -104,6 +105,8 @@ const Index = () => {
       <QuizResults
         primaryYarn={results.primary}
         alternateYarns={results.alternates}
+        matchingKits={results.matchingKits}
+        matchingPatterns={results.matchingPatterns}
         matchReason={results.matchReason}
         onRetake={handleRetake}
       />
