@@ -1,16 +1,3 @@
-// Import project images
-import blanketImg from '@/assets/projects/blanket.jpg';
-import scarfImg from '@/assets/projects/scarf.jpg';
-import hatImg from '@/assets/projects/hat.jpg';
-import sweaterImg from '@/assets/projects/sweater.jpg';
-import babyImg from '@/assets/projects/baby.jpg';
-import homeImg from '@/assets/projects/home.jpg';
-import amigurumiImg from '@/assets/projects/amigurumi.jpg';
-import slippersImg from '@/assets/projects/slippers.jpg';
-import inspireImg from '@/assets/projects/inspire.jpg';
-import knittingImg from '@/assets/projects/knitting.jpg';
-import crochetImg from '@/assets/projects/crochet.jpg';
-
 export interface QuizOption {
   id: string;
   label: string;
@@ -63,50 +50,49 @@ export const quizQuestions: QuizQuestion[] = [
       { 
         id: 'blanket', 
         label: "Blanket or afghan",
-        image: blanketImg
+        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/M95007.jpg?v=1765223586"
       },
       { 
         id: 'scarf', 
         label: "Scarf, cowl, or shawl",
-        image: scarfImg
+        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/95844a.jpg?v=1765219919"
       },
       { 
         id: 'hat', 
         label: "Hat, mittens, or headband",
-        image: hatImg
+        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/94158a.jpg?v=1764878992"
       },
       { 
         id: 'sweater', 
         label: "Sweater or cardigan",
-        image: sweaterImg
+        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/94174a.jpg?v=1764967730"
       },
       { 
         id: 'baby', 
         label: "Baby items",
         description: "Blankets, booties, clothing",
-        image: babyImg
+        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/94192.jpg?v=1764616967"
       },
       { 
         id: 'home', 
         label: "Home décor",
         description: "Pillows, baskets, dishcloths",
-        image: homeImg
+        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/2020-09.jpg?v=1764613496"
       },
       { 
         id: 'amigurumi', 
         label: "Amigurumi or toys",
-        image: amigurumiImg
+        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/M95935.jpg?v=1744896241"
       },
       { 
         id: 'slippers', 
         label: "Slippers or socks",
-        image: slippersImg
+        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/201801k-3.jpg?v=1762865188"
       },
       { 
         id: 'inspire', 
         label: "I'm not sure yet",
-        description: "Inspire me!",
-        image: inspireImg
+        description: "Inspire me!"
       },
     ],
   },
@@ -120,12 +106,12 @@ export const quizQuestions: QuizQuestion[] = [
       { 
         id: 'knitting', 
         label: "Knitting",
-        image: knittingImg
+        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/M94005.jpg?v=1752514772"
       },
       { 
         id: 'crochet', 
         label: "Crochet",
-        image: crochetImg
+        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/94212.jpg?v=1767024657"
       },
       { 
         id: 'both', 
