@@ -129,7 +129,7 @@ export const quizQuestions: QuizQuestion[] = [
       },
       { 
         id: 'both', 
-        label: "I do both!",
+        label: "I'm not sure yet",
         description: "Show me options for either craft"
       },
     ],
