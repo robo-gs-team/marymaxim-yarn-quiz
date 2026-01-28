@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
-import { getProductUrl, Kit, Pattern } from '@/data/yarnQuizDatabase';
+import { Kit, Pattern } from '@/data/yarnQuizDatabase';
+import { getProductUrl } from '@/lib/recommendationEngine';
 import { cn } from '@/lib/utils';
 
 interface ProductCardProps {
@@ -11,8 +12,8 @@ interface ProductCardProps {
   className?: string;
 }
 
-function ProductCard({ title, image, price, handle, subtitle, className }: ProductCardProps) {
-  const url = getProductUrl(handle);
+function ProductCard({ title, image, price, handle, url_us, subtitle, className }: ProductCardProps & { url_us?: string }) {
+  const url = url_us || getProductUrl({ handle });
   
   return (
     <a
@@ -90,6 +91,7 @@ export function ProductGrid({ title, items, emptyMessage }: ProductGridProps) {
             image={item.image}
             price={item.price}
             handle={item.handle}
+            url_us={item.url_us}
             subtitle={item.yarn_range || undefined}
           />
         ))}

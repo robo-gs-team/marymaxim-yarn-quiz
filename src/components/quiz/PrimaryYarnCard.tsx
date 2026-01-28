@@ -1,15 +1,16 @@
 import { ExternalLink } from 'lucide-react';
-import { YarnRange, getProductUrl } from '@/data/yarnQuizDatabase';
+import { Yarn } from '@/data/yarnQuizDatabase';
+import { getProductUrl } from '@/lib/recommendationEngine';
 import { getYarnImage } from '@/lib/yarnImages';
 
 interface PrimaryYarnCardProps {
-  yarn: YarnRange;
+  yarn: Yarn;
   matchReason: string;
 }
 
 export function PrimaryYarnCard({ yarn, matchReason }: PrimaryYarnCardProps) {
-  const url = getProductUrl(yarn.handle);
-  // Use local image asset instead of CDN URLs (CDN URLs are blocked by ORB)
+  const url = yarn.url_us || getProductUrl(yarn);
+  // Use local image asset if available, otherwise use the image URL from database
   const yarnImage = getYarnImage(yarn.id, yarn.image ?? undefined);
 
   return (
@@ -50,16 +51,11 @@ export function PrimaryYarnCard({ yarn, matchReason }: PrimaryYarnCardProps) {
             </p>
           )}
 
-          {/* Price & Colors */}
+          {/* Price */}
           <div className="flex items-baseline gap-3 mb-3">
             {yarn.price !== null && (
               <span className="text-2xl font-bold text-foreground">
                 ${yarn.price.toFixed(2)}
-              </span>
-            )}
-            {yarn.colors && yarn.colors.length > 0 && (
-              <span className="text-sm text-muted-foreground">
-                • {yarn.colors.length} Colors
               </span>
             )}
           </div>

@@ -51,7 +51,7 @@ const yarnImageById: Record<string, string> = {
 
 /**
  * Get yarn image by ID, with fallback to external URL then placeholder
- * @param yarnId - The yarn ID from the database (e.g., 'mary-maxim-titan')
+ * @param yarnId - The yarn ID from the database (e.g., 'mary-maxim-titan-yarn')
  * @param externalUrl - Optional external URL to try if local asset not found
  */
 export function getYarnImage(yarnId: string, externalUrl?: string): string {
@@ -60,13 +60,18 @@ export function getYarnImage(yarnId: string, externalUrl?: string): string {
     return yarnImageById[yarnId];
   }
   
-  // Try extracting just the yarn name part (e.g., 'titan' from 'mary-maxim-titan')
-  const shortId = yarnId.replace(/^mary-maxim-/, '');
+  // Try extracting just the yarn name part (e.g., 'titan' from 'mary-maxim-titan-yarn')
+  const shortId = yarnId.replace(/^mary-maxim-/, '').replace(/-yarn$/, '');
   if (yarnImageById[shortId]) {
     return yarnImageById[shortId];
   }
   
-  // Fall back to placeholder (don't use external CDN URLs - they're blocked)
+  // Use the external URL from the database if provided (CDN URLs)
+  if (externalUrl) {
+    return externalUrl;
+  }
+  
+  // Fall back to placeholder
   return placeholderImg;
 }
 

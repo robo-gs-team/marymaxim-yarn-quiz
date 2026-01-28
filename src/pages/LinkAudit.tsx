@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
-import { YARN_RANGES, KITS, PATTERNS, getProductUrl } from '@/data/yarnQuizDatabase';
+import { YARNS, KITS, PATTERNS } from '@/data/yarnQuizDatabase';
+import { getProductUrl } from '@/lib/recommendationEngine';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -34,13 +35,13 @@ export default function LinkAudit() {
     const allItems: AuditItem[] = [];
     
     // Add yarns
-    YARN_RANGES.forEach(yarn => {
+    YARNS.forEach(yarn => {
       allItems.push({
         id: yarn.id,
         name: yarn.full_name,
         type: 'yarn',
         handle: yarn.handle,
-        url: getProductUrl(yarn.handle),
+        url: yarn.url_us || getProductUrl(yarn),
         status: 'untested',
       });
     });
@@ -52,7 +53,7 @@ export default function LinkAudit() {
         name: kit.title,
         type: 'kit',
         handle: kit.handle,
-        url: getProductUrl(kit.handle),
+        url: kit.url_us || getProductUrl(kit),
         status: 'untested',
         yarnRange: kit.yarn_range,
       });
@@ -65,7 +66,7 @@ export default function LinkAudit() {
         name: pattern.title,
         type: 'pattern',
         handle: pattern.handle,
-        url: getProductUrl(pattern.handle),
+        url: pattern.url_us || getProductUrl(pattern),
         status: 'untested',
         yarnRange: pattern.yarn_range || undefined,
       });
