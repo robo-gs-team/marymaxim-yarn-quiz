@@ -9347,8 +9347,8 @@ export function getMatchingKits(
   
   // Filter by all 3 criteria
   let results = KITS.filter(kit => {
-    // Craft type must match (or kit supports both)
-    const craftMatch = kit.craft_type === craftType || kit.craft_type === 'Both';
+    // Craft type must match (or kit supports both, or user selected Both)
+    const craftMatch = craftType === 'Both' || kit.craft_type === craftType || kit.craft_type === 'Both';
     
     // Skill level must be at or below user's level
     const kitSkillIndex = skillOrder.indexOf(kit.skill_level);
@@ -9363,7 +9363,7 @@ export function getMatchingKits(
   // If no exact matches, relax project type filter
   if (results.length === 0) {
     results = KITS.filter(kit => {
-      const craftMatch = kit.craft_type === craftType || kit.craft_type === 'Both';
+      const craftMatch = craftType === 'Both' || kit.craft_type === craftType || kit.craft_type === 'Both';
       const kitSkillIndex = skillOrder.indexOf(kit.skill_level);
       const skillMatch = kitSkillIndex <= maxSkillIndex;
       return craftMatch && skillMatch;

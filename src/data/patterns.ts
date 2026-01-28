@@ -61201,8 +61201,8 @@ export function getMatchingPatterns(
   
   // Filter by all 3 criteria
   let results = PATTERNS.filter(pattern => {
-    // Craft type must match (or pattern supports both)
-    const craftMatch = pattern.craft_type === craftType || pattern.craft_type === 'Both';
+    // Craft type must match (or pattern supports both, or user selected Both)
+    const craftMatch = craftType === 'Both' || pattern.craft_type === craftType || pattern.craft_type === 'Both';
     
     // Skill level must be at or below user's level
     const patternSkillIndex = skillOrder.indexOf(pattern.skill_level);
@@ -61217,7 +61217,7 @@ export function getMatchingPatterns(
   // If no exact matches, relax project type filter
   if (results.length === 0) {
     results = PATTERNS.filter(pattern => {
-      const craftMatch = pattern.craft_type === craftType || pattern.craft_type === 'Both';
+      const craftMatch = craftType === 'Both' || pattern.craft_type === craftType || pattern.craft_type === 'Both';
       const patternSkillIndex = skillOrder.indexOf(pattern.skill_level);
       const skillMatch = patternSkillIndex <= maxSkillIndex;
       return craftMatch && skillMatch;
