@@ -1,15 +1,17 @@
+import { Yarn, YARNS } from '@/data/yarns';
 import { 
-  Yarn, 
   Kit, 
   Pattern, 
-  YARNS, 
   KITS, 
   PATTERNS 
 } from '@/data/yarnQuizDatabase';
 import { SkillLevel } from '@/data/quizQuestions';
 
-// Helper to get product URL (prefers US, falls back to CA)
-export function getProductUrl(item: { url_us?: string; url_ca?: string; handle?: string }): string {
+// Helper to get product URL
+export function getProductUrl(item: { url?: string; url_us?: string; url_ca?: string; handle?: string }): string {
+  // New yarn format uses 'url' directly
+  if (item.url) return item.url;
+  // Kits/patterns still use url_us/url_ca
   if (item.url_us) return item.url_us;
   if (item.url_ca) return item.url_ca;
   // Fallback to handle-based URL
@@ -351,40 +353,41 @@ function generateMatchReasonText(scoredYarn: ScoredYarn, answers: QuizAnswers): 
   };
 
   const projectName = projectType ? projectNames[projectType] || 'project' : 'project';
+  const yarnFullName = yarn.title || `Mary Maxim ${yarn.name}`;
 
   // Build personalized reason based on strongest matches
   if (skillLevel === 'beginner' && yarn.fiber_category === 'Acrylic') {
-    return `${yarn.full_name} is perfect for beginners! This ${yarn.fiber_category.toLowerCase()} yarn is forgiving, easy to work with, and machine washable while you build your skills.`;
+    return `${yarnFullName} is perfect for beginners! This ${yarn.fiber_category.toLowerCase()} yarn is forgiving, easy to work with, and machine washable while you build your skills.`;
   }
 
   if (recipient === 'baby-child') {
-    return `For your little one, ${yarn.full_name} is the perfect choice. Made from ${yarn.fiber || yarn.fiber_category}, it's soft and easy to care for — essential for baby items!`;
+    return `For your little one, ${yarnFullName} is the perfect choice. Made from ${yarn.fiber || yarn.fiber_category}, it's soft and easy to care for — essential for baby items!`;
   }
 
   if (fiberPrefs === 'natural' && ['Wool Blend', 'Alpaca Blend', 'Cotton Blend'].includes(yarn.fiber_category)) {
     const fiberType = yarn.fiber_category.toLowerCase().replace(' blend', '');
-    return `${yarn.full_name} features ${fiberType} — known for exceptional warmth, breathability, and a premium hand-feel. Perfect for your ${projectName}!`;
+    return `${yarnFullName} features ${fiberType} — known for exceptional warmth, breathability, and a premium hand-feel. Perfect for your ${projectName}!`;
   }
 
   if (fiberPrefs === 'synthetic' && yarn.fiber_category === 'Acrylic') {
-    return `${yarn.full_name} is made from acrylic, making it durable, affordable, and machine washable. Great for practical ${projectName}s that need easy care!`;
+    return `${yarnFullName} is made from acrylic, making it durable, affordable, and machine washable. Great for practical ${projectName}s that need easy care!`;
   }
 
   if (wearUse === 'durability' && matchReasons.includes('durable and long-lasting')) {
-    return `${yarn.full_name} is built to last! Its sturdy construction means your ${projectName} will hold up beautifully to wear and washing.`;
+    return `${yarnFullName} is built to last! Its sturdy construction means your ${projectName} will hold up beautifully to wear and washing.`;
   }
 
   if (wearUse === 'breathability' && yarn.fiber_category === 'Cotton Blend') {
-    return `${yarn.full_name} offers excellent breathability with its cotton blend, making your ${projectName} comfortable in warmer weather.`;
+    return `${yarnFullName} offers excellent breathability with its cotton blend, making your ${projectName} comfortable in warmer weather.`;
   }
 
   if (timeline === 'fast' && yarn.weight_num && yarn.weight_num >= 5) {
-    return `Want fast results? ${yarn.full_name} in ${yarn.weight || 'bulky'} weight will help you finish your ${projectName} in no time!`;
+    return `Want fast results? ${yarnFullName} in ${yarn.weight || 'bulky'} weight will help you finish your ${projectName} in no time!`;
   }
 
   // Default match reason
   const topReasons = matchReasons.slice(0, 2).join(' and ');
-  return `Based on your answers, ${yarn.full_name} is perfect for your ${projectName}. It's ${topReasons || 'versatile and easy to work with'}.`;
+  return `Based on your answers, ${yarnFullName} is perfect for your ${projectName}. It's ${topReasons || 'versatile and easy to work with'}.`;
 }
 
 // Re-export types for convenience

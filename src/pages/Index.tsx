@@ -4,7 +4,8 @@ import { QuizQuestion } from '@/components/quiz/QuizQuestion';
 import { LoadingAnimation } from '@/components/quiz/LoadingAnimation';
 import { QuizResults } from '@/components/quiz/QuizResults';
 import { quizQuestions, getQuestionsForPath, SkillLevel } from '@/data/quizQuestions';
-import { generateRecommendations, QuizAnswers, Yarn, Kit, Pattern } from '@/lib/recommendationEngine';
+import { generateRecommendations, QuizAnswers, Kit, Pattern } from '@/lib/recommendationEngine';
+import { Yarn } from '@/data/yarns';
 
 type QuizState = 'start' | 'questions' | 'loading' | 'results';
 

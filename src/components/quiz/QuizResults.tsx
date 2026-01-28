@@ -1,4 +1,5 @@
-import { Yarn, Kit, Pattern } from '@/data/yarnQuizDatabase';
+import { Yarn } from '@/data/yarns';
+import { Kit, Pattern } from '@/data/yarnQuizDatabase';
 import { getProductUrl } from '@/lib/recommendationEngine';
 import { getYarnImage } from '@/lib/yarnImages';
 import { PrimaryYarnCard } from './PrimaryYarnCard';
@@ -29,7 +30,7 @@ export function QuizResults({
       try {
         await navigator.share({
           title: 'My Yarn Match Results',
-          text: `I found my perfect yarn match: ${primaryYarn.full_name} from Mary Maxim!`,
+          text: `I found my perfect yarn match: ${primaryYarn.title} from Mary Maxim!`,
           url: window.location.href,
         });
       } catch (err) {
@@ -67,7 +68,7 @@ export function QuizResults({
             <div className="grid sm:grid-cols-2 gap-4">
             {alternateYarns.map((yarn) => {
               const alternateImage = getYarnImage(yarn.id, yarn.image ?? undefined);
-              const alternateUrl = yarn.url_us || getProductUrl(yarn);
+              const alternateUrl = yarn.url || getProductUrl(yarn);
               return (
                 <a
                   key={yarn.id}
@@ -79,7 +80,7 @@ export function QuizResults({
                     <div className="w-20 h-20 rounded-lg overflow-hidden bg-muted shrink-0">
                       <img
                         src={alternateImage}
-                        alt={yarn.full_name}
+                        alt={yarn.title}
                         className="w-full h-full object-cover"
                         onError={(e) => { e.currentTarget.src = '/placeholder.svg'; }}
                       />
@@ -89,7 +90,7 @@ export function QuizResults({
                         {yarn.weight || yarn.fiber_category}
                       </p>
                       <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-1">
-                        {yarn.full_name}
+                        {yarn.title}
                       </h3>
                       <div className="flex items-center gap-2 mt-1">
                         {yarn.price !== null && (
