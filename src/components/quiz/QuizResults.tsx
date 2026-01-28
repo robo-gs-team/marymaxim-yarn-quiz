@@ -1,4 +1,5 @@
 import { YarnRange, Kit, Pattern, getProductUrl } from '@/data/yarnQuizDatabase';
+import { getYarnImage } from '@/lib/yarnImages';
 import { PrimaryYarnCard } from './PrimaryYarnCard';
 import { ProductGrid } from './ProductGrid';
 import { MaryMaximLogo } from './MaryMaximLogo';
@@ -63,46 +64,43 @@ export function QuizResults({
               Also Great For You
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
-              {alternateYarns.map((yarn) => (
-                <a
-                  key={yarn.id}
-                  href={getProductUrl(yarn.handle)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="quiz-card p-4 flex gap-4 hover:shadow-md transition-all group"
-                >
-                  <div className="w-20 h-20 rounded-lg overflow-hidden bg-muted shrink-0">
-                    {yarn.image ? (
+              {alternateYarns.map((yarn) => {
+                const alternateImage = getYarnImage(yarn.id, yarn.image ?? undefined);
+                return (
+                  <a
+                    key={yarn.id}
+                    href={getProductUrl(yarn.handle)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="quiz-card p-4 flex gap-4 hover:shadow-md transition-all group"
+                  >
+                    <div className="w-20 h-20 rounded-lg overflow-hidden bg-muted shrink-0">
                       <img
-                        src={yarn.image}
+                        src={alternateImage}
                         alt={yarn.full_name}
                         className="w-full h-full object-cover"
                         onError={(e) => { e.currentTarget.src = '/placeholder.svg'; }}
                       />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-muted-foreground text-xs">
-                        No img
-                      </div>
-                    )}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs text-muted-foreground mb-1">
-                      {yarn.weight || yarn.fiber_category}
-                    </p>
-                    <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-1">
-                      {yarn.full_name}
-                    </h3>
-                    <div className="flex items-center gap-2 mt-1">
-                      {yarn.price !== null && (
-                        <span className="text-sm font-semibold">
-                          ${yarn.price.toFixed(2)}
-                        </span>
-                      )}
-                      <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />
                     </div>
-                  </div>
-                </a>
-              ))}
+                    <div className="flex-1 min-w-0">
+                      <p className="text-xs text-muted-foreground mb-1">
+                        {yarn.weight || yarn.fiber_category}
+                      </p>
+                      <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors line-clamp-1">
+                        {yarn.full_name}
+                      </h3>
+                      <div className="flex items-center gap-2 mt-1">
+                        {yarn.price !== null && (
+                          <span className="text-sm font-semibold">
+                            ${yarn.price.toFixed(2)}
+                          </span>
+                        )}
+                        <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />
+                      </div>
+                    </div>
+                  </a>
+                );
+              })}
             </div>
           </div>
         )}

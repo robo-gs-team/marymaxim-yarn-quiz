@@ -1,6 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { YarnRange, getProductUrl } from '@/data/yarnQuizDatabase';
-import { cn } from '@/lib/utils';
+import { getYarnImage } from '@/lib/yarnImages';
 
 interface PrimaryYarnCardProps {
   yarn: YarnRange;
@@ -9,6 +9,8 @@ interface PrimaryYarnCardProps {
 
 export function PrimaryYarnCard({ yarn, matchReason }: PrimaryYarnCardProps) {
   const url = getProductUrl(yarn.handle);
+  // Use local image asset instead of CDN URLs (CDN URLs are blocked by ORB)
+  const yarnImage = getYarnImage(yarn.id, yarn.image ?? undefined);
 
   return (
     <div className="quiz-card p-5 md:p-6 animate-slide-up">
@@ -16,22 +18,16 @@ export function PrimaryYarnCard({ yarn, matchReason }: PrimaryYarnCardProps) {
         {/* Yarn image */}
         <div className="relative">
           <div className="aspect-square rounded-lg overflow-hidden bg-muted">
-            {yarn.image ? (
-              <img
-                src={yarn.image}
-                alt={yarn.full_name}
-                loading="eager"
-                onError={(e) => {
-                  const img = e.currentTarget;
-                  img.src = '/placeholder.svg';
-                }}
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-muted-foreground">
-                No image available
-              </div>
-            )}
+            <img
+              src={yarnImage}
+              alt={yarn.full_name}
+              loading="eager"
+              onError={(e) => {
+                const img = e.currentTarget;
+                img.src = '/placeholder.svg';
+              }}
+              className="w-full h-full object-cover"
+            />
           </div>
           <div className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded">
             Mary Maxim Exclusive
