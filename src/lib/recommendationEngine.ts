@@ -230,13 +230,16 @@ export function generateRecommendations(answers: QuizAnswers): {
 }
 
 function getMatchingKits(answers: QuizAnswers, yarnName?: string): Kit[] {
-  let results = [...KITS];
+  // STRICT MODE: First filter to only kits that use the recommended yarn
+  let results = yarnName 
+    ? KITS.filter(kit => kit.yarn_range?.toLowerCase() === yarnName.toLowerCase())
+    : [...KITS];
   
   const technique = answers['technique'];
   const skillLevel = answers['skill-level'];
   const projectType = answers['project-type'];
   
-  // Score-based approach: prioritize rather than hard filter
+  // Score within the filtered results
   const scoredKits = results.map(kit => {
     let score = 0;
     
@@ -262,11 +265,6 @@ function getMatchingKits(answers: QuizAnswers, yarnName?: string): Kit[] {
       }
     }
     
-    // Yarn match bonus
-    if (yarnName && kit.yarn_range?.toLowerCase().includes(yarnName.toLowerCase())) {
-      score += 25;
-    }
-    
     // Has image bonus
     if (kit.image) {
       score += 5;
@@ -275,19 +273,22 @@ function getMatchingKits(answers: QuizAnswers, yarnName?: string): Kit[] {
     return { kit, score };
   });
   
-  // Sort by score and return top 6
+  // Sort by score and return up to 6 (may be fewer if not enough strict matches)
   scoredKits.sort((a, b) => b.score - a.score);
   return scoredKits.slice(0, 6).map(s => s.kit);
 }
 
 function getMatchingPatterns(answers: QuizAnswers, yarnName?: string): Pattern[] {
-  let results = [...PATTERNS];
+  // STRICT MODE: First filter to only patterns that use the recommended yarn
+  let results = yarnName 
+    ? PATTERNS.filter(pattern => pattern.yarn_range?.toLowerCase() === yarnName.toLowerCase())
+    : [...PATTERNS];
   
   const technique = answers['technique'];
   const skillLevel = answers['skill-level'];
   const projectType = answers['project-type'];
   
-  // Score-based approach: prioritize rather than hard filter
+  // Score within the filtered results
   const scoredPatterns = results.map(pattern => {
     let score = 0;
     
@@ -313,11 +314,6 @@ function getMatchingPatterns(answers: QuizAnswers, yarnName?: string): Pattern[]
       }
     }
     
-    // Yarn match bonus
-    if (yarnName && pattern.yarn_range?.toLowerCase().includes(yarnName.toLowerCase())) {
-      score += 25;
-    }
-    
     // Has image bonus
     if (pattern.image) {
       score += 5;
@@ -326,7 +322,7 @@ function getMatchingPatterns(answers: QuizAnswers, yarnName?: string): Pattern[]
     return { pattern, score };
   });
   
-  // Sort by score and return top 6
+  // Sort by score and return up to 6 (may be fewer if not enough strict matches)
   scoredPatterns.sort((a, b) => b.score - a.score);
   return scoredPatterns.slice(0, 6).map(s => s.pattern);
 }
