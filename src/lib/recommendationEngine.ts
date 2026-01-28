@@ -40,10 +40,10 @@ const projectTypeMapping: Record<string, string[]> = {
   "inspire": ["Other", "Holiday"]
 };
 
-// Map quiz skill levels to database skill levels
+// Map quiz skill levels to database skill levels (more inclusive for results)
 const skillLevelMapping: Record<string, string[]> = {
-  "beginner": ["Beginner"],
-  "intermediate": ["Beginner", "Easy"],
+  "beginner": ["Beginner", "Easy"],
+  "intermediate": ["Beginner", "Easy", "Intermediate"],
   "experienced": ["Beginner", "Easy", "Intermediate"]
 };
 
@@ -236,36 +236,48 @@ function getMatchingKits(answers: QuizAnswers, yarnName?: string): Kit[] {
   const skillLevel = answers['skill-level'];
   const projectType = answers['project-type'];
   
-  // Filter by craft type
-  if (technique && techniqueMapping[technique]) {
-    results = results.filter(k => 
-      techniqueMapping[technique].includes(k.craft_type)
-    );
-  }
+  // Score-based approach: prioritize rather than hard filter
+  const scoredKits = results.map(kit => {
+    let score = 0;
+    
+    // Technique match (high priority)
+    if (technique && techniqueMapping[technique]) {
+      if (techniqueMapping[technique].includes(kit.craft_type)) {
+        score += 30;
+      }
+    }
+    
+    // Skill level match
+    if (skillLevel && skillLevelMapping[skillLevel]) {
+      if (skillLevelMapping[skillLevel].includes(kit.skill_level)) {
+        score += 20;
+      }
+    }
+    
+    // Project type match (highest priority)
+    if (projectType && projectTypeMapping[projectType]) {
+      const dbProjectTypes = projectTypeMapping[projectType];
+      if (dbProjectTypes.includes(kit.project_type)) {
+        score += 40;
+      }
+    }
+    
+    // Yarn match bonus
+    if (yarnName && kit.yarn_range?.toLowerCase().includes(yarnName.toLowerCase())) {
+      score += 25;
+    }
+    
+    // Has image bonus
+    if (kit.image) {
+      score += 5;
+    }
+    
+    return { kit, score };
+  });
   
-  // Filter by skill level
-  if (skillLevel && skillLevelMapping[skillLevel]) {
-    results = results.filter(k => 
-      skillLevelMapping[skillLevel].includes(k.skill_level)
-    );
-  }
-  
-  // Filter by project type
-  if (projectType && projectTypeMapping[projectType]) {
-    const dbProjectTypes = projectTypeMapping[projectType];
-    results = results.filter(k => dbProjectTypes.includes(k.project_type));
-  }
-  
-  // Prioritize kits that use the recommended yarn (soft match on yarn_range)
-  if (yarnName) {
-    results.sort((a, b) => {
-      const aMatch = a.yarn_range?.toLowerCase().includes(yarnName.toLowerCase()) ? 0 : 1;
-      const bMatch = b.yarn_range?.toLowerCase().includes(yarnName.toLowerCase()) ? 0 : 1;
-      return aMatch - bMatch;
-    });
-  }
-  
-  return results.slice(0, 6);
+  // Sort by score and return top 6
+  scoredKits.sort((a, b) => b.score - a.score);
+  return scoredKits.slice(0, 6).map(s => s.kit);
 }
 
 function getMatchingPatterns(answers: QuizAnswers, yarnName?: string): Pattern[] {
@@ -275,36 +287,48 @@ function getMatchingPatterns(answers: QuizAnswers, yarnName?: string): Pattern[]
   const skillLevel = answers['skill-level'];
   const projectType = answers['project-type'];
   
-  // Filter by craft type
-  if (technique && techniqueMapping[technique]) {
-    results = results.filter(p => 
-      techniqueMapping[technique].includes(p.craft_type)
-    );
-  }
+  // Score-based approach: prioritize rather than hard filter
+  const scoredPatterns = results.map(pattern => {
+    let score = 0;
+    
+    // Technique match (high priority)
+    if (technique && techniqueMapping[technique]) {
+      if (techniqueMapping[technique].includes(pattern.craft_type)) {
+        score += 30;
+      }
+    }
+    
+    // Skill level match
+    if (skillLevel && skillLevelMapping[skillLevel]) {
+      if (skillLevelMapping[skillLevel].includes(pattern.skill_level)) {
+        score += 20;
+      }
+    }
+    
+    // Project type match (highest priority)
+    if (projectType && projectTypeMapping[projectType]) {
+      const dbProjectTypes = projectTypeMapping[projectType];
+      if (dbProjectTypes.includes(pattern.project_type)) {
+        score += 40;
+      }
+    }
+    
+    // Yarn match bonus
+    if (yarnName && pattern.yarn_range?.toLowerCase().includes(yarnName.toLowerCase())) {
+      score += 25;
+    }
+    
+    // Has image bonus
+    if (pattern.image) {
+      score += 5;
+    }
+    
+    return { pattern, score };
+  });
   
-  // Filter by skill level
-  if (skillLevel && skillLevelMapping[skillLevel]) {
-    results = results.filter(p => 
-      skillLevelMapping[skillLevel].includes(p.skill_level)
-    );
-  }
-  
-  // Filter by project type
-  if (projectType && projectTypeMapping[projectType]) {
-    const dbProjectTypes = projectTypeMapping[projectType];
-    results = results.filter(p => dbProjectTypes.includes(p.project_type));
-  }
-  
-  // Prioritize patterns that use the recommended yarn
-  if (yarnName) {
-    results.sort((a, b) => {
-      const aMatch = a.yarn_range?.toLowerCase().includes(yarnName.toLowerCase()) ? 0 : 1;
-      const bMatch = b.yarn_range?.toLowerCase().includes(yarnName.toLowerCase()) ? 0 : 1;
-      return aMatch - bMatch;
-    });
-  }
-  
-  return results.slice(0, 6);
+  // Sort by score and return top 6
+  scoredPatterns.sort((a, b) => b.score - a.score);
+  return scoredPatterns.slice(0, 6).map(s => s.pattern);
 }
 
 function generateMatchReasonText(scoredYarn: ScoredYarn, answers: QuizAnswers): string {
