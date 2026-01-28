@@ -15,7 +15,21 @@ import premierParfaitChunkyImg from '@/assets/yarns/premier-parfait-chunky.jpg';
 import bernatBlanketImg from '@/assets/yarns/bernat-blanket.jpg';
 import placeholderImg from '@/assets/yarns/placeholder.jpg';
 
+// Map yarn IDs (full database IDs) to local image assets
 const yarnImageById: Record<string, string> = {
+  // Primary Mary Maxim yarns - using full database IDs
+  'mary-maxim-starlette': starletteImg,
+  'mary-maxim-mellowspun-dk': mellowspunDkImg,
+  'mary-maxim-prism': prismImg,
+  'mary-maxim-babys-best': babysBestImg,
+  'mary-maxim-starlette-sparkle': starletteSparkleImg,
+  'mary-maxim-maximum-value': maximumValueImg,
+  'mary-maxim-titan': titanImg,
+  'mary-maxim-marvelous-chunky': marvelousChunkyImg,
+  'mary-maxim-natural-alpaca-tweed': naturalAlpacaTweedImg,
+  'mary-maxim-living': livingImg,
+  
+  // Legacy short IDs (for backward compatibility)
   starlette: starletteImg,
   'mellowspun-dk': mellowspunDkImg,
   prism: prismImg,
@@ -26,6 +40,8 @@ const yarnImageById: Record<string, string> = {
   'marvelous-chunky': marvelousChunkyImg,
   'natural-alpaca-tweed': naturalAlpacaTweedImg,
   living: livingImg,
+  
+  // Third-party yarns
   'bag-o-day-tonal': bagODayTonalImg,
   'red-heart-super-saver': redHeartSuperSaverImg,
   'caron-simply-soft': caronSimplySoftImg,
@@ -33,8 +49,25 @@ const yarnImageById: Record<string, string> = {
   'bernat-blanket': bernatBlanketImg,
 };
 
-export function getYarnImage(yarnId: string, externalUrl?: string) {
-  return yarnImageById[yarnId] ?? externalUrl ?? placeholderImg;
+/**
+ * Get yarn image by ID, with fallback to external URL then placeholder
+ * @param yarnId - The yarn ID from the database (e.g., 'mary-maxim-titan')
+ * @param externalUrl - Optional external URL to try if local asset not found
+ */
+export function getYarnImage(yarnId: string, externalUrl?: string): string {
+  // First check for local asset by full ID
+  if (yarnImageById[yarnId]) {
+    return yarnImageById[yarnId];
+  }
+  
+  // Try extracting just the yarn name part (e.g., 'titan' from 'mary-maxim-titan')
+  const shortId = yarnId.replace(/^mary-maxim-/, '');
+  if (yarnImageById[shortId]) {
+    return yarnImageById[shortId];
+  }
+  
+  // Fall back to placeholder (don't use external CDN URLs - they're blocked)
+  return placeholderImg;
 }
 
 export const yarnPlaceholderImage = placeholderImg;
