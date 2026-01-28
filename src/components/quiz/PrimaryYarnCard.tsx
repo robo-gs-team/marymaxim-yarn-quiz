@@ -1,5 +1,5 @@
 import { ExternalLink } from 'lucide-react';
-import { Yarn } from '@/data/yarnQuizDatabase';
+import { Yarn } from '@/data/yarns';
 import { getProductUrl } from '@/lib/recommendationEngine';
 import { getYarnImage } from '@/lib/yarnImages';
 
@@ -9,7 +9,7 @@ interface PrimaryYarnCardProps {
 }
 
 export function PrimaryYarnCard({ yarn, matchReason }: PrimaryYarnCardProps) {
-  const url = yarn.url_us || getProductUrl(yarn);
+  const url = yarn.url || getProductUrl(yarn);
   // Use local image asset if available, otherwise use the image URL from database
   const yarnImage = getYarnImage(yarn.id, yarn.image ?? undefined);
 
@@ -21,7 +21,7 @@ export function PrimaryYarnCard({ yarn, matchReason }: PrimaryYarnCardProps) {
           <div className="aspect-square rounded-lg overflow-hidden bg-muted">
             <img
               src={yarnImage}
-              alt={yarn.full_name}
+              alt={yarn.title}
               loading="eager"
               onError={(e) => {
                 const img = e.currentTarget;
@@ -41,7 +41,7 @@ export function PrimaryYarnCard({ yarn, matchReason }: PrimaryYarnCardProps) {
             {yarn.weight || 'Yarn'}
           </p>
           <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2 font-heading">
-            {yarn.full_name}
+            {yarn.title}
           </h1>
 
           {/* Fiber */}
