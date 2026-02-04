@@ -9333,42 +9333,103 @@ export const KITS: Kit[] = [
   }
 ];
 
+import { YARN_RANGE_WEIGHT_MAP, Yarn } from './yarns';
+
 /**
- * Get matching kits based on quiz answers
- * Filters by: craft_type, skill_level, project_type
+ * Get matching kits based on quiz answers + recommended yarn.
+ *
+ * MATCHING PRIORITY (agreed with Mitch, Jan 30 call):
+ *   1. Project type    — must match (strict, most important)
+ *   2. Yarn range      — match to the recommended yarn's name
+ *   3. Yarn weight     — fallback if yarn range doesn't have enough results
+ *   4. Craft type      — should match but not a dealbreaker
+ *   5. Skill level     — least important, nice to have
+ *
+ * FALLBACK BEHAVIOR:
+ *   - First try: project type + yarn range (exact match)
+ *   - If < 3 results: broaden to project type + same weight as the yarn
+ *   - If still < 3: broaden to project type only
+ *   - Final scoring ranks remaining results by craft type + skill level fit
  */
 export function getMatchingKits(
+  projectType: string,
+  recommendedYarn: Yarn,
   craftType: string,
   skillLevel: string,
-  projectType: string
 ): Kit[] {
   const skillOrder = ['Beginner', 'Easy', 'Intermediate'];
   const maxSkillIndex = skillOrder.indexOf(skillLevel);
-  
-  // Filter by all 3 criteria
-  let results = KITS.filter(kit => {
-    // Craft type must match (or kit supports both, or user selected Both)
-    const craftMatch = craftType === 'Both' || kit.craft_type === craftType || kit.craft_type === 'Both';
-    
-    // Skill level must be at or below user's level
-    const kitSkillIndex = skillOrder.indexOf(kit.skill_level);
-    const skillMatch = kitSkillIndex <= maxSkillIndex;
-    
-    // Project type must match (unless user selected Other)
-    const projectMatch = projectType === 'Other' || kit.project_type === projectType;
-    
-    return craftMatch && skillMatch && projectMatch;
+  const yarnWeight = recommendedYarn.weight_num;
+  const yarnName = recommendedYarn.name;
+
+  // ── STEP 1: Filter by project type (strict) ──
+  let projectPool = KITS.filter(kit => {
+    if (projectType === 'Other') return true;
+    return kit.project_type === projectType;
   });
-  
-  // If no exact matches, relax project type filter
-  if (results.length === 0) {
-    results = KITS.filter(kit => {
-      const craftMatch = craftType === 'Both' || kit.craft_type === craftType || kit.craft_type === 'Both';
-      const kitSkillIndex = skillOrder.indexOf(kit.skill_level);
-      const skillMatch = kitSkillIndex <= maxSkillIndex;
-      return craftMatch && skillMatch;
-    });
+
+  // If nothing matches project type at all, use entire kit catalog
+  if (projectPool.length === 0) {
+    projectPool = [...KITS];
   }
-  
-  return results.slice(0, 6);
+
+  // ── STEP 2: Try yarn range match within project pool ──
+  const yarnRangeMatches = projectPool.filter(kit => kit.yarn_range === yarnName);
+
+  // ── STEP 3: Try weight match within project pool ──
+  const weightMatches = projectPool.filter(kit => {
+    const kitWeight = YARN_RANGE_WEIGHT_MAP[kit.yarn_range];
+    return kitWeight === yarnWeight;
+  });
+
+  // ── STEP 4: Build candidate pool with tiered priority ──
+  // Combine: yarn range matches first, then weight matches, then rest of project pool
+  const seen = new Set<string>();
+  const candidates: { kit: Kit; tierBonus: number }[] = [];
+
+  // Tier A: exact yarn range match (+20)
+  for (const kit of yarnRangeMatches) {
+    if (!seen.has(kit.id)) {
+      seen.add(kit.id);
+      candidates.push({ kit, tierBonus: 20 });
+    }
+  }
+
+  // Tier B: same weight match (+10)
+  for (const kit of weightMatches) {
+    if (!seen.has(kit.id)) {
+      seen.add(kit.id);
+      candidates.push({ kit, tierBonus: 10 });
+    }
+  }
+
+  // Tier C: project type match only (+0)
+  for (const kit of projectPool) {
+    if (!seen.has(kit.id)) {
+      seen.add(kit.id);
+      candidates.push({ kit, tierBonus: 0 });
+    }
+  }
+
+  // ── STEP 5: Score candidates on craft type + skill level ──
+  const scored = candidates.map(({ kit, tierBonus }) => {
+    let score = tierBonus;
+
+    // Craft type match (+5)
+    if (kit.craft_type === craftType || kit.craft_type === 'Both') {
+      score += 5;
+    }
+
+    // Skill level match — at or below user's level (+3)
+    const kitSkillIndex = skillOrder.indexOf(kit.skill_level);
+    if (kitSkillIndex >= 0 && kitSkillIndex <= maxSkillIndex) {
+      score += 3;
+    }
+
+    return { kit, score };
+  });
+
+  scored.sort((a, b) => b.score - a.score);
+
+  return scored.slice(0, 6).map(s => s.kit);
 }

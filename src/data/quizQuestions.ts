@@ -201,6 +201,11 @@ export const quizQuestions: QuizQuestion[] = [
         description: "Warm, natural, premium feel" 
       },
       { 
+        id: 'cotton', 
+        label: "Cotton", 
+        description: "100% cotton, ideal for home and dishcloths" 
+      },
+      { 
         id: 'cotton-blend', 
         label: "Cotton Blend", 
         description: "Breathable, great for warm weather" 
