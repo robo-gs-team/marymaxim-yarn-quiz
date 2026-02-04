@@ -74,6 +74,7 @@ function mapFiberPref(answer?: string): string {
   const map: Record<string, string> = {
     'acrylic': 'Acrylic',
     'wool-blend': 'Wool Blend',
+    'cotton': 'Cotton',
     'cotton-blend': 'Cotton Blend',
     'alpaca-blend': 'Alpaca Blend',
     'no-preference': 'No preference'
@@ -210,17 +211,19 @@ export function generateRecommendations(answers: QuizAnswers) {
   const primary = recommendedYarns[0];
   const alternates = recommendedYarns.slice(1, 3);
 
-  // Get matching kits & patterns using quiz criteria
+  // Get matching kits & patterns using quiz criteria + recommended yarn
   const matchingKits = getMatchingKits(
+    quizAnswers.projectType,
+    primary,
     quizAnswers.craftType,
-    quizAnswers.skillLevel,
-    quizAnswers.projectType
+    quizAnswers.skillLevel
   );
   
   const matchingPatterns = getMatchingPatterns(
+    quizAnswers.projectType,
+    primary,
     quizAnswers.craftType,
-    quizAnswers.skillLevel,
-    quizAnswers.projectType
+    quizAnswers.skillLevel
   );
 
   // Generate match reason

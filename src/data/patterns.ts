@@ -61187,42 +61187,81 @@ export const PATTERNS: Pattern[] = [
   }
 ];
 
+import { YARN_RANGE_WEIGHT_MAP, Yarn } from './yarns';
+
 /**
- * Get matching patterns based on quiz answers
- * Filters by: craft_type, skill_level, project_type
+ * Get matching patterns based on quiz answers + recommended yarn.
+ *
+ * MATCHING PRIORITY (agreed with Mitch, Jan 30 call):
+ *   1. Project type    — must match (strict, most important)
+ *   2. Yarn weight     — primary match (many patterns have no yarn range)
+ *   3. Yarn range      — bonus when available, not required
+ *   4. Craft type      — should match but not a dealbreaker
+ *   5. Skill level     — least important, nice to have
+ *
+ * KEY DIFFERENCE FROM KITS:
+ *   Many patterns have yarn_range = null (older patterns).
+ *   Per Mitch: "match on weight instead of yarn range if they don't have one.
+ *   If they have a yarn range, match on it. The patterns are slightly more
+ *   broad on what yarn to use."
  */
 export function getMatchingPatterns(
+  projectType: string,
+  recommendedYarn: Yarn,
   craftType: string,
   skillLevel: string,
-  projectType: string
 ): Pattern[] {
   const skillOrder = ['Beginner', 'Easy', 'Intermediate'];
   const maxSkillIndex = skillOrder.indexOf(skillLevel);
-  
-  // Filter by all 3 criteria
-  let results = PATTERNS.filter(pattern => {
-    // Craft type must match (or pattern supports both, or user selected Both)
-    const craftMatch = craftType === 'Both' || pattern.craft_type === craftType || pattern.craft_type === 'Both';
-    
-    // Skill level must be at or below user's level
-    const patternSkillIndex = skillOrder.indexOf(pattern.skill_level);
-    const skillMatch = patternSkillIndex <= maxSkillIndex;
-    
-    // Project type must match (unless user selected Other)
-    const projectMatch = projectType === 'Other' || pattern.project_type === projectType;
-    
-    return craftMatch && skillMatch && projectMatch;
+  const yarnWeight = recommendedYarn.weight_num;
+  const yarnName = recommendedYarn.name;
+
+  // ── STEP 1: Filter by project type (strict) ──
+  let projectPool = PATTERNS.filter(pattern => {
+    if (projectType === 'Other') return true;
+    return pattern.project_type === projectType;
   });
-  
-  // If no exact matches, relax project type filter
-  if (results.length === 0) {
-    results = PATTERNS.filter(pattern => {
-      const craftMatch = craftType === 'Both' || pattern.craft_type === craftType || pattern.craft_type === 'Both';
-      const patternSkillIndex = skillOrder.indexOf(pattern.skill_level);
-      const skillMatch = patternSkillIndex <= maxSkillIndex;
-      return craftMatch && skillMatch;
-    });
+
+  if (projectPool.length === 0) {
+    projectPool = [...PATTERNS];
   }
-  
-  return results.slice(0, 6);
+
+  // ── STEP 2: Score all patterns in the project pool ──
+  const scored = projectPool.map(pattern => {
+    let score = 0;
+
+    // Weight match (+15) — primary matching criterion for patterns
+    if (pattern.yarn_range) {
+      const patternWeight = YARN_RANGE_WEIGHT_MAP[pattern.yarn_range];
+      if (patternWeight === yarnWeight) {
+        score += 15;
+      }
+    }
+    // Patterns with no yarn range: treat as weight-agnostic (+5 baseline)
+    if (!pattern.yarn_range) {
+      score += 5;
+    }
+
+    // Yarn range exact match (+10) — bonus when available
+    if (pattern.yarn_range && pattern.yarn_range === yarnName) {
+      score += 10;
+    }
+
+    // Craft type match (+5)
+    if (pattern.craft_type === craftType || pattern.craft_type === 'Both') {
+      score += 5;
+    }
+
+    // Skill level match — at or below user's level (+3)
+    const patternSkillIndex = skillOrder.indexOf(pattern.skill_level);
+    if (patternSkillIndex >= 0 && patternSkillIndex <= maxSkillIndex) {
+      score += 3;
+    }
+
+    return { pattern, score };
+  });
+
+  scored.sort((a, b) => b.score - a.score);
+
+  return scored.slice(0, 6).map(s => s.pattern);
 }

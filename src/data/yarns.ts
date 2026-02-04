@@ -1,309 +1,500 @@
-// Mary Maxim Yarn Quiz - YARNS
-// 24 Active Mary Maxim Yarns
+// Mary Maxim Yarn Quiz - YARNS (CA)
+// 33 Curated Yarns across 7 weight categories
+// Updated per Mitch's recommendations (Jan 2026)
 
 export interface Yarn {
   id: string;
   name: string;
   title: string;
-  fiber: string | null;
+  fiber: string;
   fiber_category: string;
-  weight: string | null;
-  weight_num: number | null;
+  weight: string;
+  weight_num: number;
+  priority: number;       // 1 = top pick, 2 = strong secondary, 3 = alternative, 4 = niche only
+  tags: string[];          // use-case tags for matching logic
   url: string;
-  image: string | null;
-  price: number | null;
+  image: string;
+  price: number;
 }
 
 export const YARNS: Yarn[] = [
+  // ============ WEIGHT 1 — SUPERFINE ============
   {
-    "id": "mary-maxim-living-yarn",
-    "name": "Living",
-    "title": "Mary Maxim Living Yarn",
-    "fiber": "100% Acrylic",
-    "fiber_category": "Acrylic",
-    "weight": "4 Medium Worsted",
-    "weight_num": 4,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-living-yarn",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/y684702-spa-ball.jpg?v=1756214230",
-    "price": 6.99
+    id: "mary-maxim-twinkle-fingering-weight-baby-yarn-ca",
+    name: "Twinkle",
+    title: "Mary Maxim Twinkle Baby Yarn",
+    fiber: "100% Acrylic",
+    fiber_category: "Acrylic",
+    weight: "1 Superfine",
+    weight_num: 1,
+    priority: 1,
+    tags: ["baby", "all", "soft"],
+    url: "https://www.marymaxim.ca/products/mary-maxim-twinkle-fingering-weight-baby-yarn-ca",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/mint01.jpg?v=1736461921",
+    price: 3.99
   },
   {
-    "id": "mary-maxim-anti-pilling-worsted-yarn",
-    "name": "Anti-Pill Worsted",
-    "title": "Mary Maxim Anti-Pilling Worsted Yarn",
-    "fiber": "100% Acrylic",
-    "fiber_category": "Acrylic",
-    "weight": "4 Medium Worsted",
-    "weight_num": 4,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-anti-pilling-worsted-yarn",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/YY647ball_1218.jpg?v=1749825782",
-    "price": 8.99
+    id: "patons-kroy-sock-yarn-15703-ca",
+    name: "Patons Kroy Sock",
+    title: "Patons Kroy Sock Yarn",
+    fiber: "75% Wool, 25% Nylon",
+    fiber_category: "Wool Blend",
+    weight: "1 Superfine",
+    weight_num: 1,
+    priority: 2,
+    tags: ["socks", "wool"],
+    url: "https://www.marymaxim.ca/products/patons-kroy-sock-yarn-15703-ca",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/1725011_ball.jpg?v=1726760461",
+    price: 8.99
   },
   {
-    "id": "mary-maxim-lullaby-yarn",
-    "name": "Lullaby",
-    "title": "Mary Maxim Lullaby Yarn",
-    "fiber": "100% Acrylic",
-    "fiber_category": "Acrylic",
-    "weight": "3 Light",
-    "weight_num": 3,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-lullaby-yarn",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/YY564ball_735.jpg?v=1667479729",
-    "price": 4.99
+    id: "premier-fruits-sock-yarn",
+    name: "Premier Fruits Sock",
+    title: "Premier Fruits Sock Yarn",
+    fiber: "100% Acrylic",
+    fiber_category: "Acrylic",
+    weight: "1 Superfine",
+    weight_num: 1,
+    priority: 2,
+    tags: ["socks"],
+    url: "https://www.marymaxim.ca/products/premier-fruits-sock-yarn",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Dragonfruit_ball.jpg?v=1759860138",
+    price: 5.99
+  },
+
+  // ============ WEIGHT 2 — FINE ============
+  {
+    id: "mary-maxim-baby-s-best-dk-sportweight-yarn-ca",
+    name: "Baby's Best",
+    title: "Mary Maxim Baby's Best Yarn",
+    fiber: "70% Acrylic, 30% Nylon",
+    fiber_category: "Acrylic",
+    weight: "2 Fine",
+    weight_num: 2,
+    priority: 1,
+    tags: ["baby", "all", "soft"],
+    url: "https://www.marymaxim.ca/products/mary-maxim-baby-s-best-dk-sportweight-yarn-ca",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/lisiting-image_01_962623d2-8bf9-45eb-94f6-9bde0cd2fe3a.jpg?v=1760107706",
+    price: 3.99
+  },
+
+  // ============ WEIGHT 3 — LIGHT / DK ============
+  {
+    id: "mary-maxim-prism-yarn-ca",
+    name: "Prism",
+    title: "Mary Maxim Prism Yarn",
+    fiber: "100% Acrylic",
+    fiber_category: "Acrylic",
+    weight: "3 Light/DK",
+    weight_num: 3,
+    priority: 1,
+    tags: ["all", "variegated", "premium"],
+    url: "https://www.marymaxim.ca/products/mary-maxim-prism-yarn-ca",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/lakeside01.jpg?v=1722877631",
+    price: 7.99
   },
   {
-    "id": "mary-maxim-sunrise-yarn",
-    "name": "Sunrise",
-    "title": "Mary Maxim Sunrise Yarn*",
-    "fiber": "100% Acrylic",
-    "fiber_category": "Acrylic",
-    "weight": "3 Light",
-    "weight_num": 3,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-sunrise-yarn",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/YY541ball_0937.jpg?v=1663251402",
-    "price": 2.97
+    id: "mary-maxim-mellowspun-dk-yarn",
+    name: "Mellowspun DK",
+    title: "Mary Maxim Mellowspun DK Yarn",
+    fiber: "100% Acrylic",
+    fiber_category: "Acrylic",
+    weight: "3 Light/DK",
+    weight_num: 3,
+    priority: 1,
+    tags: ["all", "soft"],
+    url: "https://www.marymaxim.ca/products/mary-maxim-mellowspun-dk-yarn",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/y51642-rose-ball.jpg?v=1761248523",
+    price: 6.99
   },
   {
-    "id": "mary-maxim-glimmer-yarn",
-    "name": "Glimmer",
-    "title": "Mary Maxim Glimmer Yarn",
-    "fiber": "97% acrylic 3% other",
-    "fiber_category": "Acrylic",
-    "weight": "4 Medium Worsted",
-    "weight_num": 4,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-glimmer-yarn",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y567ball_651rev.jpg?v=1746721052",
-    "price": 4.99
+    id: "premier-everyday-anti-pilling-dk-yarn",
+    name: "Premier Anti-Pilling Everyday DK",
+    title: "Premier Everyday Anti-Pilling DK Yarn",
+    fiber: "100% Anti-Pilling Acrylic",
+    fiber_category: "Acrylic",
+    weight: "3 Light/DK",
+    weight_num: 3,
+    priority: 2,
+    tags: ["all", "anti-pilling"],
+    url: "https://www.marymaxim.ca/products/premier-everyday-anti-pilling-dk-yarn",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y68201_ball.jpg?v=1749837068",
+    price: 6.99
   },
   {
-    "id": "mary-maxim-home-yarn",
-    "name": "Home",
-    "title": "Mary Maxim Home Yarn",
-    "fiber": null,
-    "fiber_category": "Acrylic",
-    "weight": "5 Bulky",
-    "weight_num": 5,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-home-yarn",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/YY540ball.jpg?v=1663247103",
-    "price": 7.99
+    id: "bernat-softee-baby-cotton-yarn",
+    name: "Bernat Softee Baby Cotton",
+    title: "Bernat Softee Baby Cotton Yarn",
+    fiber: "60% Cotton, 40% Acrylic",
+    fiber_category: "Cotton Blend",
+    weight: "3 Light/DK",
+    weight_num: 3,
+    priority: 3,
+    tags: ["cotton", "baby", "soft"],
+    url: "https://www.marymaxim.ca/products/bernat-softee-baby-cotton-yarn",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y6912001_ball.jpg?v=1752587068",
+    price: 4.99
+  },
+
+  // ============ WEIGHT 4 — WORSTED ============
+  {
+    id: "mary-maxim-starlette-worsted-weight-yarn-ca",
+    name: "Starlette",
+    title: "Mary Maxim Starlette Yarn",
+    fiber: "100% Acrylic",
+    fiber_category: "Acrylic",
+    weight: "4 Worsted",
+    weight_num: 4,
+    priority: 1,
+    tags: ["all", "soft", "versatile"],
+    url: "https://www.marymaxim.ca/products/mary-maxim-starlette-worsted-weight-yarn-ca",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/denim1.jpg?v=1736461771",
+    price: 6.99
   },
   {
-    "id": "mary-maxim-mellowspun-dk-yarn",
-    "name": "Mellowspun DK",
-    "title": "Mary Maxim Mellowspun DK Yarn",
-    "fiber": "100% Acrylic",
-    "fiber_category": "Acrylic",
-    "weight": "3 Light",
-    "weight_num": 3,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-mellowspun-dk-yarn",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/y51642-rose-ball.jpg?v=1761248523",
-    "price": 6.99
+    id: "mary-maxim-natural-alpaca-tweed-ca",
+    name: "Natural Alpaca Tweed",
+    title: "Mary Maxim Natural Alpaca Tweed",
+    fiber: "77% Acrylic, 20% Alpaca, 3% Viscose",
+    fiber_category: "Alpaca Blend",
+    weight: "4 Worsted",
+    weight_num: 4,
+    priority: 2,
+    tags: ["all", "soft", "premium", "alpaca", "versatile"],
+    url: "https://www.marymaxim.ca/products/mary-maxim-natural-alpaca-tweed-ca",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/rec_7947.jpg?v=1722871311",
+    price: 7.99
   },
   {
-    "id": "mary-maxim-festive-feet-sock-yarn",
-    "name": "Festive Feet",
-    "title": "Mary Maxim Festive Feet Sock Yarn",
-    "fiber": "73% superwash wool 25% polyamide 2% polyester",
-    "fiber_category": "Wool Blend",
-    "weight": "1 Super Fine",
-    "weight_num": 1,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-festive-feet-sock-yarn",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/YY490ball.jpg?v=1767206854",
-    "price": 9.99
+    id: "mary-maxim-maximum-value-yarn-ca",
+    name: "Maximum Value",
+    title: "Mary Maxim Maximum Value Yarn",
+    fiber: "100% Acrylic",
+    fiber_category: "Acrylic",
+    weight: "4 Worsted",
+    weight_num: 4,
+    priority: 2,
+    tags: ["all", "value", "versatile"],
+    url: "https://www.marymaxim.ca/products/mary-maxim-maximum-value-yarn-ca",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/y201031-lightDenim-ball.jpg?v=1760983096",
+    price: 8.99
   },
   {
-    "id": "mary-maxim-northern-heathers-yarn",
-    "name": "Northern Heathers",
-    "title": "Mary Maxim Northern Heathers Yarn*",
-    "fiber": "100% Acrylic.",
-    "fiber_category": "Acrylic",
-    "weight": "3 Light",
-    "weight_num": 3,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-northern-heathers-yarn",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/yy461ball.jpg?v=1621431913",
-    "price": 2.97
+    id: "bag-o-day-tonal-hues-yarn",
+    name: "Bag-O-Day Tonal Hues",
+    title: "Bag-O-Day Tonal Hues Yarn",
+    fiber: "100% Acrylic",
+    fiber_category: "Acrylic",
+    weight: "4 Worsted",
+    weight_num: 4,
+    priority: 2,
+    tags: ["all", "variegated", "anti-pilling", "premium"],
+    url: "https://www.marymaxim.ca/products/bag-o-day-tonal-hues-yarn",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/YY609Ball_2262.jpg?v=1747837068",
+    price: 8.99
   },
   {
-    "id": "mary-maxim-maximum-value-yarn-ca",
-    "name": "Maximum Value",
-    "title": "Mary Maxim Maximum Value Yarn",
-    "fiber": "100% Acrylic",
-    "fiber_category": "Acrylic",
-    "weight": "4 Medium Worsted",
-    "weight_num": 4,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-maximum-value-yarn-ca",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/y201031-lightDenim-ball.jpg?v=1760983096",
-    "price": 8.99
+    id: "mary-maxim-starlette-sparkle-ca",
+    name: "Starlette Sparkle",
+    title: "Mary Maxim Starlette Sparkle",
+    fiber: "98% Acrylic, 2% Polyester",
+    fiber_category: "Acrylic",
+    weight: "4 Worsted",
+    weight_num: 4,
+    priority: 2,
+    tags: ["all", "soft", "holiday", "versatile"],
+    url: "https://www.marymaxim.ca/products/mary-maxim-starlette-sparkle-ca",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/ruby_01.jpg?v=1736461628",
+    price: 6.99
   },
   {
-    "id": "mary-maxim-marvelous-chunky-yarn-ca",
-    "name": "Marvelous Chunky",
-    "title": "Mary Maxim Marvelous Chunky Yarn",
-    "fiber": "100% Acrylic",
-    "fiber_category": "Acrylic",
-    "weight": "5 Bulky",
-    "weight_num": 5,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-marvelous-chunky-yarn-ca",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/waterfront_01.jpg?v=1722879467",
-    "price": 14.99
+    id: "mary-maxim-baby-value-yarn-ca",
+    name: "Baby Value",
+    title: "Mary Maxim Baby Value Yarn",
+    fiber: "100% Acrylic",
+    fiber_category: "Acrylic",
+    weight: "4 Worsted",
+    weight_num: 4,
+    priority: 2,
+    tags: ["baby", "value"],
+    url: "https://www.marymaxim.ca/products/mary-maxim-baby-value-yarn-ca",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/y006800-blue.jpg?v=1736431479",
+    price: 6.99
   },
   {
-    "id": "mary-maxim-aspen-yarn",
-    "name": "Aspen",
-    "title": "Mary Maxim Aspen*",
-    "fiber": "100% Acrylic",
-    "fiber_category": "Acrylic",
-    "weight": "5 Bulky",
-    "weight_num": 5,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-aspen-yarn",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y136_ballrev.jpg?v=1744207004",
-    "price": 6.99
+    id: "lily-sugar-n-cream-worsted-weight-yarn",
+    name: "Lily Sugar'n Cream",
+    title: "Lily Sugar'n Cream Yarn",
+    fiber: "100% Cotton",
+    fiber_category: "Cotton",
+    weight: "4 Worsted",
+    weight_num: 4,
+    priority: 3,
+    tags: ["cotton", "home", "dishcloths"],
+    url: "https://www.marymaxim.ca/products/lily-sugar-n-cream-worsted-weight-yarn",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/10200101530-2000x2000-ea39662f-2fec-400c-8666-741e90f25b50.jpg?v=1721069007",
+    price: 4.99
   },
   {
-    "id": "mary-maxim-starlette-sparkle-ca",
-    "name": "Starlette Sparkle",
-    "title": "Mary Maxim Starlette Sparkle",
-    "fiber": "98% acrylic 2% polyester",
-    "fiber_category": "Acrylic",
-    "weight": "4 Medium Worsted",
-    "weight_num": 4,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-starlette-sparkle-ca",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/ruby_01.jpg?v=1736461628",
-    "price": 6.99
+    id: "premier-home-cotton-blend-yarn-ball-ca",
+    name: "Premier Home Cotton",
+    title: "Premier Home Cotton Blend Yarn",
+    fiber: "85% Cotton, 15% Polyester",
+    fiber_category: "Cotton Blend",
+    weight: "4 Worsted",
+    weight_num: 4,
+    priority: 3,
+    tags: ["cotton", "home", "dishcloths"],
+    url: "https://www.marymaxim.ca/products/premier-home-cotton-blend-yarn-ball-ca",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/y015.jpg?v=1615483069",
+    price: 3.99
   },
   {
-    "id": "mary-maxim-natural-alpaca-tweed-ca",
-    "name": "Natural Alpaca Tweed",
-    "title": "Mary Maxim Natural Alpaca Tweed",
-    "fiber": "77% acrylic 20% alpaca 3% viscose",
-    "fiber_category": "Alpaca Blend",
-    "weight": "4 Medium Worsted",
-    "weight_num": 4,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-natural-alpaca-tweed-ca",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/rec_7947.jpg?v=1722871311",
-    "price": 7.99
+    id: "caron-simply-soft-yarn-ca",
+    name: "Caron Simply Soft",
+    title: "Caron Simply Soft Yarn",
+    fiber: "100% Acrylic",
+    fiber_category: "Acrylic",
+    weight: "4 Worsted",
+    weight_num: 4,
+    priority: 3,
+    tags: ["all", "soft", "versatile"],
+    url: "https://www.marymaxim.ca/products/caron-simply-soft-yarn-ca",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/h970039721-2000x2000-28dc7b78-5699-4a2f-8c42-28fb22e9821e.jpg?v=1722519965",
+    price: 7.99
   },
   {
-    "id": "new-mary-maxim-best-value-yarn-ca",
-    "name": "Best Value",
-    "title": "Mary Maxim Best Value Yarn",
-    "fiber": "100% Acrylic",
-    "fiber_category": "Acrylic",
-    "weight": "4 Medium Worsted",
-    "weight_num": 4,
-    "url": "https://www.marymaxim.ca/products/new-mary-maxim-best-value-yarn-ca",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/y665309-richred-ball.jpg?v=1759247654",
-    "price": 8.99
+    id: "red-heart-super-saver-worsted-weight-yarn",
+    name: "Red Heart Super Saver",
+    title: "Red Heart Super Saver Yarn",
+    fiber: "100% Acrylic",
+    fiber_category: "Acrylic",
+    weight: "4 Worsted",
+    weight_num: 4,
+    priority: 3,
+    tags: ["all", "versatile"],
+    url: "https://www.marymaxim.ca/products/red-heart-super-saver-worsted-weight-yarn",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Chery_Red_ball.jpg?v=1738594630",
+    price: 7.99
   },
   {
-    "id": "mary-maxim-baby-value-yarn-ca",
-    "name": "Baby Value",
-    "title": "Mary Maxim Baby Value Yarn",
-    "fiber": "100% Acrylic",
-    "fiber_category": "Acrylic",
-    "weight": "4 Medium Worsted",
-    "weight_num": 4,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-baby-value-yarn-ca",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/y006800-blue.jpg?v=1736431479",
-    "price": 6.99
+    id: "premier-basix-yarn",
+    name: "Premier Basix Worsted",
+    title: "Premier Basix Yarn",
+    fiber: "100% Anti-Pilling Acrylic",
+    fiber_category: "Acrylic",
+    weight: "4 Worsted",
+    weight_num: 4,
+    priority: 3,
+    tags: ["all", "anti-pilling", "soft"],
+    url: "https://www.marymaxim.ca/products/premier-basix-yarn",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/yy440balls.jpg?v=1615583069",
+    price: 7.99
   },
   {
-    "id": "mary-maxim-prism-yarn-ca",
-    "name": "Prism",
-    "title": "Mary Maxim Prism Yarn",
-    "fiber": "100% Acrylic",
-    "fiber_category": "Acrylic",
-    "weight": "3 Light",
-    "weight_num": 3,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-prism-yarn-ca",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/lakeside01.jpg?v=1722877631",
-    "price": 7.99
+    id: "premier-anti-pilling-everyday-worsted-yarn",
+    name: "Premier Anti-Pilling Everyday Worsted",
+    title: "Premier Anti-Pilling Everyday Worsted Yarn",
+    fiber: "100% Anti-Pilling Acrylic",
+    fiber_category: "Acrylic",
+    weight: "4 Worsted",
+    weight_num: 4,
+    priority: 3,
+    tags: ["all", "anti-pilling", "soft"],
+    url: "https://www.marymaxim.ca/products/premier-anti-pilling-everyday-worsted-yarn",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/YY369balls.jpg?v=1629983069",
+    price: 6.99
   },
   {
-    "id": "mary-maxim-starlette-ragg-yarn-ca",
-    "name": "Starlette Ragg",
-    "title": "Mary Maxim Starlette Ragg Yarn",
-    "fiber": "100% Acrylic",
-    "fiber_category": "Acrylic",
-    "weight": "4 Medium Worsted",
-    "weight_num": 4,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-starlette-ragg-yarn-ca",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/denim_01.jpg?v=1722872035",
-    "price": 5.99
+    id: "premier-spun-colors-yarn",
+    name: "Premier Spun Colors",
+    title: "Premier Spun Colors Yarn",
+    fiber: "65% Acrylic, 35% Wool",
+    fiber_category: "Wool Blend",
+    weight: "4 Worsted",
+    weight_num: 4,
+    priority: 3,
+    tags: ["all", "wool", "premium"],
+    url: "https://www.marymaxim.ca/products/premier-spun-colors-yarn",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Spun_Colors_1110-04_Iris_.jpg?v=1759860138",
+    price: 14.99
   },
   {
-    "id": "mary-maxim-baby-s-best-dk-sportweight-yarn-ca",
-    "name": "Baby's Best",
-    "title": "Mary Maxim Baby's Best Yarn",
-    "fiber": "70% Acrylic 30% Nylon",
-    "fiber_category": "Acrylic",
-    "weight": "2 Fine",
-    "weight_num": 2,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-baby-s-best-dk-sportweight-yarn-ca",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/lisiting-image_01_962623d2-8bf9-45eb-94f6-9bde0cd2fe3a.jpg?v=1760107706",
-    "price": 3.99
+    id: "bernat-handicrafters-cotton-small-ball-yarn",
+    name: "Bernat Handicrafter Cotton",
+    title: "Bernat Handicrafter Cotton Small Ball Yarn",
+    fiber: "100% Cotton",
+    fiber_category: "Cotton",
+    weight: "4 Worsted",
+    weight_num: 4,
+    priority: 3,
+    tags: ["cotton", "home", "dishcloths"],
+    url: "https://www.marymaxim.ca/products/bernat-handicrafters-cotton-small-ball-yarn",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/16210101001-2000x2000-0a3.jpg?v=1721069007",
+    price: 3.99
   },
   {
-    "id": "mary-maxim-twinkle-fingering-weight-baby-yarn-ca",
-    "name": "Twinkle",
-    "title": "Mary Maxim Twinkle Baby Yarn",
-    "fiber": "100% Acrylic",
-    "fiber_category": "Acrylic",
-    "weight": "1 Super Fine",
-    "weight_num": 1,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-twinkle-fingering-weight-baby-yarn-ca",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/mint01.jpg?v=1736461921",
-    "price": 3.99
+    id: "new-mary-maxim-best-value-yarn-ca",
+    name: "Best Value",
+    title: "Mary Maxim Best Value Yarn",
+    fiber: "100% Acrylic",
+    fiber_category: "Acrylic",
+    weight: "4 Worsted",
+    weight_num: 4,
+    priority: 3,
+    tags: ["all", "value"],
+    url: "https://www.marymaxim.ca/products/new-mary-maxim-best-value-yarn-ca",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/y665309-richred-ball.jpg?v=1759247654",
+    price: 8.99
+  },
+
+  // ============ WEIGHT 5 — BULKY ============
+  {
+    id: "mary-maxim-titan-bulky-yarn-ca",
+    name: "Titan",
+    title: "Mary Maxim Titan Yarn",
+    fiber: "100% Acrylic",
+    fiber_category: "Acrylic",
+    weight: "5 Bulky",
+    weight_num: 5,
+    priority: 1,
+    tags: ["all"],
+    url: "https://www.marymaxim.ca/products/mary-maxim-titan-bulky-yarn-ca",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/titandarkgrey01.jpg?v=1722869983",
+    price: 6.99
   },
   {
-    "id": "mary-maxim-titan-bulky-yarn-ca",
-    "name": "Titan",
-    "title": "Mary Maxim Titan Yarn",
-    "fiber": "100% Acrylic",
-    "fiber_category": "Acrylic",
-    "weight": "5 Bulky",
-    "weight_num": 5,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-titan-bulky-yarn-ca",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/titandarkgrey01.jpg?v=1722869983",
-    "price": 6.99
+    id: "mary-maxim-marvelous-chunky-yarn-ca",
+    name: "Marvelous Chunky",
+    title: "Mary Maxim Marvelous Chunky Yarn",
+    fiber: "100% Acrylic",
+    fiber_category: "Acrylic",
+    weight: "5 Bulky",
+    weight_num: 5,
+    priority: 2,
+    tags: ["all", "variegated"],
+    url: "https://www.marymaxim.ca/products/mary-maxim-marvelous-chunky-yarn-ca",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/waterfront_01.jpg?v=1722879467",
+    price: 14.99
   },
   {
-    "id": "mary-maxim-aran-irish-tweed-yarn",
-    "name": "Aran Irish Tweed",
-    "title": "Mary Maxim Aran Irish Tweed Yarn",
-    "fiber": "98% Acrylic 2% Viscose",
-    "fiber_category": "Acrylic",
-    "weight": "4 Medium Worsted",
-    "weight_num": 4,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-aran-irish-tweed-yarn",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Ball_Tweed-01.jpg?v=1707164839",
-    "price": 6.99
+    id: "premier-basix-chunky-yarn",
+    name: "Premier Basix Chunky",
+    title: "Premier Basix Chunky Yarn",
+    fiber: "100% Anti-Pilling Acrylic",
+    fiber_category: "Acrylic",
+    weight: "5 Bulky",
+    weight_num: 5,
+    priority: 3,
+    tags: ["all"],
+    url: "https://www.marymaxim.ca/products/premier-basix-chunky-yarn",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Teal_ball_b63ab25c-78cd-4.jpg?v=1759860138",
+    price: 8.99
   },
   {
-    "id": "mary-maxim-aran-irish-twist-worsted-weight-yarn-ca",
-    "name": "Aran Irish Twist",
-    "title": "Mary Maxim Aran Irish Twist Yarn",
-    "fiber": "100% Acrylic",
-    "fiber_category": "Acrylic",
-    "weight": "4 Medium Worsted",
-    "weight_num": 4,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-aran-irish-twist-worsted-weight-yarn-ca",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Ball_Twist-01.jpg?v=1707164879",
-    "price": 6.99
+    id: "mary-maxim-home-yarn",
+    name: "Home",
+    title: "Mary Maxim Home Yarn",
+    fiber: "100% Acrylic",
+    fiber_category: "Acrylic",
+    weight: "5 Bulky",
+    weight_num: 5,
+    priority: 4,
+    tags: ["home-only"],  // RESTRICTED: only recommend for Home project type
+    url: "https://www.marymaxim.ca/products/mary-maxim-home-yarn",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/YY540ball.jpg?v=1663247103",
+    price: 7.99
   },
   {
-    "id": "mary-maxim-starlette-worsted-weight-yarn-ca",
-    "name": "Starlette",
-    "title": "Mary Maxim Starlette Yarn",
-    "fiber": "100% Acrylic.",
-    "fiber_category": "Acrylic",
-    "weight": "4 Medium Worsted",
-    "weight_num": 4,
-    "url": "https://www.marymaxim.ca/products/mary-maxim-starlette-worsted-weight-yarn-ca",
-    "image": "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/denim1.jpg?v=1736461771",
-    "price": 6.99
-  }
+    id: "premier-colorfusion-chunky-yarn-1",
+    name: "Premier Colorfusion Chunky",
+    title: "Premier Colorfusion Chunky Yarn",
+    fiber: "100% Acrylic",
+    fiber_category: "Acrylic",
+    weight: "5 Bulky",
+    weight_num: 5,
+    priority: 4,
+    tags: ["all", "variegated"],
+    url: "https://www.marymaxim.ca/products/premier-colorfusion-chunky-yarn-1",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/ColorfusionChunky1174-.jpg?v=1629983069",
+    price: 8.99
+  },
+
+  // ============ WEIGHT 6 — SUPER BULKY ============
+  {
+    id: "premier-parfait-chunky-yarn",
+    name: "Premier Parfait Chunky",
+    title: "Premier Parfait Chunky Yarn",
+    fiber: "100% Polyester",
+    fiber_category: "Polyester",
+    weight: "6 Super Bulky",
+    weight_num: 6,
+    priority: 1,
+    tags: ["all", "soft", "baby"],
+    url: "https://www.marymaxim.ca/products/premier-parfait-chunky-yarn",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/ParfaitChunky1150-30Em.jpg?v=1629983069",
+    price: 5.99
+  },
+  {
+    id: "premier-everyday-bulky-yarn",
+    name: "Premier Everyday Bulky",
+    title: "Premier Everyday Anti-Pilling Bulky Yarn",
+    fiber: "100% Acrylic",
+    fiber_category: "Acrylic",
+    weight: "6 Super Bulky",
+    weight_num: 6,
+    priority: 2,
+    tags: ["all", "soft", "anti-pilling"],
+    url: "https://www.marymaxim.ca/products/premier-everyday-bulky-yarn",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/EverydayBulky1068-24Rust-ball.jpg?v=1742918732",
+    price: 3.97
+  },
+  {
+    id: "premier-parfait-plush-yarn",
+    name: "Premier Parfait Plush",
+    title: "Premier Parfait Plush Yarn",
+    fiber: "100% Polyester",
+    fiber_category: "Polyester",
+    weight: "6 Super Bulky",
+    weight_num: 6,
+    priority: 3,
+    tags: ["all", "soft"],
+    url: "https://www.marymaxim.ca/products/premier-parfait-plush-yarn",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y71101_ball.jpg?v=1759859138",
+    price: 12.99
+  },
+  {
+    id: "bernat-softee-chunky-yarn-611",
+    name: "Bernat Softee Chunky",
+    title: "Bernat Softee Chunky Yarn",
+    fiber: "100% Acrylic",
+    fiber_category: "Acrylic",
+    weight: "6 Super Bulky",
+    weight_num: 6,
+    priority: 4,
+    tags: ["all"],
+    url: "https://www.marymaxim.ca/products/bernat-softee-chunky-yarn-611",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/True_Grey_ball_db647509-8281-4590-8c9c-19c53db41f2c.jpg?v=1742576306",
+    price: 8.99
+  },
+
+  // ============ WEIGHT 7 — JUMBO ============
+  {
+    id: "bernat-blanket-extra-thick-yarn",
+    name: "Bernat Blanket Extra Thick",
+    title: "Bernat Blanket Extra Thick Yarn",
+    fiber: "100% Polyester",
+    fiber_category: "Polyester",
+    weight: "7 Jumbo",
+    weight_num: 7,
+    priority: 1,
+    tags: ["all", "soft"],
+    url: "https://www.marymaxim.ca/products/bernat-blanket-extra-thick-yarn",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y70662001_ball.jpg?v=1758650932",
+    price: 19.99
+  },
 ];
+
 
 // ============ QUIZ OPTIONS ============
 
@@ -311,12 +502,12 @@ export const SKILL_LEVELS = ['Beginner', 'Easy', 'Intermediate'] as const;
 
 export const PROJECT_TYPES = [
   'Blanket',
-  'Scarf/Shawl', 
-  'Accessories',  // hat, mittens, headband
+  'Scarf/Shawl',
+  'Accessories',    // hat, mittens, headband
   'Sweater',
   'Baby',
-  'Home',         // pillows, baskets, dishcloths
-  'Toys',         // amigurumi
+  'Home',           // pillows, baskets, dishcloths, kitchen
+  'Toys',           // amigurumi
   'Socks/Slippers',
   'Other'
 ] as const;
@@ -346,11 +537,13 @@ export const WEAR_USE = [
 
 export const FIBER_PREFS = [
   'Acrylic',
-  'Wool Blend', 
+  'Wool Blend',
+  'Cotton',
   'Cotton Blend',
   'Alpaca Blend',
   'No preference'
 ] as const;
+
 
 // ============ YARN RECOMMENDATION LOGIC ============
 
@@ -365,28 +558,62 @@ export interface QuizAnswers {
 }
 
 /**
- * Get recommended yarns based on all 7 quiz answers
+ * Get recommended yarns based on all 7 quiz answers.
+ *
+ * LOGIC OVERVIEW:
+ * 1. Determine preferred weight(s) from timeline + wear/use
+ * 2. Filter by fiber preference (explicit or inferred)
+ * 3. Apply project-type restrictions (e.g. Home yarn only for Home projects)
+ * 4. Apply project-type boosts (e.g. baby yarns for Baby projects, sock yarns for Socks)
+ * 5. Score on weight match + priority + quiz-signal bonuses
+ * 6. Sort by score, return top 3
  */
 export function getRecommendedYarns(answers: QuizAnswers): Yarn[] {
-  let results = [...YARNS];
-  
-  // === FIBER PREFERENCE (explicit choice takes priority) ===
-  if (answers.fiberPref && answers.fiberPref !== 'No preference') {
-    const filtered = results.filter(y => y.fiber_category === answers.fiberPref);
-    if (filtered.length > 0) results = filtered;
+  let pool = [...YARNS];
+
+  // ──────────────────────────────────────────────
+  // 1. DETERMINE PREFERRED WEIGHTS
+  // ──────────────────────────────────────────────
+  let preferredWeights: number[];
+
+  if (answers.timeline === 'Fast' || answers.priorities.includes('Quick to finish')) {
+    preferredWeights = [5, 6, 7];
+  } else if (answers.timeline === 'Slow') {
+    preferredWeights = [1, 2, 3, 4];  // slow can mean finer weights OR large worsted projects
   } else {
-    // === INFER FIBER FROM PRIORITIES & WEAR/USE ===
+    preferredWeights = [3, 4];  // Medium default
+  }
+
+  // Wear/use overrides
+  if (answers.wearUse === 'Nice drape') {
+    preferredWeights = [2, 3, 4];
+  }
+  if (answers.wearUse === 'Structure') {
+    preferredWeights = [4, 5];
+  }
+
+  // ──────────────────────────────────────────────
+  // 2. FIBER FILTERING
+  // ──────────────────────────────────────────────
+  if (answers.fiberPref && answers.fiberPref !== 'No preference') {
+    // "Cotton" preference should include Cotton Blend yarns too
+    const matchFibers: string[] = answers.fiberPref === 'Cotton'
+      ? ['Cotton', 'Cotton Blend']
+      : [answers.fiberPref];
+    const filtered = pool.filter(y => matchFibers.includes(y.fiber_category));
+    if (filtered.length > 0) pool = filtered;
+  } else {
+    // Infer fiber from priorities and wear/use
     const inferredFibers: string[] = [];
-    
-    // Priorities -> fiber hints
+
     if (answers.priorities.includes('Super soft against skin')) {
-      inferredFibers.push('Acrylic', 'Alpaca Blend');
+      inferredFibers.push('Acrylic', 'Alpaca Blend', 'Polyester');
     }
     if (answers.priorities.includes('Easy care (machine wash & dry)')) {
-      inferredFibers.push('Acrylic');
+      inferredFibers.push('Acrylic', 'Polyester');
     }
     if (answers.priorities.includes('Warmth and coziness')) {
-      inferredFibers.push('Wool Blend', 'Alpaca Blend');
+      inferredFibers.push('Wool Blend', 'Alpaca Blend', 'Acrylic');
     }
     if (answers.priorities.includes('Budget-friendly')) {
       inferredFibers.push('Acrylic');
@@ -394,61 +621,158 @@ export function getRecommendedYarns(answers: QuizAnswers): Yarn[] {
     if (answers.priorities.includes('Premium or luxury feel')) {
       inferredFibers.push('Wool Blend', 'Alpaca Blend');
     }
-    
-    // Wear & Use -> fiber hints
     if (answers.wearUse === 'Durability') {
       inferredFibers.push('Acrylic');
     }
     if (answers.wearUse === 'Breathability') {
-      inferredFibers.push('Cotton Blend');
+      inferredFibers.push('Cotton', 'Cotton Blend');
     }
-    
-    // Apply inferred fiber filter if we have hints
+
     if (inferredFibers.length > 0) {
       const uniqueFibers = [...new Set(inferredFibers)];
-      const filtered = results.filter(y => uniqueFibers.includes(y.fiber_category));
-      if (filtered.length > 0) results = filtered;
+      const filtered = pool.filter(y => uniqueFibers.includes(y.fiber_category));
+      if (filtered.length > 0) pool = filtered;
     }
   }
-  
-  // === TIMELINE -> WEIGHT PREFERENCE ===
-  let preferredWeights: number[];
-  if (answers.timeline === 'Fast' || answers.priorities.includes('Quick to finish')) {
-    preferredWeights = [5, 6];  // Bulky, Super Bulky
-  } else if (answers.timeline === 'Slow') {
-    preferredWeights = [1, 2, 3];  // Fine weights
-  } else {
-    preferredWeights = [4];  // Medium/Worsted (default)
+
+  // ──────────────────────────────────────────────
+  // 3. PROJECT-TYPE RESTRICTIONS
+  // ──────────────────────────────────────────────
+  // Home yarn: ONLY show for Home project type
+  if (answers.projectType !== 'Home') {
+    pool = pool.filter(y => !y.tags.includes('home-only'));
   }
-  
-  // === WEAR/USE -> WEIGHT ADJUSTMENTS ===
-  if (answers.wearUse === 'Nice drape') {
-    // Lighter weights drape better
-    preferredWeights = [2, 3, 4];
-  }
-  if (answers.wearUse === 'Structure') {
-    // Heavier weights hold shape
-    preferredWeights = [4, 5];
-  }
-  
-  // === SCORE & SORT ===
-  const scored = results.map(yarn => {
+
+  // ──────────────────────────────────────────────
+  // 4 & 5. SCORE & SORT
+  // ──────────────────────────────────────────────
+  const scored = pool.map(yarn => {
     let score = 0;
-    
-    // Weight match
-    if (preferredWeights.includes(yarn.weight_num || 0)) {
-      score += 10;
+
+    // --- Weight match (most impactful) ---
+    if (preferredWeights.includes(yarn.weight_num)) {
+      score += 30;
     }
-    
-    // Budget priority -> lower price = higher score
+
+    // --- Priority (Mitch's ranking: 1=best, 4=niche) ---
+    // P1 = +20, P2 = +14, P3 = +8, P4 = +2
+    score += Math.max(0, (5 - yarn.priority) * 6 + 2);
+
+    // --- Project-type bonuses ---
+    if (answers.projectType === 'Baby' && yarn.tags.includes('baby')) {
+      score += 15;
+    }
+    if (answers.projectType === 'Socks/Slippers' && yarn.tags.includes('socks')) {
+      score += 15;
+    }
+    if (answers.projectType === 'Home' && (yarn.tags.includes('home') || yarn.tags.includes('home-only') || yarn.tags.includes('cotton') || yarn.tags.includes('dishcloths'))) {
+      score += 15;
+    }
+
+    // --- Priority-based bonuses ---
+    if (answers.priorities.includes('Super soft against skin') && yarn.tags.includes('soft')) {
+      score += 8;
+    }
     if (answers.priorities.includes('Budget-friendly') && yarn.price) {
       score += Math.max(0, 15 - yarn.price);  // cheaper = more points
     }
-    
+    if (answers.priorities.includes('Premium or luxury feel') && yarn.tags.includes('premium')) {
+      score += 10;
+    }
+    if (answers.priorities.includes('Interesting texture') && yarn.tags.includes('variegated')) {
+      score += 8;
+    }
+    if (answers.priorities.includes('Easy care (machine wash & dry)') && (yarn.fiber_category === 'Acrylic' || yarn.fiber_category === 'Polyester')) {
+      score += 5;
+    }
+
+    // --- Wear/use bonuses ---
+    if (answers.wearUse === 'Breathability' && (yarn.tags.includes('cotton') || yarn.fiber_category === 'Cotton' || yarn.fiber_category === 'Cotton Blend')) {
+      score += 10;
+    }
+    if (answers.wearUse === 'Durability' && yarn.tags.includes('anti-pilling')) {
+      score += 8;
+    }
+
+    // --- Worsted default tiebreaker ---
+    // Mitch: Starlette is "#1 option for most cases".
+    // When both DK (3) and worsted (4) are in preferred weights, give worsted
+    // a slight edge since it's the most versatile default weight.
+    if (yarn.weight_num === 4 && preferredWeights.includes(3) && preferredWeights.includes(4)) {
+      score += 3;
+    }
+
     return { yarn, score };
   });
-  
+
   scored.sort((a, b) => b.score - a.score);
-  
+
   return scored.slice(0, 5).map(s => s.yarn);
 }
+
+
+// ============ YARN RANGE → WEIGHT LOOKUP ============
+// Maps yarn range names (as they appear in kits/patterns) to weight numbers.
+// Includes both current 33 yarns AND legacy/removed ranges still referenced by kits & patterns.
+
+export const YARN_RANGE_WEIGHT_MAP: Record<string, number> = {
+  // Current yarns
+  "Twinkle":                          1,
+  "Patons Kroy Sock":                 1,
+  "Premier Fruits Sock":              1,
+  "Baby's Best":                      2,
+  "Prism":                            3,
+  "Mellowspun DK":                    3,
+  "Premier Anti-Pilling Everyday DK": 3,
+  "Bernat Softee Baby Cotton":        3,
+  "Starlette":                        4,
+  "Natural Alpaca Tweed":             4,
+  "Maximum Value":                    4,
+  "Bag-O-Day Tonal Hues":            4,
+  "Starlette Sparkle":                4,
+  "Baby Value":                       4,
+  "Lily Sugar'n Cream":               4,
+  "Premier Home Cotton":              4,
+  "Caron Simply Soft":                4,
+  "Red Heart Super Saver":            4,
+  "Premier Basix Worsted":            4,
+  "Premier Anti-Pilling Everyday Worsted": 4,
+  "Premier Spun Colors":              4,
+  "Bernat Handicrafter Cotton":       4,
+  "Best Value":                       4,
+  "Titan":                            5,
+  "Marvelous Chunky":                 5,
+  "Premier Basix Chunky":             5,
+  "Home":                             5,
+  "Premier Colorfusion Chunky":       5,
+  "Premier Parfait Chunky":           6,
+  "Premier Everyday Bulky":           6,
+  "Premier Parfait Plush":            6,
+  "Bernat Softee Chunky":             6,
+  "Bernat Blanket Extra Thick":       7,
+  // Legacy/removed Mary Maxim yarn ranges still referenced by existing kits & patterns
+  "Anti-Pill Worsted":                4,
+  "Anti-Pilling Worsted":             4,
+  "Living":                           4,
+  "Lullaby":                          3,
+  "Sunrise":                          3,
+  "Glimmer":                          4,
+  "Northern Heathers":                3,
+  "Aspen":                            5,
+  "Festive Feet":                     1,
+  "Starlette Ragg":                   4,
+  "Starlette Chunky":                 5,
+  "Aran Irish Tweed":                 4,
+  "Aran Irish Twist":                 4,
+  "Woodlands":                        4,
+  "Sugar Baby Stripes":               3,
+  "Baby Blankie":                     3,
+  // Non-MM legacy ranges still referenced by patterns
+  "Bon Bon Classic":                  4,
+  "Caron Simply Soft Party":          4,
+  "Lily Sugar'N Cream":               4,  // case variant of Lily Sugar'n Cream
+  "Merino Sock":                      1,
+  "Silk Merino Sock":                 1,
+  "Patons Canadiana_The New Generation": 4,
+  "Perfectly Paired Duo":             1,
+};
