@@ -432,7 +432,7 @@ export const YARNS: Yarn[] = [
     priority: 1,
     tags: ["all", "soft", "baby"],
     url: "https://www.marymaxim.ca/products/premier-parfait-chunky-yarn",
-    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/ParfaitChunky1150-30Em.jpg?v=1629983069",
+    image: "https://www.marymaxim.ca/cdn/shop/products/ParfaitChunky1150-30Emerald-ball.jpg?v=1680786264",
     price: 5.99
   },
   {
