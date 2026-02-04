@@ -93,7 +93,7 @@ export const quizQuestions: QuizQuestion[] = [
         id: 'inspire', 
         label: "I'm not sure yet",
         description: "Inspire me!",
-        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/M95007.jpg?v=1765223586"
+        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/94212.jpg?v=1767024657"
       },
     ],
   },
