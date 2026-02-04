@@ -1,5 +1,5 @@
-import { Yarn, getYarnUrl } from '@/data/yarnDatabase';
-import { Star, ExternalLink } from 'lucide-react';
+import { Yarn } from '@/data/yarns';
+import { ExternalLink } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { getYarnImage, yarnPlaceholderImage } from '@/lib/yarnImages';
 
@@ -11,7 +11,7 @@ interface YarnCardProps {
 
 export function YarnCard({ yarn, variant = 'secondary', className }: YarnCardProps) {
   const isPrimary = variant === 'primary';
-  const yarnUrl = getYarnUrl(yarn);
+  const yarnUrl = yarn.url;
 
   return (
     <a
@@ -29,7 +29,7 @@ export function YarnCard({ yarn, variant = 'secondary', className }: YarnCardPro
         isPrimary ? "aspect-square" : "aspect-[4/3]"
       )}>
         <img
-          src={getYarnImage(yarn.id)}
+          src={getYarnImage(yarn.id, yarn.image ?? undefined)}
           alt={yarn.name}
           loading="lazy"
           onError={(e) => {
@@ -51,7 +51,7 @@ export function YarnCard({ yarn, variant = 'secondary', className }: YarnCardPro
       <div className="p-3">
         {/* Weight badge */}
         <p className="text-xs text-muted-foreground mb-0.5">
-          Weight {yarn.weight} • {yarn.weightName}
+          {yarn.weight}
         </p>
 
         {/* Name */}
@@ -67,22 +67,14 @@ export function YarnCard({ yarn, variant = 'secondary', className }: YarnCardPro
           {yarn.fiber}
         </p>
 
-        {/* Yardage and colors */}
+        {/* Price */}
         <div className="flex items-baseline justify-between mt-2">
-          <span className="text-sm font-medium text-foreground">
-            {yarn.yardage} yds/skein
-          </span>
-          {yarn.colorCount && (
-            <span className="text-xs text-muted-foreground">
-              {yarn.colorCount} colors
+          {yarn.price !== null && (
+            <span className="text-sm font-medium text-foreground">
+              ${yarn.price.toFixed(2)}
             </span>
           )}
         </div>
-
-        {/* Care */}
-        <p className="text-xs text-muted-foreground mt-1">
-          {yarn.care}
-        </p>
 
         {/* Shop link for primary */}
         {isPrimary && (
