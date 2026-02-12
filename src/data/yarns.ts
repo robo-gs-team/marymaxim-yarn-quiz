@@ -732,7 +732,7 @@ export function getRecommendedYarns(answers: QuizAnswers): Yarn[] {
     // --- Project-type bonuses (only for matching restricted projects) ---
     // These projects already restricted the pool, now boost matching yarns
     if (answers.projectType === 'Baby' && yarn.tags.includes('baby-only')) {
-      score += 10;
+      score += 25;
     }
     if (answers.projectType === 'Socks/Slippers' && yarn.tags.includes('socks-only')) {
       score += 10;
@@ -745,7 +745,7 @@ export function getRecommendedYarns(answers: QuizAnswers): Yarn[] {
     if (answers.projectType === 'Toys') {
       // Amigurumi: cotton works well for structure (high impact per Mitch)
       if (yarn.fiber_category === 'Cotton' || yarn.fiber_category === 'Cotton Blend') {
-        score += 15;
+        score += 25;
       }
     }
 
