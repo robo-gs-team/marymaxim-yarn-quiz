@@ -316,7 +316,7 @@ export const YARNS: Yarn[] = [
     priority: 3,
     tags: ["all", "wool"],
     url: "https://www.marymaxim.ca/products/premier-spun-colors-yarn",
-    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Spun_Colors_1110-04_Iris_.jpg?v=1759860138",
+    image: "https://www.marymaxim.ca/cdn/shop/files/Spun_Colors_1110-05_Mallard_-_ball.jpg?v=1742409764&width=1980",
     price: 14.99
   },
   {
@@ -330,7 +330,7 @@ export const YARNS: Yarn[] = [
     priority: 3,
     tags: ["cotton", "home", "dishcloths"],
     url: "https://www.marymaxim.ca/products/bernat-handicrafters-cotton-small-ball-yarn",
-    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/16210101001-2000x2000-0a3.jpg?v=1721069007",
+    image: "https://www.marymaxim.ca/cdn/shop/files/16210101001-2000x2000-0a309a32-f25a-4123-86d0-3c0faab54628.jpg?v=1721137208&width=1980",
     price: 3.99
   },
   {
@@ -388,7 +388,7 @@ export const YARNS: Yarn[] = [
     priority: 3,
     tags: ["all"],
     url: "https://www.marymaxim.ca/products/premier-basix-chunky-yarn",
-    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Teal_ball_b63ab25c-78cd-4.jpg?v=1759860138",
+    image: "https://www.marymaxim.ca/cdn/shop/files/Teal_ball_b63ab25c-78cd-4b28-a09c-d0d95b0acc2e.jpg?v=1742563255&width=1980",
     price: 8.99
   },
   {
@@ -416,7 +416,7 @@ export const YARNS: Yarn[] = [
     priority: 4,
     tags: ["all", "variegated"],
     url: "https://www.marymaxim.ca/products/premier-colorfusion-chunky-yarn-1",
-    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/ColorfusionChunky1174-.jpg?v=1629983069",
+    image: "https://www.marymaxim.ca/cdn/shop/products/ColorfusionChunky1174-02AutumnSky-ball.jpg?v=1680711719&width=1980",
     price: 8.99
   },
 
@@ -432,7 +432,7 @@ export const YARNS: Yarn[] = [
     priority: 1,
     tags: ["all", "soft"],  // Removed "baby" - not baby-restricted, just soft
     url: "https://www.marymaxim.ca/products/premier-parfait-chunky-yarn",
-    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/ParfaitChunky1150-30Em.jpg?v=1629983069",
+    image: "https://www.marymaxim.ca/cdn/shop/products/ParfaitChunky1150-30Emerald-ball.jpg?v=1680786264&width=1980",
     price: 5.99
   },
   {
