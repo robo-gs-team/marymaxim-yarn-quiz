@@ -122,7 +122,20 @@ export const quizQuestions: QuizQuestion[] = [
       },
     ],
   },
-  // Question 4: Timeline
+  // Question 4: Yarn Thickness Preference (NEW)
+  {
+    id: 'thickness-pref',
+    question: "What yarn thickness do you prefer?",
+    subtitle: "This determines the weight of yarn we'll recommend",
+    displayStyle: 'list',
+    options: [
+      { id: 'thin', label: "Thin — delicate, detailed stitches" },
+      { id: 'medium', label: "Medium — versatile, most common" },
+      { id: 'thick', label: "Thick — quick projects, cozy" },
+      { id: 'super-thick', label: "Super thick — fastest, chunky" },
+    ],
+  },
+  // Question 5: Timeline
   {
     id: 'timeline',
     question: "How quickly do you want to finish?",
@@ -148,7 +161,7 @@ export const quizQuestions: QuizQuestion[] = [
       { id: 'budget', label: "Budget-friendly" },
       { id: 'quick', label: "Quick to finish" },
       { id: 'colors', label: "Lots of color choices" },
-      { id: 'texture', label: "Interesting texture (sparkle, tweed)" },
+      { id: 'variegated', label: "Variegated colors" },
       { id: 'premium', label: "Premium or luxury feel" },
     ],
   },
@@ -175,11 +188,6 @@ export const quizQuestions: QuizQuestion[] = [
         description: "Soft and flowy, not stiff" 
       },
       { 
-        id: 'structure', 
-        label: "Structure", 
-        description: "Holds its shape well" 
-      },
-      { 
         id: 'comfortable', 
         label: "Not sure — just comfortable!" 
       },
@@ -201,11 +209,6 @@ export const quizQuestions: QuizQuestion[] = [
         id: 'wool-blend', 
         label: "Wool Blend", 
         description: "Warm, natural, premium feel" 
-      },
-      { 
-        id: 'cotton', 
-        label: "Cotton", 
-        description: "100% cotton, ideal for home and dishcloths" 
       },
       { 
         id: 'cotton-blend', 
