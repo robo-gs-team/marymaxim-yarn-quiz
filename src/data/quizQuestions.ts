@@ -133,6 +133,7 @@ export const quizQuestions: QuizQuestion[] = [
       { id: 'medium', label: "Medium — versatile, most common" },
       { id: 'thick', label: "Thick — quick projects, cozy" },
       { id: 'super-thick', label: "Super thick — fastest, chunky" },
+      { id: 'not-sure', label: "I'm not sure", description: "We'll recommend the most versatile option" },
     ],
   },
   // Question 5: Timeline
