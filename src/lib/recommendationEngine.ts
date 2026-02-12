@@ -12,6 +12,7 @@ export interface QuizAnswers {
   'skill-level'?: string;
   'project-type'?: string;
   'technique'?: string;
+  'thickness-pref'?: string;
   'timeline'?: string;
   'priorities'?: string[];
   'wear-use'?: string;
@@ -50,6 +51,16 @@ function mapCraftType(answer?: string): string {
   return 'Both'; // "both" option or no answer
 }
 
+function mapThicknessPref(answer?: string): string {
+  const map: Record<string, string> = {
+    'thin': 'Thin',
+    'medium': 'Medium',
+    'thick': 'Thick',
+    'super-thick': 'Super Thick',
+  };
+  return map[answer || ''] || 'Medium';
+}
+
 function mapTimeline(answer?: string): string {
   const map: Record<string, string> = {
     'fast': 'Fast',
@@ -64,7 +75,6 @@ function mapWearUse(answer?: string): string {
     'durability': 'Durability',
     'breathability': 'Breathability',
     'drape': 'Nice drape',
-    'structure': 'Structure',
     'comfortable': 'Not sure'
   };
   return map[answer || ''] || 'Not sure';
@@ -74,7 +84,6 @@ function mapFiberPref(answer?: string): string {
   const map: Record<string, string> = {
     'acrylic': 'Acrylic',
     'wool-blend': 'Wool Blend',
-    'cotton': 'Cotton',
     'cotton-blend': 'Cotton Blend',
     'alpaca-blend': 'Alpaca Blend',
     'no-preference': 'No preference'
@@ -92,7 +101,7 @@ function mapPriorities(answers?: string[]): string[] {
     'budget': 'Budget-friendly',
     'quick': 'Quick to finish',
     'colors': 'Lots of color choices',
-    'texture': 'Interesting texture',
+    'variegated': 'Variegated colors',
     'premium': 'Premium or luxury feel'
   };
   
@@ -122,11 +131,15 @@ function generateMatchReason(yarn: Yarn, answers: YarnQuizAnswers): string {
     reasons.push(projectReasons[projectType]);
   }
   
-  // Timeline-based reasons
-  if (timeline === 'Fast' && yarn.weight_num && yarn.weight_num >= 5) {
-    reasons.push("its bulky weight means you'll see quick progress");
-  } else if (timeline === 'Slow' && yarn.weight_num && yarn.weight_num <= 3) {
+  // Thickness-based reasons
+  if (answers.thicknessPref === 'Thin' && yarn.weight_num && yarn.weight_num <= 2) {
     reasons.push("its finer weight creates beautiful, detailed stitches");
+  } else if (answers.thicknessPref === 'Thick' && yarn.weight_num && yarn.weight_num >= 5) {
+    reasons.push("its bulky weight means you'll see quick progress");
+  } else if (answers.thicknessPref === 'Super Thick' && yarn.weight_num && yarn.weight_num >= 6) {
+    reasons.push("its super chunky weight works up incredibly fast");
+  } else if (timeline === 'Fast' && yarn.weight_num && yarn.weight_num >= 5) {
+    reasons.push("its bulky weight means you'll see quick progress");
   }
   
   // Fiber-based reasons (tailored to priorities)
@@ -156,13 +169,17 @@ function generateMatchReason(yarn: Yarn, answers: YarnQuizAnswers): string {
     } else {
       reasons.push("cotton blend is crisp, cool, and perfect for warm-weather wear");
     }
+  } else if (yarn.fiber_category === 'Polyester') {
+    if (answers.priorities.includes('Super soft against skin')) {
+      reasons.push("its polyester construction is incredibly plush and soft");
+    } else {
+      reasons.push("it's lightweight, easy care, and wonderfully soft");
+    }
   }
   
   // Wear/Use specific additions
   if (answers.wearUse === 'Nice drape' && yarn.weight_num && yarn.weight_num <= 4) {
     reasons.push("it drapes beautifully for a flowing finish");
-  } else if (answers.wearUse === 'Structure' && yarn.weight_num && yarn.weight_num >= 4) {
-    reasons.push("it holds structure well for crisp, defined projects");
   }
   
   // Priority-specific additions
@@ -172,8 +189,8 @@ function generateMatchReason(yarn: Yarn, answers: YarnQuizAnswers): string {
   if (answers.priorities.includes('Lots of color choices')) {
     reasons.push("it comes in a wide range of beautiful colors");
   }
-  if (answers.priorities.includes('Interesting texture (sparkle, tweed)')) {
-    reasons.push("it adds visual interest with unique texture");
+  if (answers.priorities.includes('Variegated colors')) {
+    reasons.push("it features beautiful variegated color transitions");
   }
   
   // Build the final sentence
@@ -200,6 +217,7 @@ export function generateRecommendations(answers: QuizAnswers) {
     skillLevel: mapSkillLevel(answers['skill-level']),
     projectType: mapProjectType(answers['project-type']),
     craftType: mapCraftType(answers['technique']),
+    thicknessPref: mapThicknessPref(answers['thickness-pref']),
     timeline: mapTimeline(answers['timeline']),
     priorities: mapPriorities(answers['priorities']),
     wearUse: mapWearUse(answers['wear-use']),

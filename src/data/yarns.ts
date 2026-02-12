@@ -1,6 +1,6 @@
 // Mary Maxim Yarn Quiz - YARNS (CA)
 // 33 Curated Yarns across 7 weight categories
-// Updated per Mitch's recommendations (Jan 2026)
+// Updated per Mitch's feedback (Feb 2026)
 
 export interface Yarn {
   id: string;
@@ -28,7 +28,7 @@ export const YARNS: Yarn[] = [
     weight: "1 Superfine",
     weight_num: 1,
     priority: 1,
-    tags: ["baby", "all", "soft"],
+    tags: ["baby-only", "soft"],  // RESTRICTED to Baby projects
     url: "https://www.marymaxim.ca/products/mary-maxim-twinkle-fingering-weight-baby-yarn-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/mint01.jpg?v=1736461921",
     price: 3.99
@@ -42,7 +42,7 @@ export const YARNS: Yarn[] = [
     weight: "1 Superfine",
     weight_num: 1,
     priority: 2,
-    tags: ["socks", "wool"],
+    tags: ["socks-only", "wool"],  // RESTRICTED to Socks projects
     url: "https://www.marymaxim.ca/products/patons-kroy-sock-yarn-15703-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/1725011_ball.jpg?v=1726760461",
     price: 8.99
@@ -56,7 +56,7 @@ export const YARNS: Yarn[] = [
     weight: "1 Superfine",
     weight_num: 1,
     priority: 2,
-    tags: ["socks"],
+    tags: ["socks-only"],  // RESTRICTED to Socks projects
     url: "https://www.marymaxim.ca/products/premier-fruits-sock-yarn",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Dragonfruit_ball.jpg?v=1759860138",
     price: 5.99
@@ -72,7 +72,7 @@ export const YARNS: Yarn[] = [
     weight: "2 Fine",
     weight_num: 2,
     priority: 1,
-    tags: ["baby", "all", "soft"],
+    tags: ["baby-only", "soft"],  // RESTRICTED to Baby projects
     url: "https://www.marymaxim.ca/products/mary-maxim-baby-s-best-dk-sportweight-yarn-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/lisiting-image_01_962623d2-8bf9-45eb-94f6-9bde0cd2fe3a.jpg?v=1760107706",
     price: 3.99
@@ -88,7 +88,7 @@ export const YARNS: Yarn[] = [
     weight: "3 Light/DK",
     weight_num: 3,
     priority: 1,
-    tags: ["all", "variegated", "premium"],
+    tags: ["all", "variegated", "premium", "soft"],  // Added soft per Mitch
     url: "https://www.marymaxim.ca/products/mary-maxim-prism-yarn-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/lakeside01.jpg?v=1722877631",
     price: 7.99
@@ -130,7 +130,7 @@ export const YARNS: Yarn[] = [
     weight: "3 Light/DK",
     weight_num: 3,
     priority: 3,
-    tags: ["cotton", "baby", "soft"],
+    tags: ["baby-only", "cotton", "soft"],  // RESTRICTED to Baby projects
     url: "https://www.marymaxim.ca/products/bernat-softee-baby-cotton-yarn",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y6912001_ball.jpg?v=1752587068",
     price: 4.99
@@ -160,7 +160,7 @@ export const YARNS: Yarn[] = [
     weight: "4 Worsted",
     weight_num: 4,
     priority: 2,
-    tags: ["all", "soft", "premium", "alpaca", "versatile"],
+    tags: ["all", "soft", "alpaca", "versatile"],  // Removed "premium" - Prism is now premium pick
     url: "https://www.marymaxim.ca/products/mary-maxim-natural-alpaca-tweed-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/rec_7947.jpg?v=1722871311",
     price: 7.99
@@ -188,7 +188,7 @@ export const YARNS: Yarn[] = [
     weight: "4 Worsted",
     weight_num: 4,
     priority: 2,
-    tags: ["all", "variegated", "anti-pilling", "premium"],
+    tags: ["all", "variegated", "anti-pilling"],
     url: "https://www.marymaxim.ca/products/bag-o-day-tonal-hues-yarn",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/YY609Ball_2262.jpg?v=1747837068",
     price: 8.99
@@ -202,7 +202,7 @@ export const YARNS: Yarn[] = [
     weight: "4 Worsted",
     weight_num: 4,
     priority: 2,
-    tags: ["all", "soft", "holiday", "versatile"],
+    tags: ["all", "soft", "holiday", "versatile", "variegated"],
     url: "https://www.marymaxim.ca/products/mary-maxim-starlette-sparkle-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/ruby_01.jpg?v=1736461628",
     price: 6.99
@@ -216,7 +216,7 @@ export const YARNS: Yarn[] = [
     weight: "4 Worsted",
     weight_num: 4,
     priority: 2,
-    tags: ["baby", "value"],
+    tags: ["baby-only", "value"],  // RESTRICTED to Baby projects
     url: "https://www.marymaxim.ca/products/mary-maxim-baby-value-yarn-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/y006800-blue.jpg?v=1736431479",
     price: 6.99
@@ -314,7 +314,7 @@ export const YARNS: Yarn[] = [
     weight: "4 Worsted",
     weight_num: 4,
     priority: 3,
-    tags: ["all", "wool", "premium"],
+    tags: ["all", "wool"],
     url: "https://www.marymaxim.ca/products/premier-spun-colors-yarn",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Spun_Colors_1110-04_Iris_.jpg?v=1759860138",
     price: 14.99
@@ -358,7 +358,7 @@ export const YARNS: Yarn[] = [
     weight: "5 Bulky",
     weight_num: 5,
     priority: 1,
-    tags: ["all"],
+    tags: ["all", "soft"],  // Added soft for soft+warmth/quick combos
     url: "https://www.marymaxim.ca/products/mary-maxim-titan-bulky-yarn-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/titandarkgrey01.jpg?v=1722869983",
     price: 6.99
@@ -430,9 +430,9 @@ export const YARNS: Yarn[] = [
     weight: "6 Super Bulky",
     weight_num: 6,
     priority: 1,
-    tags: ["all", "soft", "baby"],
+    tags: ["all", "soft"],  // Removed "baby" - not baby-restricted, just soft
     url: "https://www.marymaxim.ca/products/premier-parfait-chunky-yarn",
-    image: "https://www.marymaxim.ca/cdn/shop/products/ParfaitChunky1150-30Emerald-ball.jpg?v=1680786264",
+    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/ParfaitChunky1150-30Em.jpg?v=1629983069",
     price: 5.99
   },
   {
@@ -514,8 +514,17 @@ export const PROJECT_TYPES = [
 
 export const CRAFT_TYPES = ['Knit', 'Crochet'] as const;
 
+// NEW: Thickness preference (HIGHEST weight for yarn selection)
+export const THICKNESS_PREFS = [
+  'Thin',        // weights 1-2
+  'Medium',      // weights 3-4
+  'Thick',       // weights 5-6
+  'Super Thick'  // weights 6-7
+] as const;
+
 export const TIMELINES = ['Fast', 'Medium', 'Slow'] as const;
 
+// UPDATED: Added "Variegated colors" option
 export const PRIORITIES = [
   'Super soft against skin',
   'Easy care (machine wash & dry)',
@@ -523,22 +532,22 @@ export const PRIORITIES = [
   'Budget-friendly',
   'Quick to finish',
   'Lots of color choices',
-  'Interesting texture',
+  'Variegated colors',        // NEW
   'Premium or luxury feel'
 ] as const;
 
+// UPDATED: Removed "Structure" option
 export const WEAR_USE = [
   'Durability',      // heavy use, frequent washing
   'Breathability',   // warmer weather, layering
   'Nice drape',      // soft and flowy
-  'Structure',       // holds shape
   'Not sure'
 ] as const;
 
+// UPDATED: Removed "Cotton" option — only Cotton Blend remains
 export const FIBER_PREFS = [
   'Acrylic',
   'Wool Blend',
-  'Cotton',
   'Cotton Blend',
   'Alpaca Blend',
   'No preference'
@@ -551,155 +560,193 @@ export interface QuizAnswers {
   skillLevel: string;
   projectType: string;
   craftType: string;
+  thicknessPref: string;    // NEW: highest-weighted question
   timeline: string;
-  priorities: string[];  // up to 2
+  priorities: string[];     // up to 2
   wearUse: string;
   fiberPref: string;
 }
 
 /**
- * Get recommended yarns based on all 7 quiz answers.
+ * Get recommended yarns based on quiz answers.
  *
- * LOGIC OVERVIEW:
- * 1. Determine preferred weight(s) from timeline + wear/use
- * 2. Filter by fiber preference (explicit or inferred)
- * 3. Apply project-type restrictions (e.g. Home yarn only for Home projects)
- * 4. Apply project-type boosts (e.g. baby yarns for Baby projects, sock yarns for Socks)
- * 5. Score on weight match + priority + quiz-signal bonuses
- * 6. Sort by score, return top 3
+ * WEIGHTING RULES (Feb 2026 - per Mitch):
+ * 
+ * FOR YARN SELECTION:
+ *   - Thickness preference: HIGHEST weight (primary driver of yarn weight)
+ *   - Fiber preference: HIGH weight
+ *   - Priorities: MEDIUM weight, always bias toward Acrylic
+ *   - Timeline: LOW weight (only "Fast" has slight impact toward bulky)
+ *   - Wear/Use: LOW weight
+ *   - Project type: NO weight EXCEPT Baby/Home/Toys/Socks (these RESTRICT yarns)
+ *   - Skill level: NO weight on yarn
+ *   - Craft type: NO weight on yarn
+ * 
+ * RESTRICTIONS:
+ *   - Baby yarns (baby-only tag) → ONLY appear if project = Baby
+ *   - Sock yarns (socks-only tag) → ONLY appear if project = Socks/Slippers
+ *   - Home yarn (home-only tag) → ONLY appear if project = Home
  */
 export function getRecommendedYarns(answers: QuizAnswers): Yarn[] {
   let pool = [...YARNS];
 
   // ──────────────────────────────────────────────
-  // 1. DETERMINE PREFERRED WEIGHTS
+  // 1. PROJECT-TYPE RESTRICTIONS (hard filters)
   // ──────────────────────────────────────────────
-  let preferredWeights: number[];
-
-  if (answers.timeline === 'Fast' || answers.priorities.includes('Quick to finish')) {
-    preferredWeights = [5, 6, 7];
-  } else if (answers.timeline === 'Slow') {
-    preferredWeights = [1, 2, 3, 4];  // slow can mean finer weights OR large worsted projects
-  } else {
-    preferredWeights = [3, 4];  // Medium default
+  
+  // Baby yarns: ONLY for Baby projects
+  if (answers.projectType !== 'Baby') {
+    pool = pool.filter(y => !y.tags.includes('baby-only'));
   }
-
-  // Wear/use overrides
-  if (answers.wearUse === 'Nice drape') {
-    preferredWeights = [2, 3, 4];
+  
+  // Sock yarns: ONLY for Socks/Slippers projects
+  if (answers.projectType !== 'Socks/Slippers') {
+    pool = pool.filter(y => !y.tags.includes('socks-only'));
   }
-  if (answers.wearUse === 'Structure') {
-    preferredWeights = [4, 5];
-  }
-
-  // ──────────────────────────────────────────────
-  // 2. FIBER FILTERING
-  // ──────────────────────────────────────────────
-  if (answers.fiberPref && answers.fiberPref !== 'No preference') {
-    // "Cotton" preference should include Cotton Blend yarns too
-    const matchFibers: string[] = answers.fiberPref === 'Cotton'
-      ? ['Cotton', 'Cotton Blend']
-      : [answers.fiberPref];
-    const filtered = pool.filter(y => matchFibers.includes(y.fiber_category));
-    if (filtered.length > 0) pool = filtered;
-  } else {
-    // Infer fiber from priorities and wear/use
-    const inferredFibers: string[] = [];
-
-    if (answers.priorities.includes('Super soft against skin')) {
-      inferredFibers.push('Acrylic', 'Alpaca Blend', 'Polyester');
-    }
-    if (answers.priorities.includes('Easy care (machine wash & dry)')) {
-      inferredFibers.push('Acrylic', 'Polyester');
-    }
-    if (answers.priorities.includes('Warmth and coziness')) {
-      inferredFibers.push('Wool Blend', 'Alpaca Blend', 'Acrylic');
-    }
-    if (answers.priorities.includes('Budget-friendly')) {
-      inferredFibers.push('Acrylic');
-    }
-    if (answers.priorities.includes('Premium or luxury feel')) {
-      inferredFibers.push('Wool Blend', 'Alpaca Blend');
-    }
-    if (answers.wearUse === 'Durability') {
-      inferredFibers.push('Acrylic');
-    }
-    if (answers.wearUse === 'Breathability') {
-      inferredFibers.push('Cotton', 'Cotton Blend');
-    }
-
-    if (inferredFibers.length > 0) {
-      const uniqueFibers = [...new Set(inferredFibers)];
-      const filtered = pool.filter(y => uniqueFibers.includes(y.fiber_category));
-      if (filtered.length > 0) pool = filtered;
-    }
-  }
-
-  // ──────────────────────────────────────────────
-  // 3. PROJECT-TYPE RESTRICTIONS
-  // ──────────────────────────────────────────────
-  // Home yarn: ONLY show for Home project type
+  
+  // Home yarn: ONLY for Home projects
   if (answers.projectType !== 'Home') {
     pool = pool.filter(y => !y.tags.includes('home-only'));
   }
 
   // ──────────────────────────────────────────────
-  // 4 & 5. SCORE & SORT
+  // 2. DETERMINE PREFERRED WEIGHTS FROM THICKNESS
+  // ──────────────────────────────────────────────
+  let preferredWeights: number[];
+
+  switch (answers.thicknessPref) {
+    case 'Thin':
+      preferredWeights = [1, 2];
+      break;
+    case 'Medium':
+      preferredWeights = [3, 4];
+      break;
+    case 'Thick':
+      preferredWeights = [5, 6];
+      break;
+    case 'Super Thick':
+      preferredWeights = [6, 7];
+      break;
+    default:
+      preferredWeights = [3, 4];  // default to medium
+  }
+
+  // Timeline: LOW impact — only "Fast" nudges toward heavier weights
+  if (answers.timeline === 'Fast' && !['Thick', 'Super Thick'].includes(answers.thicknessPref)) {
+    // If they didn't already pick thick but want fast, slightly expand to include bulkier
+    preferredWeights = [...new Set([...preferredWeights, 5, 6])];
+  }
+
+  // ──────────────────────────────────────────────
+  // 3. FIBER FILTERING (HIGH impact)
+  // ──────────────────────────────────────────────
+  if (answers.fiberPref && answers.fiberPref !== 'No preference') {
+    const filtered = pool.filter(y => y.fiber_category === answers.fiberPref);
+    if (filtered.length > 0) pool = filtered;
+  }
+  
+  // Always bias toward Acrylic when no preference or when pool is mixed
+  // (Acrylic yarns get a scoring bonus below)
+
+  // ──────────────────────────────────────────────
+  // 4. SCORE & SORT
   // ──────────────────────────────────────────────
   const scored = pool.map(yarn => {
     let score = 0;
 
-    // --- Weight match (most impactful) ---
+    // --- Thickness/Weight match (HIGHEST impact) ---
     if (preferredWeights.includes(yarn.weight_num)) {
-      score += 30;
+      score += 50;
     }
 
-    // --- Priority (Mitch's ranking: 1=best, 4=niche) ---
+    // --- Mitch's priority ranking (P1-P4) ---
     // P1 = +20, P2 = +14, P3 = +8, P4 = +2
     score += Math.max(0, (5 - yarn.priority) * 6 + 2);
 
-    // --- Project-type bonuses ---
-    if (answers.projectType === 'Baby' && yarn.tags.includes('baby')) {
-      score += 15;
+    // --- Acrylic bias (always prefer acrylic as safe default) ---
+    if (yarn.fiber_category === 'Acrylic') {
+      score += 10;
     }
-    if (answers.projectType === 'Socks/Slippers' && yarn.tags.includes('socks')) {
-      score += 15;
+
+    // --- Priority-based bonuses (MEDIUM impact) ---
+    
+    // Premium/luxury → Prism FIRST (not Alpaca Tweed)
+    if (answers.priorities.includes('Premium or luxury feel')) {
+      if (yarn.name === 'Prism') {
+        score += 25;  // Strong boost for Prism specifically
+      } else if (yarn.tags.includes('premium') || yarn.fiber_category === 'Alpaca Blend') {
+        score += 8;
+      }
     }
-    if (answers.projectType === 'Home' && (yarn.tags.includes('home') || yarn.tags.includes('home-only') || yarn.tags.includes('cotton') || yarn.tags.includes('dishcloths'))) {
+
+    // Variegated colors → Prism, Bag-O-Day, Marvelous Chunky, Starlette Sparkle
+    if (answers.priorities.includes('Variegated colors') && yarn.tags.includes('variegated')) {
       score += 15;
     }
 
-    // --- Priority-based bonuses ---
-    if (answers.priorities.includes('Super soft against skin') && yarn.tags.includes('soft')) {
-      score += 8;
+    // Soft handling with combinations
+    if (answers.priorities.includes('Super soft against skin')) {
+      if (yarn.tags.includes('soft')) {
+        score += 10;
+      }
+      // Soft + Warmth OR Soft + Quick → synthetic bulky (Titan, Parfait Chunky)
+      // Note: Parfait Chunky is Polyester, so include both Acrylic and Polyester
+      if (
+        (answers.priorities.includes('Warmth and coziness') || answers.priorities.includes('Quick to finish')) &&
+        (yarn.fiber_category === 'Acrylic' || yarn.fiber_category === 'Polyester') &&
+        yarn.weight_num >= 5
+      ) {
+        score += 15;  // Extra boost for synthetic bulky when soft+warmth or soft+quick
+      }
     }
+
+    // Budget-friendly
     if (answers.priorities.includes('Budget-friendly') && yarn.price) {
-      score += Math.max(0, 15 - yarn.price);  // cheaper = more points
-    }
-    if (answers.priorities.includes('Premium or luxury feel') && yarn.tags.includes('premium')) {
-      score += 10;
-    }
-    if (answers.priorities.includes('Interesting texture') && yarn.tags.includes('variegated')) {
-      score += 8;
-    }
-    if (answers.priorities.includes('Easy care (machine wash & dry)') && (yarn.fiber_category === 'Acrylic' || yarn.fiber_category === 'Polyester')) {
-      score += 5;
+      score += Math.max(0, 12 - yarn.price);  // cheaper = more points
     }
 
-    // --- Wear/use bonuses ---
-    if (answers.wearUse === 'Breathability' && (yarn.tags.includes('cotton') || yarn.fiber_category === 'Cotton' || yarn.fiber_category === 'Cotton Blend')) {
-      score += 10;
+    // Easy care
+    if (answers.priorities.includes('Easy care (machine wash & dry)')) {
+      if (yarn.fiber_category === 'Acrylic' || yarn.fiber_category === 'Polyester') {
+        score += 5;
+      }
+    }
+
+    // Warmth (without soft)
+    if (answers.priorities.includes('Warmth and coziness') && !answers.priorities.includes('Super soft against skin')) {
+      if (yarn.fiber_category === 'Wool Blend' || yarn.fiber_category === 'Alpaca Blend') {
+        score += 5;
+      }
+    }
+
+    // --- Wear/Use bonuses (LOW impact) ---
+    if (answers.wearUse === 'Breathability') {
+      if (yarn.fiber_category === 'Cotton' || yarn.fiber_category === 'Cotton Blend') {
+        score += 5;
+      }
     }
     if (answers.wearUse === 'Durability' && yarn.tags.includes('anti-pilling')) {
-      score += 8;
+      score += 3;
     }
 
-    // --- Worsted default tiebreaker ---
-    // Mitch: Starlette is "#1 option for most cases".
-    // When both DK (3) and worsted (4) are in preferred weights, give worsted
-    // a slight edge since it's the most versatile default weight.
-    if (yarn.weight_num === 4 && preferredWeights.includes(3) && preferredWeights.includes(4)) {
-      score += 3;
+    // --- Project-type bonuses (only for matching restricted projects) ---
+    // These projects already restricted the pool, now boost matching yarns
+    if (answers.projectType === 'Baby' && yarn.tags.includes('baby-only')) {
+      score += 10;
+    }
+    if (answers.projectType === 'Socks/Slippers' && yarn.tags.includes('socks-only')) {
+      score += 10;
+    }
+    if (answers.projectType === 'Home') {
+      if (yarn.tags.includes('home-only') || yarn.tags.includes('home') || yarn.tags.includes('dishcloths')) {
+        score += 10;
+      }
+    }
+    if (answers.projectType === 'Toys') {
+      // Amigurumi: cotton works well for structure (high impact per Mitch)
+      if (yarn.fiber_category === 'Cotton' || yarn.fiber_category === 'Cotton Blend') {
+        score += 15;
+      }
     }
 
     return { yarn, score };
