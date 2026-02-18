@@ -71,7 +71,7 @@ export const quizQuestions: QuizQuestion[] = [
         id: 'baby', 
         label: "Baby items",
         description: "Blankets, booties, clothing",
-        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/95716.jpg?v=1727115047"
+        image: "https://www.marymaxim.ca/cdn/shop/files/M94205.jpg?v=1767892005&width=640"
       },
       { 
         id: 'home', 
