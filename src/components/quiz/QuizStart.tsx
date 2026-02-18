@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button';
-import inspireImg from '@/assets/projects/inspire.jpg';
+import yarnHeroImg from '@/assets/projects/yarn-hero.jpg';
 import { MaryMaximLogo } from './MaryMaximLogo';
 
 interface QuizStartProps {
@@ -21,7 +21,7 @@ export function QuizStart({ onStart }: QuizStartProps) {
         {/* Hero Image */}
         <div className="mb-8">
           <img
-            src={inspireImg}
+            src={yarnHeroImg}
             alt="Colorful yarn skeins"
             className="w-32 h-32 mx-auto rounded-full object-cover shadow-lg border-4 border-primary/20"
           />
