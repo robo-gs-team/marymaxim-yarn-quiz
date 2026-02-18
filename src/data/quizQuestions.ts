@@ -50,7 +50,7 @@ export const quizQuestions: QuizQuestion[] = [
       { 
         id: 'blanket', 
         label: "Blanket or afghan",
-        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/M95007.jpg?v=1765223586"
+        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/M95449.jpg?v=1705343441"
       },
       { 
         id: 'scarf', 
@@ -71,7 +71,7 @@ export const quizQuestions: QuizQuestion[] = [
         id: 'baby', 
         label: "Baby items",
         description: "Blankets, booties, clothing",
-        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/111.jpg?v=1742910331"
+        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/95716.jpg?v=1727115047"
       },
       { 
         id: 'home', 
@@ -82,7 +82,7 @@ export const quizQuestions: QuizQuestion[] = [
       { 
         id: 'amigurumi', 
         label: "Amigurumi or toys",
-        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/M35749.jpg?v=1764276742"
+        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/94190_both.jpg?v=1764782407"
       },
       { 
         id: 'slippers', 
@@ -107,18 +107,18 @@ export const quizQuestions: QuizQuestion[] = [
       { 
         id: 'knitting', 
         label: "Knitting",
-        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/202204K.jpg?v=1765302506"
+        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/m96083rev.jpg?v=1763581653"
       },
       { 
         id: 'crochet', 
         label: "Crochet",
-        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/202305C.jpg?v=1765825322"
+        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/95084.jpg?v=1679665389"
       },
       { 
         id: 'both', 
         label: "I'm not sure yet",
         description: "Show me options for either craft",
-        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/94212.jpg?v=1767024657"
+        image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/M95904.jpg?v=1752238511"
       },
     ],
   },
