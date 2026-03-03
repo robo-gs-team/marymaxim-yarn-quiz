@@ -1,124 +1,62 @@
 
 
-# Yarn Quiz v2 Update — Use yarns_v2 Verbatim
+# Plan: Mitch's Mar 2026 Feedback — 4 Fixes
 
-This update replaces the scoring engine, yarn data, quiz questions, and recommendation mappings per Mitch's Feb 2026 feedback. The uploaded `yarns_v2_1.ts` file is used verbatim as the source of truth.
+## Changes Summary
 
----
+### 1. Home + Cotton boost (`src/data/yarns.ts`)
+Currently Home yarns get only +10. Change to +25 for `home-only`, `home`, or `dishcloths` tags. Also add +25 for Cotton/Cotton Blend fiber when projectType is Home. This ensures Lily Sugar'n Cream, Bernat Handicrafter, and Premier Home Cotton all surface as recommendations.
 
-## 1. Replace `src/data/yarns.ts` with `yarns_v2_1.ts`
-
-Copy the uploaded file verbatim. Key differences from current file:
-
-- **New `thicknessPref` field** in `QuizAnswers` interface
-- **New `THICKNESS_PREFS` constant** added
-- **Restriction tags changed**: `baby` becomes `baby-only`, `socks` becomes `socks-only` (hard restrictions instead of boosts)
-- **Prism gets `soft` tag**, Alpaca Tweed loses `premium` tag, Starlette Sparkle gets `variegated` tag, Titan gets `soft` tag
-- **Parfait Chunky**: loses `baby` tag, keeps `soft`
-- **Premier Spun Colors**: loses `premium` tag
-- **Constants updated**: `PRIORITIES` adds "Variegated colors" (replaces "Interesting texture"), `WEAR_USE` removes "Structure", `FIBER_PREFS` removes "Cotton"
-- **Scoring engine completely rewritten**:
-  - Thickness match = +50 (highest)
-  - Acrylic bias = +10 flat
-  - Prism gets +25 for Premium (instead of generic premium tag)
-  - Variegated tag = +15 bonus
-  - Soft+Warmth/Quick combo = +15 for synthetic bulky
-  - Fiber filtering (not just scoring) for explicit preference
-  - No worsted tiebreaker
-  - No fiber inference for "No preference"
-  - Timeline only expands preferred weights for "Fast"
-
----
-
-## 2. Update `src/data/quizQuestions.ts`
-
-**Add new question 4** (Yarn Thickness Preference) — inserted between Technique and Timeline:
-
-```text
-id: 'thickness-pref'
-question: "What yarn thickness do you prefer?"
-subtitle: "This determines the weight of yarn we'll recommend"
-displayStyle: 'list'
-Options:
-  - thin: "Thin — delicate, detailed stitches"
-  - medium: "Medium — versatile, most common"
-  - thick: "Thick — quick projects, cozy"
-  - super-thick: "Super thick — fastest, chunky"
+**Lines ~740-744**: Change Home score from +10 to +25, add cotton boost:
 ```
-
-**Modify Priorities** (question 5, now question 6):
-- Replace `texture` / "Interesting texture (sparkle, tweed)" with `variegated` / "Variegated colors"
-
-**Modify Wear/Use** (question 6, now question 7):
-- Remove the "Structure" option entirely
-
-**Modify Fiber Preferences** (question 7, now question 8):
-- Remove the "Cotton" (100% cotton) option
-
-Total questions: 7 becomes 8.
-
----
-
-## 3. Update `src/lib/recommendationEngine.ts`
-
-**QuizAnswers interface** — add `'thickness-pref'?: string`:
-
-```text
-export interface QuizAnswers {
-  'skill-level'?: string;
-  'project-type'?: string;
-  'technique'?: string;
-  'thickness-pref'?: string;   // NEW
-  'timeline'?: string;
-  'priorities'?: string[];
-  'wear-use'?: string;
-  'fiber-preferences'?: string;
+if (answers.projectType === 'Home') {
+  if (yarn.tags.includes('home-only') || yarn.tags.includes('home') || yarn.tags.includes('dishcloths')) {
+    score += 25;
+  }
+  if (yarn.fiber_category === 'Cotton' || yarn.fiber_category === 'Cotton Blend') {
+    score += 25;
+  }
 }
 ```
 
-**Add `mapThicknessPref()` function:**
+### 2. Add Polyester to fiber options
 
-```text
-thin -> Thin
-medium -> Medium
-thick -> Thick
-super-thick -> Super Thick
+**`src/data/quizQuestions.ts`** — Add Polyester option after Acrylic in question 8 (fiber-preferences):
+```
+{ id: 'polyester', label: "Polyester", description: "Soft, easy care, great for blankets" }
 ```
 
-**Update `mapPriorities()`:**
-- Replace `'texture': 'Interesting texture'` with `'variegated': 'Variegated colors'`
+**`src/lib/recommendationEngine.ts`** — Add `'polyester': 'Polyester'` to `mapFiberPref()`.
 
-**Update `mapWearUse()`:**
-- Remove `'structure': 'Structure'` mapping
+### 3. Remove Wear/Use question
 
-**Update `mapFiberPref()`:**
-- Remove `'cotton': 'Cotton'` mapping
+**`src/data/quizQuestions.ts`** — Delete the entire `wear-use` question object. Quiz goes from 8 → 7 questions.
 
-**Update `generateRecommendations()`:**
-- Pass `thicknessPref: mapThicknessPref(answers['thickness-pref'])` in the quizAnswers object
+**`src/lib/recommendationEngine.ts`**:
+- Remove `'wear-use'` from `QuizAnswers` interface
+- Remove `mapWearUse()` function
+- Remove `wearUse` from the `quizAnswers` object in `generateRecommendations()`
+- Remove wear/use references in `generateMatchReason()` (drape reason, durability/breathability checks)
 
-**Update `generateMatchReason()`:**
-- Remove "Structure" wear/use reason
-- Replace "Interesting texture" priority reason with variegated colors reason
-- Add Polyester fiber reason (for Parfait Chunky etc.)
-- Reference `thicknessPref` instead of only timeline for weight-based reasons
+**`src/data/yarns.ts`**:
+- Remove `wearUse` from `QuizAnswers` interface
+- Remove wear/use scoring logic (breathability +5, durability +3) at lines ~723-730
+- Remove `wearUse` references in match reason generator
 
----
+### 4. Add "I'm not sure" to Priorities
 
-## 4. No changes needed
+**`src/data/quizQuestions.ts`** — Add as last option in priorities question:
+```
+{ id: 'not-sure', label: "I'm not sure", description: "We'll focus on your other preferences" }
+```
 
-- `src/pages/Index.tsx` — already dynamic, reads from `quizQuestions` array
-- `src/data/kits.ts` — unchanged per brief
-- `src/data/patterns.ts` — unchanged per brief
-- Quiz UI components — unchanged
+**`src/lib/recommendationEngine.ts`** — In `mapPriorities()`, filter out `'not-sure'` so it maps to an empty array (no priority bonuses applied). When "I'm not sure" is selected, all priority bonus logic is naturally skipped since the mapped priorities list won't contain any scoring keywords.
 
----
+### Files Changed
 
-## Technical Details
-
-| File | Action |
-|------|--------|
-| `src/data/yarns.ts` | Replace entirely with `yarns_v2_1.ts` content |
-| `src/data/quizQuestions.ts` | Insert thickness question, swap texture for variegated, remove structure, remove cotton |
-| `src/lib/recommendationEngine.ts` | Add thickness-pref field + mapping, update priority/wear-use/fiber mappings, update match reasons |
+| File | Changes |
+|------|---------|
+| `src/data/yarns.ts` | Home+Cotton boost to +25, remove `wearUse` from interface and scoring |
+| `src/data/quizQuestions.ts` | Add Polyester fiber option, remove wear-use question, add "I'm not sure" to priorities |
+| `src/lib/recommendationEngine.ts` | Add polyester mapping, remove wear-use interface/mapping/logic, handle "not-sure" priority |
 
