@@ -576,7 +576,7 @@ export interface QuizAnswers {
  *   - Fiber preference: HIGH weight
  *   - Priorities: MEDIUM weight, always bias toward Acrylic
  *   - Timeline: LOW weight (only "Fast" has slight impact toward bulky)
- *   - Wear/Use: LOW weight
+ *   - Project type: NO weight EXCEPT Baby/Home/Toys/Socks (these RESTRICT yarns)
  *   - Project type: NO weight EXCEPT Baby/Home/Toys/Socks (these RESTRICT yarns)
  *   - Skill level: NO weight on yarn
  *   - Craft type: NO weight on yarn
