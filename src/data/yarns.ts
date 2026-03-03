@@ -10,8 +10,8 @@ export interface Yarn {
   fiber_category: string;
   weight: string;
   weight_num: number;
-  priority: number;       // 1 = top pick, 2 = strong secondary, 3 = alternative, 4 = niche only
-  tags: string[];          // use-case tags for matching logic
+  priority: number; // 1 = top pick, 2 = strong secondary, 3 = alternative, 4 = niche only
+  tags: string[]; // use-case tags for matching logic
   url: string;
   image: string;
   price: number;
@@ -28,10 +28,10 @@ export const YARNS: Yarn[] = [
     weight: "1 Superfine",
     weight_num: 1,
     priority: 1,
-    tags: ["baby-only", "soft"],  // RESTRICTED to Baby projects
+    tags: ["baby-only", "soft"], // RESTRICTED to Baby projects
     url: "https://www.marymaxim.ca/products/mary-maxim-twinkle-fingering-weight-baby-yarn-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/mint01.jpg?v=1736461921",
-    price: 3.99
+    price: 3.99,
   },
   {
     id: "patons-kroy-sock-yarn-15703-ca",
@@ -42,10 +42,10 @@ export const YARNS: Yarn[] = [
     weight: "1 Superfine",
     weight_num: 1,
     priority: 2,
-    tags: ["socks-only", "wool"],  // RESTRICTED to Socks projects
+    tags: ["socks-only", "wool"], // RESTRICTED to Socks projects
     url: "https://www.marymaxim.ca/products/patons-kroy-sock-yarn-15703-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/1725011_ball.jpg?v=1726760461",
-    price: 8.99
+    price: 8.99,
   },
   {
     id: "premier-fruits-sock-yarn",
@@ -56,10 +56,10 @@ export const YARNS: Yarn[] = [
     weight: "1 Superfine",
     weight_num: 1,
     priority: 2,
-    tags: ["socks-only"],  // RESTRICTED to Socks projects
+    tags: ["socks-only"], // RESTRICTED to Socks projects
     url: "https://www.marymaxim.ca/products/premier-fruits-sock-yarn",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Dragonfruit_ball.jpg?v=1759860138",
-    price: 5.99
+    price: 5.99,
   },
 
   // ============ WEIGHT 2 — FINE ============
@@ -72,10 +72,11 @@ export const YARNS: Yarn[] = [
     weight: "2 Fine",
     weight_num: 2,
     priority: 1,
-    tags: ["baby-only", "soft"],  // RESTRICTED to Baby projects
+    tags: ["baby-only", "soft"], // RESTRICTED to Baby projects
     url: "https://www.marymaxim.ca/products/mary-maxim-baby-s-best-dk-sportweight-yarn-ca",
-    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/lisiting-image_01_962623d2-8bf9-45eb-94f6-9bde0cd2fe3a.jpg?v=1760107706",
-    price: 3.99
+    image:
+      "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/lisiting-image_01_962623d2-8bf9-45eb-94f6-9bde0cd2fe3a.jpg?v=1760107706",
+    price: 3.99,
   },
 
   // ============ WEIGHT 3 — LIGHT / DK ============
@@ -88,10 +89,10 @@ export const YARNS: Yarn[] = [
     weight: "3 Light/DK",
     weight_num: 3,
     priority: 1,
-    tags: ["all", "variegated", "premium", "soft"],  // Added soft per Mitch
+    tags: ["all", "variegated", "premium", "soft"], // Added soft per Mitch
     url: "https://www.marymaxim.ca/products/mary-maxim-prism-yarn-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/lakeside01.jpg?v=1722877631",
-    price: 7.99
+    price: 7.99,
   },
   {
     id: "mary-maxim-mellowspun-dk-yarn",
@@ -105,7 +106,7 @@ export const YARNS: Yarn[] = [
     tags: ["all", "soft"],
     url: "https://www.marymaxim.ca/products/mary-maxim-mellowspun-dk-yarn",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/y51642-rose-ball.jpg?v=1761248523",
-    price: 6.99
+    price: 6.99,
   },
   {
     id: "premier-everyday-anti-pilling-dk-yarn",
@@ -119,7 +120,7 @@ export const YARNS: Yarn[] = [
     tags: ["all", "anti-pilling"],
     url: "https://www.marymaxim.ca/products/premier-everyday-anti-pilling-dk-yarn",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y68201_ball.jpg?v=1749837068",
-    price: 6.99
+    price: 6.99,
   },
   {
     id: "bernat-softee-baby-cotton-yarn",
@@ -130,10 +131,10 @@ export const YARNS: Yarn[] = [
     weight: "3 Light/DK",
     weight_num: 3,
     priority: 3,
-    tags: ["baby-only", "cotton", "soft"],  // RESTRICTED to Baby projects
+    tags: ["baby-only", "cotton", "soft"], // RESTRICTED to Baby projects
     url: "https://www.marymaxim.ca/products/bernat-softee-baby-cotton-yarn",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y6912001_ball.jpg?v=1752587068",
-    price: 4.99
+    price: 4.99,
   },
 
   // ============ WEIGHT 4 — WORSTED ============
@@ -149,7 +150,7 @@ export const YARNS: Yarn[] = [
     tags: ["all", "soft", "versatile"],
     url: "https://www.marymaxim.ca/products/mary-maxim-starlette-worsted-weight-yarn-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/denim1.jpg?v=1736461771",
-    price: 6.99
+    price: 6.99,
   },
   {
     id: "mary-maxim-natural-alpaca-tweed-ca",
@@ -160,10 +161,10 @@ export const YARNS: Yarn[] = [
     weight: "4 Worsted",
     weight_num: 4,
     priority: 2,
-    tags: ["all", "soft", "alpaca", "versatile"],  // Removed "premium" - Prism is now premium pick
+    tags: ["all", "soft", "alpaca", "versatile"], // Removed "premium" - Prism is now premium pick
     url: "https://www.marymaxim.ca/products/mary-maxim-natural-alpaca-tweed-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/rec_7947.jpg?v=1722871311",
-    price: 7.99
+    price: 7.99,
   },
   {
     id: "mary-maxim-maximum-value-yarn-ca",
@@ -177,7 +178,7 @@ export const YARNS: Yarn[] = [
     tags: ["all", "value", "versatile"],
     url: "https://www.marymaxim.ca/products/mary-maxim-maximum-value-yarn-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/y201031-lightDenim-ball.jpg?v=1760983096",
-    price: 8.99
+    price: 8.99,
   },
   {
     id: "bag-o-day-tonal-hues-yarn",
@@ -191,7 +192,7 @@ export const YARNS: Yarn[] = [
     tags: ["all", "variegated", "anti-pilling"],
     url: "https://www.marymaxim.ca/products/bag-o-day-tonal-hues-yarn",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/YY609Ball_2262.jpg?v=1747837068",
-    price: 8.99
+    price: 8.99,
   },
   {
     id: "mary-maxim-starlette-sparkle-ca",
@@ -205,7 +206,7 @@ export const YARNS: Yarn[] = [
     tags: ["all", "soft", "holiday", "versatile", "variegated"],
     url: "https://www.marymaxim.ca/products/mary-maxim-starlette-sparkle-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/ruby_01.jpg?v=1736461628",
-    price: 6.99
+    price: 6.99,
   },
   {
     id: "mary-maxim-baby-value-yarn-ca",
@@ -216,10 +217,10 @@ export const YARNS: Yarn[] = [
     weight: "4 Worsted",
     weight_num: 4,
     priority: 2,
-    tags: ["baby-only", "value"],  // RESTRICTED to Baby projects
+    tags: ["baby-only", "value"], // RESTRICTED to Baby projects
     url: "https://www.marymaxim.ca/products/mary-maxim-baby-value-yarn-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/y006800-blue.jpg?v=1736431479",
-    price: 6.99
+    price: 6.99,
   },
   {
     id: "lily-sugar-n-cream-worsted-weight-yarn",
@@ -232,8 +233,9 @@ export const YARNS: Yarn[] = [
     priority: 3,
     tags: ["cotton", "home", "dishcloths"],
     url: "https://www.marymaxim.ca/products/lily-sugar-n-cream-worsted-weight-yarn",
-    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/10200101530-2000x2000-ea39662f-2fec-400c-8666-741e90f25b50.jpg?v=1721069007",
-    price: 4.99
+    image:
+      "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/10200101530-2000x2000-ea39662f-2fec-400c-8666-741e90f25b50.jpg?v=1721069007",
+    price: 4.99,
   },
   {
     id: "premier-home-cotton-blend-yarn-ball-ca",
@@ -247,7 +249,7 @@ export const YARNS: Yarn[] = [
     tags: ["cotton", "home", "dishcloths"],
     url: "https://www.marymaxim.ca/products/premier-home-cotton-blend-yarn-ball-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/y015.jpg?v=1615483069",
-    price: 3.99
+    price: 3.99,
   },
   {
     id: "caron-simply-soft-yarn-ca",
@@ -260,8 +262,9 @@ export const YARNS: Yarn[] = [
     priority: 3,
     tags: ["all", "soft", "versatile"],
     url: "https://www.marymaxim.ca/products/caron-simply-soft-yarn-ca",
-    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/h970039721-2000x2000-28dc7b78-5699-4a2f-8c42-28fb22e9821e.jpg?v=1722519965",
-    price: 7.99
+    image:
+      "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/h970039721-2000x2000-28dc7b78-5699-4a2f-8c42-28fb22e9821e.jpg?v=1722519965",
+    price: 7.99,
   },
   {
     id: "red-heart-super-saver-worsted-weight-yarn",
@@ -275,7 +278,7 @@ export const YARNS: Yarn[] = [
     tags: ["all", "versatile"],
     url: "https://www.marymaxim.ca/products/red-heart-super-saver-worsted-weight-yarn",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Chery_Red_ball.jpg?v=1738594630",
-    price: 7.99
+    price: 7.99,
   },
   {
     id: "premier-basix-yarn",
@@ -289,7 +292,7 @@ export const YARNS: Yarn[] = [
     tags: ["all", "anti-pilling", "soft"],
     url: "https://www.marymaxim.ca/products/premier-basix-yarn",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/yy440balls.jpg?v=1615583069",
-    price: 7.99
+    price: 7.99,
   },
   {
     id: "premier-anti-pilling-everyday-worsted-yarn",
@@ -303,7 +306,7 @@ export const YARNS: Yarn[] = [
     tags: ["all", "anti-pilling", "soft"],
     url: "https://www.marymaxim.ca/products/premier-anti-pilling-everyday-worsted-yarn",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/YY369balls.jpg?v=1629983069",
-    price: 6.99
+    price: 6.99,
   },
   {
     id: "premier-spun-colors-yarn",
@@ -317,7 +320,7 @@ export const YARNS: Yarn[] = [
     tags: ["all", "wool"],
     url: "https://www.marymaxim.ca/products/premier-spun-colors-yarn",
     image: "https://www.marymaxim.ca/cdn/shop/files/Spun_Colors_1110-05_Mallard_-_ball.jpg?v=1742409764&width=1980",
-    price: 14.99
+    price: 14.99,
   },
   {
     id: "bernat-handicrafters-cotton-small-ball-yarn",
@@ -330,8 +333,9 @@ export const YARNS: Yarn[] = [
     priority: 3,
     tags: ["cotton", "home", "dishcloths"],
     url: "https://www.marymaxim.ca/products/bernat-handicrafters-cotton-small-ball-yarn",
-    image: "https://www.marymaxim.ca/cdn/shop/files/16210101001-2000x2000-0a309a32-f25a-4123-86d0-3c0faab54628.jpg?v=1721137208&width=1980",
-    price: 3.99
+    image:
+      "https://www.marymaxim.ca/cdn/shop/files/16210101001-2000x2000-0a309a32-f25a-4123-86d0-3c0faab54628.jpg?v=1721137208&width=1980",
+    price: 3.99,
   },
   {
     id: "new-mary-maxim-best-value-yarn-ca",
@@ -345,7 +349,7 @@ export const YARNS: Yarn[] = [
     tags: ["all", "value"],
     url: "https://www.marymaxim.ca/products/new-mary-maxim-best-value-yarn-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/y665309-richred-ball.jpg?v=1759247654",
-    price: 8.99
+    price: 8.99,
   },
 
   // ============ WEIGHT 5 — BULKY ============
@@ -358,10 +362,10 @@ export const YARNS: Yarn[] = [
     weight: "5 Bulky",
     weight_num: 5,
     priority: 1,
-    tags: ["all", "soft"],  // Added soft for soft+warmth/quick combos
+    tags: ["all", "soft"], // Added soft for soft+warmth/quick combos
     url: "https://www.marymaxim.ca/products/mary-maxim-titan-bulky-yarn-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/titandarkgrey01.jpg?v=1722869983",
-    price: 6.99
+    price: 6.99,
   },
   {
     id: "mary-maxim-marvelous-chunky-yarn-ca",
@@ -375,7 +379,7 @@ export const YARNS: Yarn[] = [
     tags: ["all", "variegated"],
     url: "https://www.marymaxim.ca/products/mary-maxim-marvelous-chunky-yarn-ca",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/waterfront_01.jpg?v=1722879467",
-    price: 14.99
+    price: 14.99,
   },
   {
     id: "premier-basix-chunky-yarn",
@@ -388,8 +392,9 @@ export const YARNS: Yarn[] = [
     priority: 3,
     tags: ["all"],
     url: "https://www.marymaxim.ca/products/premier-basix-chunky-yarn",
-    image: "https://www.marymaxim.ca/cdn/shop/files/Teal_ball_b63ab25c-78cd-4b28-a09c-d0d95b0acc2e.jpg?v=1742563255&width=1980",
-    price: 8.99
+    image:
+      "https://www.marymaxim.ca/cdn/shop/files/Teal_ball_b63ab25c-78cd-4b28-a09c-d0d95b0acc2e.jpg?v=1742563255&width=1980",
+    price: 8.99,
   },
   {
     id: "mary-maxim-home-yarn",
@@ -400,10 +405,10 @@ export const YARNS: Yarn[] = [
     weight: "5 Bulky",
     weight_num: 5,
     priority: 4,
-    tags: ["home-only"],  // RESTRICTED: only recommend for Home project type
+    tags: ["home-only"], // RESTRICTED: only recommend for Home project type
     url: "https://www.marymaxim.ca/products/mary-maxim-home-yarn",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/YY540ball.jpg?v=1663247103",
-    price: 7.99
+    price: 7.99,
   },
   {
     id: "premier-colorfusion-chunky-yarn-1",
@@ -416,8 +421,9 @@ export const YARNS: Yarn[] = [
     priority: 4,
     tags: ["all", "variegated"],
     url: "https://www.marymaxim.ca/products/premier-colorfusion-chunky-yarn-1",
-    image: "https://www.marymaxim.ca/cdn/shop/products/ColorfusionChunky1174-02AutumnSky-ball.jpg?v=1680711719&width=1980",
-    price: 8.99
+    image:
+      "https://www.marymaxim.ca/cdn/shop/products/ColorfusionChunky1174-02AutumnSky-ball.jpg?v=1680711719&width=1980",
+    price: 8.99,
   },
 
   // ============ WEIGHT 6 — SUPER BULKY ============
@@ -430,10 +436,10 @@ export const YARNS: Yarn[] = [
     weight: "6 Super Bulky",
     weight_num: 6,
     priority: 1,
-    tags: ["all", "soft"],  // Removed "baby" - not baby-restricted, just soft
+    tags: ["all", "soft"], // Removed "baby" - not baby-restricted, just soft
     url: "https://www.marymaxim.ca/products/premier-parfait-chunky-yarn",
     image: "https://www.marymaxim.ca/cdn/shop/products/ParfaitChunky1150-30Emerald-ball.jpg?v=1680786264&width=1980",
-    price: 5.99
+    price: 5.99,
   },
   {
     id: "premier-everyday-bulky-yarn",
@@ -445,9 +451,9 @@ export const YARNS: Yarn[] = [
     weight_num: 6,
     priority: 2,
     tags: ["all", "soft", "anti-pilling"],
-    url: "https://www.marymaxim.ca/products/premier-everyday-bulky-yarn",
+    url: "https://www.marymaxim.com/products/premier-everday-bulky-yarn",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/products/EverydayBulky1068-24Rust-ball.jpg?v=1742918732",
-    price: 3.97
+    price: 3.97,
   },
   {
     id: "premier-parfait-plush-yarn",
@@ -461,7 +467,7 @@ export const YARNS: Yarn[] = [
     tags: ["all", "soft"],
     url: "https://www.marymaxim.ca/products/premier-parfait-plush-yarn",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y71101_ball.jpg?v=1759859138",
-    price: 12.99
+    price: 12.99,
   },
   {
     id: "bernat-softee-chunky-yarn-611",
@@ -474,8 +480,9 @@ export const YARNS: Yarn[] = [
     priority: 4,
     tags: ["all"],
     url: "https://www.marymaxim.ca/products/bernat-softee-chunky-yarn-611",
-    image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/True_Grey_ball_db647509-8281-4590-8c9c-19c53db41f2c.jpg?v=1742576306",
-    price: 8.99
+    image:
+      "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/True_Grey_ball_db647509-8281-4590-8c9c-19c53db41f2c.jpg?v=1742576306",
+    price: 8.99,
   },
 
   // ============ WEIGHT 7 — JUMBO ============
@@ -491,68 +498,60 @@ export const YARNS: Yarn[] = [
     tags: ["all", "soft"],
     url: "https://www.marymaxim.ca/products/bernat-blanket-extra-thick-yarn",
     image: "https://cdn.shopify.com/s/files/1/0459/0826/3071/files/Y70662001_ball.jpg?v=1758650932",
-    price: 19.99
+    price: 19.99,
   },
 ];
 
-
 // ============ QUIZ OPTIONS ============
 
-export const SKILL_LEVELS = ['Beginner', 'Easy', 'Intermediate'] as const;
+export const SKILL_LEVELS = ["Beginner", "Easy", "Intermediate"] as const;
 
 export const PROJECT_TYPES = [
-  'Blanket',
-  'Scarf/Shawl',
-  'Accessories',    // hat, mittens, headband
-  'Sweater',
-  'Baby',
-  'Home',           // pillows, baskets, dishcloths, kitchen
-  'Toys',           // amigurumi
-  'Socks/Slippers',
-  'Other'
+  "Blanket",
+  "Scarf/Shawl",
+  "Accessories", // hat, mittens, headband
+  "Sweater",
+  "Baby",
+  "Home", // pillows, baskets, dishcloths, kitchen
+  "Toys", // amigurumi
+  "Socks/Slippers",
+  "Other",
 ] as const;
 
-export const CRAFT_TYPES = ['Knit', 'Crochet'] as const;
+export const CRAFT_TYPES = ["Knit", "Crochet"] as const;
 
 // NEW: Thickness preference (HIGHEST weight for yarn selection)
 export const THICKNESS_PREFS = [
-  'Thin',        // weights 1-2
-  'Medium',      // weights 3-4
-  'Thick',       // weights 5-6
-  'Super Thick'  // weights 6-7
+  "Thin", // weights 1-2
+  "Medium", // weights 3-4
+  "Thick", // weights 5-6
+  "Super Thick", // weights 6-7
 ] as const;
 
-export const TIMELINES = ['Fast', 'Medium', 'Slow'] as const;
+export const TIMELINES = ["Fast", "Medium", "Slow"] as const;
 
 // UPDATED: Added "Variegated colors" option
 export const PRIORITIES = [
-  'Super soft against skin',
-  'Easy care (machine wash & dry)',
-  'Warmth and coziness',
-  'Budget-friendly',
-  'Quick to finish',
-  'Lots of color choices',
-  'Variegated colors',        // NEW
-  'Premium or luxury feel'
+  "Super soft against skin",
+  "Easy care (machine wash & dry)",
+  "Warmth and coziness",
+  "Budget-friendly",
+  "Quick to finish",
+  "Lots of color choices",
+  "Variegated colors", // NEW
+  "Premium or luxury feel",
 ] as const;
 
 // UPDATED: Removed "Structure" option
 export const WEAR_USE = [
-  'Durability',      // heavy use, frequent washing
-  'Breathability',   // warmer weather, layering
-  'Nice drape',      // soft and flowy
-  'Not sure'
+  "Durability", // heavy use, frequent washing
+  "Breathability", // warmer weather, layering
+  "Nice drape", // soft and flowy
+  "Not sure",
 ] as const;
 
 // UPDATED: Removed "Cotton" option — only Cotton Blend remains
-export const FIBER_PREFS = [
-  'Acrylic',
-  'Wool Blend',
-  'Cotton Blend',
-  'Alpaca Blend',
-  'No preference'
-] as const;
-
+export const FIBER_PREFS = ["Acrylic", "Wool Blend", "Cotton Blend", "Alpaca Blend", "No preference"] as const;
 
 // ============ YARN RECOMMENDATION LOGIC ============
 
@@ -560,9 +559,9 @@ export interface QuizAnswers {
   skillLevel: string;
   projectType: string;
   craftType: string;
-  thicknessPref: string;    // NEW: highest-weighted question
+  thicknessPref: string; // NEW: highest-weighted question
   timeline: string;
-  priorities: string[];     // up to 2
+  priorities: string[]; // up to 2
   fiberPref: string;
 }
 
@@ -570,7 +569,7 @@ export interface QuizAnswers {
  * Get recommended yarns based on quiz answers.
  *
  * WEIGHTING RULES (Feb 2026 - per Mitch):
- * 
+ *
  * FOR YARN SELECTION:
  *   - Thickness preference: HIGHEST weight (primary driver of yarn weight)
  *   - Fiber preference: HIGH weight
@@ -580,7 +579,7 @@ export interface QuizAnswers {
  *   - Project type: NO weight EXCEPT Baby/Home/Toys/Socks (these RESTRICT yarns)
  *   - Skill level: NO weight on yarn
  *   - Craft type: NO weight on yarn
- * 
+ *
  * RESTRICTIONS:
  *   - Baby yarns (baby-only tag) → ONLY appear if project = Baby
  *   - Sock yarns (socks-only tag) → ONLY appear if project = Socks/Slippers
@@ -592,20 +591,20 @@ export function getRecommendedYarns(answers: QuizAnswers): Yarn[] {
   // ──────────────────────────────────────────────
   // 1. PROJECT-TYPE RESTRICTIONS (hard filters)
   // ──────────────────────────────────────────────
-  
+
   // Baby yarns: ONLY for Baby projects
-  if (answers.projectType !== 'Baby') {
-    pool = pool.filter(y => !y.tags.includes('baby-only'));
+  if (answers.projectType !== "Baby") {
+    pool = pool.filter((y) => !y.tags.includes("baby-only"));
   }
-  
+
   // Sock yarns: ONLY for Socks/Slippers projects
-  if (answers.projectType !== 'Socks/Slippers') {
-    pool = pool.filter(y => !y.tags.includes('socks-only'));
+  if (answers.projectType !== "Socks/Slippers") {
+    pool = pool.filter((y) => !y.tags.includes("socks-only"));
   }
-  
+
   // Home yarn: ONLY for Home projects
-  if (answers.projectType !== 'Home') {
-    pool = pool.filter(y => !y.tags.includes('home-only'));
+  if (answers.projectType !== "Home") {
+    pool = pool.filter((y) => !y.tags.includes("home-only"));
   }
 
   // ──────────────────────────────────────────────
@@ -614,24 +613,24 @@ export function getRecommendedYarns(answers: QuizAnswers): Yarn[] {
   let preferredWeights: number[];
 
   switch (answers.thicknessPref) {
-    case 'Thin':
+    case "Thin":
       preferredWeights = [1, 2];
       break;
-    case 'Medium':
+    case "Medium":
       preferredWeights = [3, 4];
       break;
-    case 'Thick':
+    case "Thick":
       preferredWeights = [5, 6];
       break;
-    case 'Super Thick':
+    case "Super Thick":
       preferredWeights = [6, 7];
       break;
     default:
-      preferredWeights = [3, 4];  // default to medium
+      preferredWeights = [3, 4]; // default to medium
   }
 
   // Timeline: LOW impact — only "Fast" nudges toward heavier weights
-  if (answers.timeline === 'Fast' && !['Thick', 'Super Thick'].includes(answers.thicknessPref)) {
+  if (answers.timeline === "Fast" && !["Thick", "Super Thick"].includes(answers.thicknessPref)) {
     // If they didn't already pick thick but want fast, slightly expand to include bulkier
     preferredWeights = [...new Set([...preferredWeights, 5, 6])];
   }
@@ -639,24 +638,24 @@ export function getRecommendedYarns(answers: QuizAnswers): Yarn[] {
   // ──────────────────────────────────────────────
   // 3. FIBER FILTERING (HIGH impact)
   // ──────────────────────────────────────────────
-  if (answers.fiberPref && answers.fiberPref !== 'No preference') {
+  if (answers.fiberPref && answers.fiberPref !== "No preference") {
     // Cotton Blend selection should also include 100% Cotton yarns (and vice versa)
     let filtered: Yarn[];
-    if (answers.fiberPref === 'Cotton Blend' || answers.fiberPref === 'Cotton') {
-      filtered = pool.filter(y => y.fiber_category === 'Cotton' || y.fiber_category === 'Cotton Blend');
+    if (answers.fiberPref === "Cotton Blend" || answers.fiberPref === "Cotton") {
+      filtered = pool.filter((y) => y.fiber_category === "Cotton" || y.fiber_category === "Cotton Blend");
     } else {
-      filtered = pool.filter(y => y.fiber_category === answers.fiberPref);
+      filtered = pool.filter((y) => y.fiber_category === answers.fiberPref);
     }
     if (filtered.length > 0) pool = filtered;
   }
-  
+
   // Always bias toward Acrylic when no preference or when pool is mixed
   // (Acrylic yarns get a scoring bonus below)
 
   // ──────────────────────────────────────────────
   // 4. SCORE & SORT
   // ──────────────────────────────────────────────
-  const scored = pool.map(yarn => {
+  const scored = pool.map((yarn) => {
     let score = 0;
 
     // --- Thickness/Weight match (HIGHEST impact) ---
@@ -669,80 +668,80 @@ export function getRecommendedYarns(answers: QuizAnswers): Yarn[] {
     score += Math.max(0, (5 - yarn.priority) * 6 + 2);
 
     // --- Acrylic bias (always prefer acrylic as safe default) ---
-    if (yarn.fiber_category === 'Acrylic') {
+    if (yarn.fiber_category === "Acrylic") {
       score += 10;
     }
 
     // --- Priority-based bonuses (MEDIUM impact) ---
-    
+
     // Premium/luxury → Prism FIRST (not Alpaca Tweed)
-    if (answers.priorities.includes('Premium or luxury feel')) {
-      if (yarn.name === 'Prism') {
-        score += 25;  // Strong boost for Prism specifically
-      } else if (yarn.tags.includes('premium') || yarn.fiber_category === 'Alpaca Blend') {
+    if (answers.priorities.includes("Premium or luxury feel")) {
+      if (yarn.name === "Prism") {
+        score += 25; // Strong boost for Prism specifically
+      } else if (yarn.tags.includes("premium") || yarn.fiber_category === "Alpaca Blend") {
         score += 8;
       }
     }
 
     // Variegated colors → Prism, Bag-O-Day, Marvelous Chunky, Starlette Sparkle
-    if (answers.priorities.includes('Variegated colors') && yarn.tags.includes('variegated')) {
+    if (answers.priorities.includes("Variegated colors") && yarn.tags.includes("variegated")) {
       score += 15;
     }
 
     // Soft handling with combinations
-    if (answers.priorities.includes('Super soft against skin')) {
-      if (yarn.tags.includes('soft')) {
+    if (answers.priorities.includes("Super soft against skin")) {
+      if (yarn.tags.includes("soft")) {
         score += 10;
       }
       // Soft + Warmth OR Soft + Quick → synthetic bulky (Titan, Parfait Chunky)
       // Note: Parfait Chunky is Polyester, so include both Acrylic and Polyester
       if (
-        (answers.priorities.includes('Warmth and coziness') || answers.priorities.includes('Quick to finish')) &&
-        (yarn.fiber_category === 'Acrylic' || yarn.fiber_category === 'Polyester') &&
+        (answers.priorities.includes("Warmth and coziness") || answers.priorities.includes("Quick to finish")) &&
+        (yarn.fiber_category === "Acrylic" || yarn.fiber_category === "Polyester") &&
         yarn.weight_num >= 5
       ) {
-        score += 15;  // Extra boost for synthetic bulky when soft+warmth or soft+quick
+        score += 15; // Extra boost for synthetic bulky when soft+warmth or soft+quick
       }
     }
 
     // Budget-friendly
-    if (answers.priorities.includes('Budget-friendly') && yarn.price) {
-      score += Math.max(0, 12 - yarn.price);  // cheaper = more points
+    if (answers.priorities.includes("Budget-friendly") && yarn.price) {
+      score += Math.max(0, 12 - yarn.price); // cheaper = more points
     }
 
     // Easy care
-    if (answers.priorities.includes('Easy care (machine wash & dry)')) {
-      if (yarn.fiber_category === 'Acrylic' || yarn.fiber_category === 'Polyester') {
+    if (answers.priorities.includes("Easy care (machine wash & dry)")) {
+      if (yarn.fiber_category === "Acrylic" || yarn.fiber_category === "Polyester") {
         score += 5;
       }
     }
 
     // Warmth (without soft)
-    if (answers.priorities.includes('Warmth and coziness') && !answers.priorities.includes('Super soft against skin')) {
-      if (yarn.fiber_category === 'Wool Blend' || yarn.fiber_category === 'Alpaca Blend') {
+    if (answers.priorities.includes("Warmth and coziness") && !answers.priorities.includes("Super soft against skin")) {
+      if (yarn.fiber_category === "Wool Blend" || yarn.fiber_category === "Alpaca Blend") {
         score += 5;
       }
     }
 
     // --- Project-type bonuses (only for matching restricted projects) ---
     // These projects already restricted the pool, now boost matching yarns
-    if (answers.projectType === 'Baby' && yarn.tags.includes('baby-only')) {
+    if (answers.projectType === "Baby" && yarn.tags.includes("baby-only")) {
       score += 25;
     }
-    if (answers.projectType === 'Socks/Slippers' && yarn.tags.includes('socks-only')) {
+    if (answers.projectType === "Socks/Slippers" && yarn.tags.includes("socks-only")) {
       score += 25;
     }
-    if (answers.projectType === 'Home') {
-      if (yarn.tags.includes('home-only') || yarn.tags.includes('home') || yarn.tags.includes('dishcloths')) {
+    if (answers.projectType === "Home") {
+      if (yarn.tags.includes("home-only") || yarn.tags.includes("home") || yarn.tags.includes("dishcloths")) {
         score += 25;
       }
-      if (yarn.fiber_category === 'Cotton' || yarn.fiber_category === 'Cotton Blend') {
+      if (yarn.fiber_category === "Cotton" || yarn.fiber_category === "Cotton Blend") {
         score += 25;
       }
     }
-    if (answers.projectType === 'Toys') {
+    if (answers.projectType === "Toys") {
       // Amigurumi: cotton works well for structure (high impact per Mitch)
-      if (yarn.fiber_category === 'Cotton' || yarn.fiber_category === 'Cotton Blend') {
+      if (yarn.fiber_category === "Cotton" || yarn.fiber_category === "Cotton Blend") {
         score += 25;
       }
     }
@@ -752,9 +751,8 @@ export function getRecommendedYarns(answers: QuizAnswers): Yarn[] {
 
   scored.sort((a, b) => b.score - a.score);
 
-  return scored.slice(0, 5).map(s => s.yarn);
+  return scored.slice(0, 5).map((s) => s.yarn);
 }
-
 
 // ============ YARN RANGE → WEIGHT LOOKUP ============
 // Maps yarn range names (as they appear in kits/patterns) to weight numbers.
@@ -762,62 +760,62 @@ export function getRecommendedYarns(answers: QuizAnswers): Yarn[] {
 
 export const YARN_RANGE_WEIGHT_MAP: Record<string, number> = {
   // Current yarns
-  "Twinkle":                          1,
-  "Patons Kroy Sock":                 1,
-  "Premier Fruits Sock":              1,
-  "Baby's Best":                      2,
-  "Prism":                            3,
-  "Mellowspun DK":                    3,
+  Twinkle: 1,
+  "Patons Kroy Sock": 1,
+  "Premier Fruits Sock": 1,
+  "Baby's Best": 2,
+  Prism: 3,
+  "Mellowspun DK": 3,
   "Premier Anti-Pilling Everyday DK": 3,
-  "Bernat Softee Baby Cotton":        3,
-  "Starlette":                        4,
-  "Natural Alpaca Tweed":             4,
-  "Maximum Value":                    4,
-  "Bag-O-Day Tonal Hues":            4,
-  "Starlette Sparkle":                4,
-  "Baby Value":                       4,
-  "Lily Sugar'n Cream":               4,
-  "Premier Home Cotton":              4,
-  "Caron Simply Soft":                4,
-  "Red Heart Super Saver":            4,
-  "Premier Basix Worsted":            4,
+  "Bernat Softee Baby Cotton": 3,
+  Starlette: 4,
+  "Natural Alpaca Tweed": 4,
+  "Maximum Value": 4,
+  "Bag-O-Day Tonal Hues": 4,
+  "Starlette Sparkle": 4,
+  "Baby Value": 4,
+  "Lily Sugar'n Cream": 4,
+  "Premier Home Cotton": 4,
+  "Caron Simply Soft": 4,
+  "Red Heart Super Saver": 4,
+  "Premier Basix Worsted": 4,
   "Premier Anti-Pilling Everyday Worsted": 4,
-  "Premier Spun Colors":              4,
-  "Bernat Handicrafter Cotton":       4,
-  "Best Value":                       4,
-  "Titan":                            5,
-  "Marvelous Chunky":                 5,
-  "Premier Basix Chunky":             5,
-  "Home":                             5,
-  "Premier Colorfusion Chunky":       5,
-  "Premier Parfait Chunky":           6,
-  "Premier Everyday Bulky":           6,
-  "Premier Parfait Plush":            6,
-  "Bernat Softee Chunky":             6,
-  "Bernat Blanket Extra Thick":       7,
+  "Premier Spun Colors": 4,
+  "Bernat Handicrafter Cotton": 4,
+  "Best Value": 4,
+  Titan: 5,
+  "Marvelous Chunky": 5,
+  "Premier Basix Chunky": 5,
+  Home: 5,
+  "Premier Colorfusion Chunky": 5,
+  "Premier Parfait Chunky": 6,
+  "Premier Everyday Bulky": 6,
+  "Premier Parfait Plush": 6,
+  "Bernat Softee Chunky": 6,
+  "Bernat Blanket Extra Thick": 7,
   // Legacy/removed Mary Maxim yarn ranges still referenced by existing kits & patterns
-  "Anti-Pill Worsted":                4,
-  "Anti-Pilling Worsted":             4,
-  "Living":                           4,
-  "Lullaby":                          3,
-  "Sunrise":                          3,
-  "Glimmer":                          4,
-  "Northern Heathers":                3,
-  "Aspen":                            5,
-  "Festive Feet":                     1,
-  "Starlette Ragg":                   4,
-  "Starlette Chunky":                 5,
-  "Aran Irish Tweed":                 4,
-  "Aran Irish Twist":                 4,
-  "Woodlands":                        4,
-  "Sugar Baby Stripes":               3,
-  "Baby Blankie":                     3,
+  "Anti-Pill Worsted": 4,
+  "Anti-Pilling Worsted": 4,
+  Living: 4,
+  Lullaby: 3,
+  Sunrise: 3,
+  Glimmer: 4,
+  "Northern Heathers": 3,
+  Aspen: 5,
+  "Festive Feet": 1,
+  "Starlette Ragg": 4,
+  "Starlette Chunky": 5,
+  "Aran Irish Tweed": 4,
+  "Aran Irish Twist": 4,
+  Woodlands: 4,
+  "Sugar Baby Stripes": 3,
+  "Baby Blankie": 3,
   // Non-MM legacy ranges still referenced by patterns
-  "Bon Bon Classic":                  4,
-  "Caron Simply Soft Party":          4,
-  "Lily Sugar'N Cream":               4,  // case variant of Lily Sugar'n Cream
-  "Merino Sock":                      1,
-  "Silk Merino Sock":                 1,
+  "Bon Bon Classic": 4,
+  "Caron Simply Soft Party": 4,
+  "Lily Sugar'N Cream": 4, // case variant of Lily Sugar'n Cream
+  "Merino Sock": 1,
+  "Silk Merino Sock": 1,
   "Patons Canadiana_The New Generation": 4,
-  "Perfectly Paired Duo":             1,
+  "Perfectly Paired Duo": 1,
 };
