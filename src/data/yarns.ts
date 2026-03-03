@@ -730,7 +730,7 @@ export function getRecommendedYarns(answers: QuizAnswers): Yarn[] {
       score += 25;
     }
     if (answers.projectType === 'Socks/Slippers' && yarn.tags.includes('socks-only')) {
-      score += 10;
+      score += 25;
     }
     if (answers.projectType === 'Home') {
       if (yarn.tags.includes('home-only') || yarn.tags.includes('home') || yarn.tags.includes('dishcloths')) {
