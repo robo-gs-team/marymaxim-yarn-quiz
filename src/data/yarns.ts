@@ -640,7 +640,13 @@ export function getRecommendedYarns(answers: QuizAnswers): Yarn[] {
   // 3. FIBER FILTERING (HIGH impact)
   // ──────────────────────────────────────────────
   if (answers.fiberPref && answers.fiberPref !== 'No preference') {
-    const filtered = pool.filter(y => y.fiber_category === answers.fiberPref);
+    // Cotton Blend selection should also include 100% Cotton yarns (and vice versa)
+    let filtered: Yarn[];
+    if (answers.fiberPref === 'Cotton Blend' || answers.fiberPref === 'Cotton') {
+      filtered = pool.filter(y => y.fiber_category === 'Cotton' || y.fiber_category === 'Cotton Blend');
+    } else {
+      filtered = pool.filter(y => y.fiber_category === answers.fiberPref);
+    }
     if (filtered.length > 0) pool = filtered;
   }
   
