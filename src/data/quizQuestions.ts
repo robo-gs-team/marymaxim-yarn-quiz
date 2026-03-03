@@ -122,7 +122,7 @@ export const quizQuestions: QuizQuestion[] = [
       },
     ],
   },
-  // Question 4: Yarn Thickness Preference (NEW)
+  // Question 4: Yarn Thickness Preference
   {
     id: 'thickness-pref',
     question: "What yarn thickness do you prefer?",
@@ -147,7 +147,7 @@ export const quizQuestions: QuizQuestion[] = [
       { id: 'no-rush', label: "No rush — I'll work on it over time" },
     ],
   },
-  // Question 5: Priorities (pick up to 2)
+  // Question 6: Priorities (pick up to 2)
   {
     id: 'priorities',
     question: "What's most important for this project?",
@@ -164,34 +164,7 @@ export const quizQuestions: QuizQuestion[] = [
       { id: 'colors', label: "Lots of color choices" },
       { id: 'variegated', label: "Variegated colors" },
       { id: 'premium', label: "Premium or luxury feel" },
-    ],
-  },
-  // Question 6: Wear & Use
-  {
-    id: 'wear-use',
-    question: "What matters most for how this will be worn or used?",
-    subtitle: "This helps us match the right fiber properties",
-    displayStyle: 'list',
-    options: [
-      { 
-        id: 'durability', 
-        label: "Durability", 
-        description: "Will get heavy use or frequent washing" 
-      },
-      { 
-        id: 'breathability', 
-        label: "Breathability", 
-        description: "For warmer weather or layering" 
-      },
-      { 
-        id: 'drape', 
-        label: "Nice drape", 
-        description: "Soft and flowy, not stiff" 
-      },
-      { 
-        id: 'comfortable', 
-        label: "Not sure — just comfortable!" 
-      },
+      { id: 'not-sure', label: "I'm not sure", description: "We'll focus on your other preferences" },
     ],
   },
   // Question 7: Fiber Preference
@@ -205,6 +178,11 @@ export const quizQuestions: QuizQuestion[] = [
         id: 'acrylic', 
         label: "Acrylic", 
         description: "Easy care, durable, budget-friendly" 
+      },
+      { 
+        id: 'polyester', 
+        label: "Polyester", 
+        description: "Soft, easy care, great for blankets" 
       },
       { 
         id: 'wool-blend', 

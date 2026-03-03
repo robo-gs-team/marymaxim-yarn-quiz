@@ -563,7 +563,6 @@ export interface QuizAnswers {
   thicknessPref: string;    // NEW: highest-weighted question
   timeline: string;
   priorities: string[];     // up to 2
-  wearUse: string;
   fiberPref: string;
 }
 
@@ -577,7 +576,7 @@ export interface QuizAnswers {
  *   - Fiber preference: HIGH weight
  *   - Priorities: MEDIUM weight, always bias toward Acrylic
  *   - Timeline: LOW weight (only "Fast" has slight impact toward bulky)
- *   - Wear/Use: LOW weight
+ *   - Project type: NO weight EXCEPT Baby/Home/Toys/Socks (these RESTRICT yarns)
  *   - Project type: NO weight EXCEPT Baby/Home/Toys/Socks (these RESTRICT yarns)
  *   - Skill level: NO weight on yarn
  *   - Craft type: NO weight on yarn
@@ -719,16 +718,6 @@ export function getRecommendedYarns(answers: QuizAnswers): Yarn[] {
       }
     }
 
-    // --- Wear/Use bonuses (LOW impact) ---
-    if (answers.wearUse === 'Breathability') {
-      if (yarn.fiber_category === 'Cotton' || yarn.fiber_category === 'Cotton Blend') {
-        score += 5;
-      }
-    }
-    if (answers.wearUse === 'Durability' && yarn.tags.includes('anti-pilling')) {
-      score += 3;
-    }
-
     // --- Project-type bonuses (only for matching restricted projects) ---
     // These projects already restricted the pool, now boost matching yarns
     if (answers.projectType === 'Baby' && yarn.tags.includes('baby-only')) {
@@ -739,7 +728,10 @@ export function getRecommendedYarns(answers: QuizAnswers): Yarn[] {
     }
     if (answers.projectType === 'Home') {
       if (yarn.tags.includes('home-only') || yarn.tags.includes('home') || yarn.tags.includes('dishcloths')) {
-        score += 10;
+        score += 25;
+      }
+      if (yarn.fiber_category === 'Cotton' || yarn.fiber_category === 'Cotton Blend') {
+        score += 25;
       }
     }
     if (answers.projectType === 'Toys') {

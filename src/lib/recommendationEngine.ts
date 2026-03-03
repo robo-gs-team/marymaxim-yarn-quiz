@@ -15,7 +15,6 @@ export interface QuizAnswers {
   'thickness-pref'?: string;
   'timeline'?: string;
   'priorities'?: string[];
-  'wear-use'?: string;
   'fiber-preferences'?: string;
 }
 
@@ -70,19 +69,10 @@ function mapTimeline(answer?: string): string {
   return map[answer || ''] || 'Medium';
 }
 
-function mapWearUse(answer?: string): string {
-  const map: Record<string, string> = {
-    'durability': 'Durability',
-    'breathability': 'Breathability',
-    'drape': 'Nice drape',
-    'comfortable': 'Not sure'
-  };
-  return map[answer || ''] || 'Not sure';
-}
-
 function mapFiberPref(answer?: string): string {
   const map: Record<string, string> = {
     'acrylic': 'Acrylic',
+    'polyester': 'Polyester',
     'wool-blend': 'Wool Blend',
     'cotton-blend': 'Cotton Blend',
     'alpaca-blend': 'Alpaca Blend',
@@ -93,6 +83,9 @@ function mapFiberPref(answer?: string): string {
 
 function mapPriorities(answers?: string[]): string[] {
   if (!answers || answers.length === 0) return [];
+  
+  // "I'm not sure" → no priority bonuses
+  if (answers.includes('not-sure')) return [];
   
   const map: Record<string, string> = {
     'soft': 'Super soft against skin',
@@ -105,7 +98,7 @@ function mapPriorities(answers?: string[]): string[] {
     'premium': 'Premium or luxury feel'
   };
   
-  return answers.map(a => map[a] || a);
+  return answers.map(a => map[a]).filter(Boolean);
 }
 
 // ============ MATCH REASON GENERATOR ============
@@ -148,8 +141,6 @@ function generateMatchReason(yarn: Yarn, answers: YarnQuizAnswers): string {
       reasons.push("it's completely machine washable for worry-free care");
     } else if (answers.priorities.includes('Budget-friendly')) {
       reasons.push("it offers excellent value without compromising quality");
-    } else if (answers.wearUse === 'Durability') {
-      reasons.push("it's built to last through heavy use and washing");
     } else {
       reasons.push("it's practical, durable, and easy to work with");
     }
@@ -163,23 +154,14 @@ function generateMatchReason(yarn: Yarn, answers: YarnQuizAnswers): string {
     }
   } else if (yarn.fiber_category === 'Alpaca Blend') {
     reasons.push("alpaca is incredibly soft and warmer than wool");
-  } else if (yarn.fiber_category === 'Cotton Blend') {
-    if (answers.wearUse === 'Breathability') {
-      reasons.push("cotton is naturally breathable for year-round comfort");
-    } else {
-      reasons.push("cotton blend is crisp, cool, and perfect for warm-weather wear");
-    }
+  } else if (yarn.fiber_category === 'Cotton Blend' || yarn.fiber_category === 'Cotton') {
+    reasons.push("cotton blend is crisp, cool, and perfect for warm-weather wear");
   } else if (yarn.fiber_category === 'Polyester') {
     if (answers.priorities.includes('Super soft against skin')) {
       reasons.push("its polyester construction is incredibly plush and soft");
     } else {
       reasons.push("it's lightweight, easy care, and wonderfully soft");
     }
-  }
-  
-  // Wear/Use specific additions
-  if (answers.wearUse === 'Nice drape' && yarn.weight_num && yarn.weight_num <= 4) {
-    reasons.push("it drapes beautifully for a flowing finish");
   }
   
   // Priority-specific additions
@@ -220,7 +202,6 @@ export function generateRecommendations(answers: QuizAnswers) {
     thicknessPref: mapThicknessPref(answers['thickness-pref']),
     timeline: mapTimeline(answers['timeline']),
     priorities: mapPriorities(answers['priorities']),
-    wearUse: mapWearUse(answers['wear-use']),
     fiberPref: mapFiberPref(answers['fiber-preferences']),
   };
 
