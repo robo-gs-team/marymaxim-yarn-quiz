@@ -12,7 +12,7 @@ const Index = () => {
   const [quizState, setQuizState] = useState<QuizState>('start');
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<QuizAnswers>({});
-  const [questions, setQuestions] = useState(quizQuestions);
+  const questions = quizQuestions;
   const [results, setResults] = useState<{
     primary: Yarn;
     alternates: Yarn[];
@@ -62,7 +62,6 @@ const Index = () => {
     setQuizState('start');
     setCurrentQuestionIndex(0);
     setAnswers({});
-    setQuestions(quizQuestions);
     setResults(null);
   }, []);
 
