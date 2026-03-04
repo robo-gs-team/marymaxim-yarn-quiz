@@ -592,18 +592,28 @@ export function getRecommendedYarns(answers: QuizAnswers): Yarn[] {
   // 1. PROJECT-TYPE RESTRICTIONS (hard filters)
   // ──────────────────────────────────────────────
 
-  // Baby yarns: ONLY for Baby projects
-  if (answers.projectType !== "Baby") {
+  // Baby projects: ONLY show baby yarns
+  if (answers.projectType === "Baby") {
+    pool = pool.filter((y) => y.tags.includes("baby-only"));
+  } else {
     pool = pool.filter((y) => !y.tags.includes("baby-only"));
   }
 
-  // Sock yarns: ONLY for Socks/Slippers projects
-  if (answers.projectType !== "Socks/Slippers") {
+  // Socks projects: ONLY show sock yarns
+  if (answers.projectType === "Socks/Slippers") {
+    pool = pool.filter((y) => y.tags.includes("socks-only"));
+  } else {
     pool = pool.filter((y) => !y.tags.includes("socks-only"));
   }
 
-  // Home yarn: ONLY for Home projects
-  if (answers.projectType !== "Home") {
+  // Home projects: ONLY show home/cotton yarns
+  if (answers.projectType === "Home") {
+    const homePool = pool.filter((y) =>
+      y.tags.includes("home-only") || y.tags.includes("home") || y.tags.includes("dishcloths") ||
+      y.fiber_category === "Cotton" || y.fiber_category === "Cotton Blend"
+    );
+    if (homePool.length > 0) pool = homePool;
+  } else {
     pool = pool.filter((y) => !y.tags.includes("home-only"));
   }
 
