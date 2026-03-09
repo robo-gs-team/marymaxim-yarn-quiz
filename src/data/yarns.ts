@@ -562,7 +562,7 @@ export interface QuizAnswers {
   thicknessPref: string; // NEW: highest-weighted question
   timeline: string;
   priorities: string[]; // up to 2
-  fiberPref: string;
+  fiberPref: string[];
 }
 
 /**
