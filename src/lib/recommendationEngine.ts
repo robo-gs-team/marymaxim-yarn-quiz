@@ -206,7 +206,7 @@ export function generateRecommendations(answers: QuizAnswers) {
     thicknessPref: mapThicknessPref(answers['thickness-pref']),
     timeline: mapTimeline(answers['timeline']),
     priorities: mapPriorities(answers['priorities']),
-    fiberPref: mapFiberPref(answers['fiber-preferences']),
+    fiberPref: mapFiberPrefs(answers['fiber-preferences']),
   };
 
   // Get recommended yarns (top 5, take first as primary)
