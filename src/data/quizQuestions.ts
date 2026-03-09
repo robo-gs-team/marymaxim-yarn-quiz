@@ -167,11 +167,13 @@ export const quizQuestions: QuizQuestion[] = [
       { id: 'not-sure', label: "I'm not sure", description: "We'll focus on your other preferences" },
     ],
   },
-  // Question 7: Fiber Preference
+  // Question 7: Fiber Preference (pick up to 2)
   {
     id: 'fiber-preferences',
     question: "Do you have any fiber preferences?",
-    subtitle: "We'll match you with the right materials",
+    subtitle: "Pick up to 2 fiber types",
+    multiSelect: true,
+    maxSelections: 2,
     displayStyle: 'list',
     options: [
       { 

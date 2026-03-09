@@ -683,7 +683,8 @@ export function getRecommendedYarns(answers: QuizAnswers): Yarn[] {
     score += Math.max(0, (5 - yarn.priority) * 6 + 2);
 
     // --- Acrylic bias (only when user didn't explicitly choose a different fiber) ---
-    if (yarn.fiber_category === "Acrylic" && (!answers.fiberPref || answers.fiberPref === "No preference" || answers.fiberPref === "Acrylic")) {
+    const activeFiberPrefs = answers.fiberPref.filter((f) => f && f !== "No preference");
+    if (yarn.fiber_category === "Acrylic" && (activeFiberPrefs.length === 0 || activeFiberPrefs.includes("Acrylic"))) {
       score += 10;
     }
 
