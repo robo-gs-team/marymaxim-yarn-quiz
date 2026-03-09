@@ -677,8 +677,8 @@ export function getRecommendedYarns(answers: QuizAnswers): Yarn[] {
     // P1 = +20, P2 = +14, P3 = +8, P4 = +2
     score += Math.max(0, (5 - yarn.priority) * 6 + 2);
 
-    // --- Acrylic bias (always prefer acrylic as safe default) ---
-    if (yarn.fiber_category === "Acrylic") {
+    // --- Acrylic bias (only when user didn't explicitly choose a different fiber) ---
+    if (yarn.fiber_category === "Acrylic" && (!answers.fiberPref || answers.fiberPref === "No preference" || answers.fiberPref === "Acrylic")) {
       score += 10;
     }
 
