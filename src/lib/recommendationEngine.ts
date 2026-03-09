@@ -69,7 +69,7 @@ function mapTimeline(answer?: string): string {
   return map[answer || ''] || 'Medium';
 }
 
-function mapFiberPref(answer?: string): string {
+function mapFiberPrefs(answer?: string | string[]): string[] {
   const map: Record<string, string> = {
     'acrylic': 'Acrylic',
     'polyester': 'Polyester',
@@ -78,7 +78,11 @@ function mapFiberPref(answer?: string): string {
     'alpaca-blend': 'Alpaca Blend',
     'no-preference': 'No preference'
   };
-  return map[answer || ''] || 'No preference';
+  
+  if (!answer) return ['No preference'];
+  const answers = Array.isArray(answer) ? answer : [answer];
+  if (answers.includes('no-preference')) return ['No preference'];
+  return answers.map(a => map[a]).filter(Boolean);
 }
 
 function mapPriorities(answers?: string[]): string[] {
