@@ -15,7 +15,7 @@ export interface QuizAnswers {
   'thickness-pref'?: string;
   'timeline'?: string;
   'priorities'?: string[];
-  'fiber-preferences'?: string;
+  'fiber-preferences'?: string | string[];
 }
 
 // ============ ANSWER MAPPING FUNCTIONS ============
