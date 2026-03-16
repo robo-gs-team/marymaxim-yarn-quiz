@@ -1,4 +1,9 @@
-# Welcome to your Lovable project
+# Mary Maxim Yarn Match Quiz — CA Version
+
+> **⚠️ This is the CANADIAN (.ca) version of the quiz.**
+> - All product URLs point to **marymaxim.ca**
+> - All prices are in **CAD (C$)**
+> - A separate `.com` (USD) version will need to be duplicated from this repo
 
 ## Project info
 

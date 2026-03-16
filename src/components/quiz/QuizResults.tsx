@@ -93,7 +93,7 @@ export function QuizResults({
                       <div className="flex items-center gap-2 mt-1">
                         {yarn.price !== null && (
                           <span className="text-sm font-semibold">
-                            ${yarn.price.toFixed(2)}
+                            C${yarn.price.toFixed(2)}
                           </span>
                         )}
                         <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />

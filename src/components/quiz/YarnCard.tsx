@@ -71,7 +71,7 @@ export function YarnCard({ yarn, variant = 'secondary', className }: YarnCardPro
         <div className="flex items-baseline justify-between mt-2">
           {yarn.price !== null && (
             <span className="text-sm font-medium text-foreground">
-              ${yarn.price.toFixed(2)}
+              C${yarn.price.toFixed(2)}
             </span>
           )}
         </div>

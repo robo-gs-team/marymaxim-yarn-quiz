@@ -50,7 +50,7 @@ function ProductCard({ title, image, price, url, subtitle, className }: ProductC
         <div className="mt-auto pt-2 flex items-center justify-between">
           {price !== null && (
             <span className="text-sm font-semibold text-foreground">
-              ${price.toFixed(2)}
+              C${price.toFixed(2)}
             </span>
           )}
           <ExternalLink className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary transition-colors" />

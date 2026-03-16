@@ -54,7 +54,7 @@ export function PrimaryYarnCard({ yarn, matchReason }: PrimaryYarnCardProps) {
           <div className="flex items-baseline gap-3 mb-3">
             {yarn.price !== null && (
               <span className="text-2xl font-bold text-foreground">
-                ${yarn.price.toFixed(2)}
+                C${yarn.price.toFixed(2)}
               </span>
             )}
           </div>
